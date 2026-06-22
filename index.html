@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="main-menu" id="mainMenu">
+      <div>
+        <p class="eyebrow">Multiplayer in Multiverse</p>
+        <h1>Choose a Game</h1>
+      </div>
+      <div class="game-cards">
+        <button class="game-card" data-game="tic-tac-toe">
+          <span class="game-icon">✖️</span>
+          <h2>Tic Tac Toe</h2>
+          <p>Play classic turns against another player or the bot.</p>
+        </button>
+        <button class="game-card" data-game="pong">
+          <span class="game-icon">🏓</span>
+          <h2>Pong</h2>
+          <p>Race the ball and defend your side.</p>
+        </button>
+      </div>
+    </section>
+
+    <section class="game-screen hidden" id="ticTacToeSection">
+      <div class="game-container tic-tac-toe-panel">
+        <button class="back-btn" data-screen="menu">← Back to Menu</button>
+        <h1>Tic Tac Toe</h1>
+
+        <section class="setup-panel" id="setupPanel">
+          <h2>Match Setup</h2>
+          <div class="mode-switcher">
+            <button class="mode-btn active" data-mode="multiplayer">Multiplayer</button>
+            <button class="mode-btn" data-mode="single">Single Player</button>
+          </div>
+          <form id="setupForm" class="setup-form">
+            <label for="playerOneName">Player 1 Name</label>
+            <input id="playerOneName" type="text" maxlength="18" placeholder="Player X" />
+
+            <div class="player-two-group" id="playerTwoGroup">
+              <label for="playerTwoName">Player 2 Name</label>
+              <input id="playerTwoName" type="text" maxlength="18" placeholder="Player O" />
+            </div>
+
+            <div class="difficulty-group hidden" id="difficultyGroup">
+              <label>Bot Difficulty</label>
+              <div class="difficulty-switcher">
+                <button type="button" class="difficulty-btn active" data-difficulty="easy">Easy</button>
+                <button type="button" class="difficulty-btn" data-difficulty="medium">Medium</button>
+                <button type="button" class="difficulty-btn" data-difficulty="hard">Hard</button>
+              </div>
+            </div>
+
+            <button type="submit" class="start-btn" id="startBtn">Start Match</button>
+          </form>
+        </section>
+
+        <section class="game-area hidden" id="gameArea">
+          <div class="status" id="status">Player X's turn</div>
+          <div class="board" id="board">
+            <button class="cell" data-index="0"></button>
+            <button class="cell" data-index="1"></button>
+            <button class="cell" data-index="2"></button>
+            <button class="cell" data-index="3"></button>
+            <button class="cell" data-index="4"></button>
+            <button class="cell" data-index="5"></button>
+            <button class="cell" data-index="6"></button>
+            <button class="cell" data-index="7"></button>
+            <button class="cell" data-index="8"></button>
+          </div>
+          <div class="game-actions hidden" id="gameActions">
+            <button class="action-btn" id="playAgainBtn">New Game</button>
+            <button class="action-btn secondary" id="mainMenuBtn">Main Menu</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="game-screen hidden" id="pongSection">
+      <div class="game-container pong-panel">
+        <button class="back-btn" data-screen="menu">← Back to Menu</button>
+        <div class="pong-header">
+          <h1>Pong</h1>
+          <div class="pong-score">
+            <span id="pongLeftLabel">Player</span>
+            <strong id="pongScore">0 : 0</strong>
+            <span id="pongRightLabel">CPU</span>
+          </div>
+        </div>
+
+        <section class="pong-setup" id="pongSetup">
+          <div class="pong-mode-switcher">
+            <button class="pong-mode-btn active" data-pong-mode="single">Single Player</button>
+            <button class="pong-mode-btn" data-pong-mode="multiplayer">Multiplayer</button>
+          </div>
+          <div class="pong-player-inputs hidden" id="pongPlayerInputs">
+            <input id="pongPlayerOneName" type="text" maxlength="18" placeholder="Player 1 Name" />
+            <input id="pongPlayerTwoName" type="text" maxlength="18" placeholder="Player 2 Name" />
+          </div>
+          <div class="pong-difficulty-group" id="pongDifficultyGroup">
+            <label>Bot Level</label>
+            <div class="pong-difficulty-switcher">
+              <button type="button" class="pong-difficulty-btn active" data-pong-difficulty="easy">Easy</button>
+              <button type="button" class="pong-difficulty-btn" data-pong-difficulty="medium">Medium</button>
+              <button type="button" class="pong-difficulty-btn" data-pong-difficulty="hard">Hard</button>
+            </div>
+          </div>
+          <button class="start-btn" id="pongStartBtn">Start Match</button>
+        </section>
+ 
+        <div class="pong-status hidden" id="pongStatus"></div>
+        <div class="pong-end-actions hidden" id="pongEndActions">
+          <button class="action-btn" id="pongRestartBtn">Play Again</button>
+        </div>
+        <canvas id="pongCanvas" width="900" height="500"></canvas>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
