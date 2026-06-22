@@ -57,6 +57,7 @@ let pongAnimationId = null;
 let pongRunning = false;
 let pongMode = 'single';
 let pongDifficulty = 'easy';
+const PONG_WINNING_SCORE = 3;
 let leftPaddleY = 200;
 let rightPaddleY = 200;
 let ballX = 450;
@@ -105,8 +106,13 @@ function updateStatus(message) {
 }
 
 function updatePongLabels() {
-  pongLeftLabel.textContent = pongMode === 'multiplayer' ? pongPlayerOne : 'Player';
-  pongRightLabel.textContent = pongMode === 'multiplayer' ? pongPlayerTwo : 'CPU';
+  if (pongMode === 'multiplayer') {
+    pongLeftLabel.textContent = pongPlayerOne;
+    pongRightLabel.textContent = pongPlayerTwo;
+  } else {
+    pongLeftLabel.textContent = pongPlayerOne || 'You';
+    pongRightLabel.textContent = 'CPU';
+  }
 }
 
 function getLabel(player) {
@@ -494,16 +500,16 @@ function stopPong() {
 }
 
 function endPongIfNeeded() {
-  const winningScore = 3;
-
-  if (leftScore >= winningScore || rightScore >= winningScore) {
+  if (leftScore >= PONG_WINNING_SCORE || rightScore >= PONG_WINNING_SCORE) {
     const winner = leftScore > rightScore ? pongLeftLabel.textContent : pongRightLabel.textContent;
 
     setPongStatus(`${winner} wins the match!`);
     pongEndActions.classList.remove('hidden');
     pongStatus.classList.remove('hidden');
     stopPong();
+    return true;
   }
+  return false;
 }
 
 function startPong() {
@@ -511,8 +517,8 @@ function startPong() {
     return;
   }
 
-  pongPlayerOne = pongPlayerOneName.value.trim() || 'Player 1';
-  pongPlayerTwo = pongPlayerTwoName.value.trim() || 'Player 2';
+  pongPlayerOne = pongPlayerOneName.value.trim() || (pongMode === 'single' ? 'You' : 'Player 1');
+  pongPlayerTwo = pongMode === 'single' ? 'CPU' : pongPlayerTwoName.value.trim() || 'Opponent';
 
   pongSetup.classList.add('hidden');
   pongEndActions.classList.add('hidden');
@@ -532,6 +538,7 @@ function startPong() {
     if (!pongRunning) {
       return;
     }
+
 
     const paddleHeight = 90;
     const paddleSpeed = 6;
@@ -597,13 +604,19 @@ function startPong() {
     if (ballX < 0) {
       rightScore += 1;
       updatePongScore();
+      setPongStatus(`${pongRightLabel.textContent} scored!`);
       resetBall();
-      endPongIfNeeded();
+      if (endPongIfNeeded()) {
+        return;
+      }
     } else if (ballX > pongCanvas.width) {
       leftScore += 1;
       updatePongScore();
+      setPongStatus(`${pongLeftLabel.textContent} scored!`);
       resetBall();
-      endPongIfNeeded();
+      if (endPongIfNeeded()) {
+        return;
+      }
     }
 
     drawPongField();
@@ -697,10 +710,10 @@ pongModeButtons.forEach((button) => {
     });
     if (pongMode === 'multiplayer') {
       pongDifficultyGroup.classList.add('hidden');
-      pongPlayerInputs.classList.remove('hidden');
+      pongPlayerTwoGroup.classList.remove('hidden');
     } else {
       pongDifficultyGroup.classList.remove('hidden');
-      pongPlayerInputs.classList.add('hidden');
+      pongPlayerTwoGroup.classList.add('hidden');
     }
     updatePongLabels();
   });

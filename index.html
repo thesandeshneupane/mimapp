@@ -98,9 +98,13 @@
             <button class="pong-mode-btn active" data-pong-mode="single">Single Player</button>
             <button class="pong-mode-btn" data-pong-mode="multiplayer">Multiplayer</button>
           </div>
-          <div class="pong-player-inputs hidden" id="pongPlayerInputs">
-            <input id="pongPlayerOneName" type="text" maxlength="18" placeholder="Player 1 Name" />
-            <input id="pongPlayerTwoName" type="text" maxlength="18" placeholder="Player 2 Name" />
+          <div class="pong-player-inputs" id="pongPlayerInputs">
+            <div class="pong-player-one-group">
+              <input id="pongPlayerOneName" type="text" maxlength="18" placeholder="Your Name" />
+            </div>
+            <div class="pong-player-two-group hidden" id="pongPlayerTwoGroup">
+              <input id="pongPlayerTwoName" type="text" maxlength="18" placeholder="Player 2 Name" />
+            </div>
           </div>
           <div class="pong-difficulty-group" id="pongDifficultyGroup">
             <label>Bot Level</label>
