@@ -1,45 +1,5 @@
-const menuSection = document.getElementById('mainMenu');
-const ticTacToeSection = document.getElementById('ticTacToeSection');
-const pongSection = document.getElementById('pongSection');
-
-const board = document.getElementById('board');
-const status = document.getElementById('status');
-const playAgainBtn = document.getElementById('playAgainBtn');
-const mainMenuBtn = document.getElementById('mainMenuBtn');
-const gameActions = document.getElementById('gameActions');
-const modeButtons = document.querySelectorAll('.mode-btn');
-const difficultyButtons = document.querySelectorAll('.difficulty-btn');
-const cells = document.querySelectorAll('.cell');
-const setupPanel = document.getElementById('setupPanel');
-const gameArea = document.getElementById('gameArea');
-const setupForm = document.getElementById('setupForm');
-const winningLine = document.createElement('div');
-winningLine.className = 'winning-line';
-board.appendChild(winningLine);
-const playerOneInput = document.getElementById('playerOneName');
-const playerTwoInput = document.getElementById('playerTwoName');
-const playerTwoGroup = document.getElementById('playerTwoGroup');
-const difficultyGroup = document.getElementById('difficultyGroup');
-
-const menuButtons = document.querySelectorAll('[data-game]');
-const backButtons = document.querySelectorAll('[data-screen]');
-
-const pongCanvas = document.getElementById('pongCanvas');
-const pongScore = document.getElementById('pongScore');
-const pongStatus = document.getElementById('pongStatus');
-const pongLeftLabel = document.getElementById('pongLeftLabel');
-const pongRightLabel = document.getElementById('pongRightLabel');
-const pongSetup = document.getElementById('pongSetup');
-const pongStartBtn = document.getElementById('pongStartBtn');
-const pongModeButtons = document.querySelectorAll('[data-pong-mode]');
-const pongDifficultyButtons = document.querySelectorAll('[data-pong-difficulty]');
-const pongPlayerInputs = document.getElementById('pongPlayerInputs');
-const pongDifficultyGroup = document.getElementById('pongDifficultyGroup');
-const pongPlayerOneName = document.getElementById('pongPlayerOneName');
-const pongPlayerTwoName = document.getElementById('pongPlayerTwoName');
-const pongEndActions = document.getElementById('pongEndActions');
-const pongRestartBtn = document.getElementById('pongRestartBtn');
-const pongContext = pongCanvas.getContext('2d');
+// script.js now small loader (functionality moved to menu.js, tictactoe.js, pong.js)
+console.log('script.js loaded: functionality moved to menu.js, tictactoe.js, pong.js');
 
 let currentPlayer = 'X';
 let gameActive = false;

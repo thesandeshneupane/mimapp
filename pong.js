@@ -1,0 +1,125 @@
+// Pong logic (moved from script.js)
+const pongCanvas = document.getElementById('pongCanvas');
+const pongScore = document.getElementById('pongScore');
+const pongStatus = document.getElementById('pongStatus');
+const pongLeftLabel = document.getElementById('pongLeftLabel');
+const pongRightLabel = document.getElementById('pongRightLabel');
+const pongSetup = document.getElementById('pongSetup');
+const pongStartBtn = document.getElementById('pongStartBtn');
+const pongModeButtons = document.querySelectorAll('[data-pong-mode]');
+const pongDifficultyButtons = document.querySelectorAll('[data-pong-difficulty]');
+const pongPlayerInputs = document.getElementById('pongPlayerInputs');
+const pongDifficultyGroup = document.getElementById('pongDifficultyGroup');
+const pongPlayerOneName = document.getElementById('pongPlayerOneName');
+const pongPlayerTwoName = document.getElementById('pongPlayerTwoName');
+const pongEndActions = document.getElementById('pongEndActions');
+const pongRestartBtn = document.getElementById('pongRestartBtn');
+const pongPlayerTwoGroup = document.getElementById('pongPlayerTwoGroup');
+const pongContext = pongCanvas.getContext('2d');
+
+let pongAnimationId = null;
+let pongRunning = false;
+let pongMode = 'single';
+let pongDifficulty = 'easy';
+let leftPaddleY = 200;
+let rightPaddleY = 200;
+let ballX = pongCanvas.width/2;
+let ballY = pongCanvas.height/2;
+let ballSpeedX = 3;
+let ballSpeedY = 2;
+let leftScore = 0;
+let rightScore = 0;
+let speedBoostTimer = 0;
+const PONG_WINNING_SCORE = 3;
+let pongPlayerOne = 'Player 1';
+let pongPlayerTwo = 'Player 2';
+
+function updatePongLabels() {
+  if (pongMode === 'multiplayer') {
+    pongLeftLabel.textContent = pongPlayerOne;
+    pongRightLabel.textContent = pongPlayerTwo;
+  } else {
+    pongLeftLabel.textContent = pongPlayerOne || 'You';
+    pongRightLabel.textContent = 'CPU';
+  }
+}
+
+function drawPongField() {
+  pongContext.clearRect(0,0,pongCanvas.width,pongCanvas.height);
+  pongContext.fillStyle = '#020617';
+  pongContext.fillRect(0,0,pongCanvas.width,pongCanvas.height);
+  pongContext.strokeStyle = '#38bdf8';
+  pongContext.lineWidth = 2;
+  pongContext.setLineDash([10,10]);
+  pongContext.beginPath();
+  pongContext.moveTo(pongCanvas.width/2,0);
+  pongContext.lineTo(pongCanvas.width/2,pongCanvas.height);
+  pongContext.stroke();
+  pongContext.setLineDash([]);
+  pongContext.fillStyle = '#e2e8f0';
+  pongContext.fillRect(15,leftPaddleY,12,90);
+  pongContext.fillRect(pongCanvas.width-27,rightPaddleY,12,90);
+  pongContext.beginPath();
+  pongContext.arc(ballX,ballY,8,0,Math.PI*2);
+  pongContext.fillStyle = '#f8fafc';
+  pongContext.fill();
+}
+
+function resetBall(){ ballX = pongCanvas.width/2; ballY = pongCanvas.height/2; ballSpeedX = Math.random()>0.5?3:-3; ballSpeedY = Math.random()>0.5?2:-2; speedBoostTimer = 0; }
+function updatePongScore(){ pongScore.textContent = `${leftScore} : ${rightScore}`; }
+function setPongStatus(message){ if(pongStatus) pongStatus.textContent = message; }
+
+function stopPong(){ if(pongAnimationId){ cancelAnimationFrame(pongAnimationId); pongAnimationId = null; } pongRunning = false; }
+
+function endPongIfNeeded(){ if(leftScore>=PONG_WINNING_SCORE || rightScore>=PONG_WINNING_SCORE){ const winner = leftScore>rightScore ? pongLeftLabel.textContent : pongRightLabel.textContent; setPongStatus(`${winner} wins the match!`); pongEndActions.classList.remove('hidden'); pongStatus.classList.remove('hidden'); stopPong(); return true; } return false; }
+
+function startPong(){ if(pongRunning) return; pongPlayerOne = pongPlayerOneName.value.trim() || (pongMode==='single'?'You':'Player 1'); pongPlayerTwo = pongMode==='single'?'CPU':pongPlayerTwoName.value.trim()||'Opponent'; pongSetup.classList.add('hidden'); if(pongEndActions) pongEndActions.classList.add('hidden'); if(pongStatus) pongStatus.classList.remove('hidden'); updatePongLabels(); leftPaddleY=200; rightPaddleY=200; leftScore=0; rightScore=0; resetBall(); updatePongScore(); setPongStatus('First to 3 points will win'); pongRunning=true;
+
+  const pongLoop = () => {
+    if(!pongRunning) return;
+
+    const paddleHeight = 90;
+    const paddleSpeed = 6;
+
+    if (keys.w) leftPaddleY = Math.max(0,leftPaddleY-paddleSpeed);
+    if (keys.s) leftPaddleY = Math.min(pongCanvas.height-paddleHeight,leftPaddleY+paddleSpeed);
+
+    if (pongMode === 'multiplayer'){
+      if (keys.arrowUp) rightPaddleY = Math.max(0,rightPaddleY-paddleSpeed);
+      if (keys.arrowDown) rightPaddleY = Math.min(pongCanvas.height-paddleHeight,rightPaddleY+paddleSpeed);
+    } else {
+      const rightTarget = ballY - paddleHeight/2 + 15;
+      const rightDifficulty = pongDifficulty==='easy'?0.04: pongDifficulty==='medium'?0.08:0.12;
+      rightPaddleY += (rightTarget-rightPaddleY)*rightDifficulty;
+      rightPaddleY = Math.max(0, Math.min(pongCanvas.height-paddleHeight, rightPaddleY));
+    }
+
+    ballX += ballSpeedX; ballY += ballSpeedY; speedBoostTimer += 1;
+    if (speedBoostTimer >= 300){ speedBoostTimer=0; ballSpeedX = Math.sign(ballSpeedX)*Math.min(9, Math.abs(ballSpeedX)*1.08); ballSpeedY = Math.sign(ballSpeedY)*Math.min(7, Math.abs(ballSpeedY)*1.08); }
+    if (ballY <= 8 || ballY >= pongCanvas.height-8) ballSpeedY *= -1;
+
+    const leftPaddleX = 15; const rightPaddleX = pongCanvas.width-27;
+    if (ballX <= leftPaddleX+12 && ballY >= leftPaddleY && ballY <= leftPaddleY + paddleHeight){ ballX = leftPaddleX+12; ballSpeedX = Math.abs(ballSpeedX); ballSpeedY += (ballY - (leftPaddleY + paddleHeight/2))*0.1; }
+    if (ballX >= rightPaddleX-8 && ballY >= rightPaddleY && ballY <= rightPaddleY + paddleHeight){ ballX = rightPaddleX-8; ballSpeedX = -Math.abs(ballSpeedX); ballSpeedY += (ballY - (rightPaddleY + paddleHeight/2))*0.1; }
+
+    if (ballX < 0){ rightScore += 1; updatePongScore(); setPongStatus(`${pongRightLabel.textContent} scored!`); resetBall(); if(endPongIfNeeded()) return; }
+    else if (ballX > pongCanvas.width){ leftScore += 1; updatePongScore(); setPongStatus(`${pongLeftLabel.textContent} scored!`); resetBall(); if(endPongIfNeeded()) return; }
+
+    drawPongField(); pongAnimationId = requestAnimationFrame(pongLoop);
+  };
+
+  drawPongField(); pongAnimationId = requestAnimationFrame(pongLoop);
+}
+
+// key handling shared
+const keys = { w:false, s:false, arrowUp:false, arrowDown:false };
+window.addEventListener('keydown',(e)=>{ if(e.key==='w'||e.key==='W') keys.w=true; if(e.key==='s'||e.key==='S') keys.s=true; if(e.key==='ArrowUp') keys.arrowUp=true; if(e.key==='ArrowDown') keys.arrowDown=true; });
+window.addEventListener('keyup',(e)=>{ if(e.key==='w'||e.key==='W') keys.w=false; if(e.key==='s'||e.key==='S') keys.s=false; if(e.key==='ArrowUp') keys.arrowUp=false; if(e.key==='ArrowDown') keys.arrowDown=false; });
+
+// UI listeners
+pongStartBtn.addEventListener('click', ()=> startPong());
+if(pongRestartBtn) pongRestartBtn.addEventListener('click', ()=> startPong());
+
+pongModeButtons.forEach((button)=>{ button.addEventListener('click', ()=>{ pongMode = button.dataset.pongMode; pongModeButtons.forEach(btn=>btn.classList.toggle('active', btn===button)); if(pongMode==='multiplayer'){ pongDifficultyGroup.classList.add('hidden'); if(pongPlayerTwoGroup) pongPlayerTwoGroup.classList.remove('hidden'); } else { pongDifficultyGroup.classList.remove('hidden'); if(pongPlayerTwoGroup) pongPlayerTwoGroup.classList.add('hidden'); } updatePongLabels(); }); });
+
+pongDifficultyButtons.forEach((button)=>{ button.addEventListener('click', ()=>{ pongDifficulty = button.dataset.pongDifficulty; pongDifficultyButtons.forEach(btn=>btn.classList.toggle('active', btn===button)); }); });
