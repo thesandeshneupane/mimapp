@@ -437,6 +437,15 @@ button {
   color: #93c5fd;
 }
 
+.car-panel { width: min(95vw, 980px); }
+.car-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.car-info { display:flex; gap:10px; align-items:center; color:#cbd5e1 }
+.car-setup { display:flex; flex-direction:column; gap:10px; align-items:center; margin-bottom:12px; }
+.car-mode-btn { padding:8px 12px; border-radius:999px; background:#1e293b; color:#cbd5e1; border:none; cursor:pointer }
+.car-mode-btn.active { background:#38bdf8; color:#082f49 }
+#carCanvas { width:100%; height:auto; display:block; background: linear-gradient(180deg,#081124,#061220); border-radius:12px; border:2px solid #1e293b; margin-top:10px }
+.car-lives { text-align:center; margin-bottom:8px; color:#fff }
+.car-player-inputs input { padding:10px 12px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#e2e8f0 }
 .cell.win {
   animation: win-glow 0.4s ease forwards;
   background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(134,239,172,0.2));

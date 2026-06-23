@@ -1,4 +1,4 @@
-// Tic Tac Toe logic (moved from script.js)
+ // Tic Tac Toe logic (moved from script.js)
 const board = document.getElementById('board');
 const status = document.getElementById('status');
 const playAgainBtn = document.getElementById('playAgainBtn');

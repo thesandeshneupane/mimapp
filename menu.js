@@ -1,14 +1,19 @@
 const menuSection = document.getElementById('mainMenu');
 const ticTacToeSection = document.getElementById('ticTacToeSection');
 const pongSection = document.getElementById('pongSection');
+const carSection = document.getElementById('carSection');
 
 function showScreen(screen) {
   menuSection.classList.toggle('hidden', screen !== 'menu');
   ticTacToeSection.classList.toggle('hidden', screen !== 'tic-tac-toe');
   pongSection.classList.toggle('hidden', screen !== 'pong');
+  if (carSection) carSection.classList.toggle('hidden', screen !== 'car');
 
   if (screen !== 'pong' && typeof stopPong === 'function') {
     stopPong();
+  }
+  if (screen !== 'car' && typeof stopCar === 'function') {
+    stopCar();
   }
 
   if (screen === 'pong' && document.getElementById('pongEndActions')) {
@@ -46,6 +51,13 @@ menuButtons.forEach((button) => {
       const pongStatus = document.getElementById('pongStatus');
       if (pongSetup) pongSetup.classList.remove('hidden');
       if (pongStatus) pongStatus.classList.add('hidden');
+    } else if (selectedGame === 'car-race') {
+      showScreen('car');
+      if (typeof resizeCanvas === 'function') resizeCanvas();
+      const carSetup = document.getElementById('carSetup');
+      const carStatus = document.getElementById('carGameStatus');
+      if (carSetup) carSetup.classList.remove('hidden');
+      if (carStatus) carStatus.classList.add('hidden');
     }
   });
 });

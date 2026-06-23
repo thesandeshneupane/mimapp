@@ -24,6 +24,11 @@
           <h2>Pong</h2>
           <p>Race the ball and defend your side.</p>
         </button>
+        <button class="game-card" data-game="car-race">
+          <span class="game-icon">🏎️</span>
+          <h2>Car Race</h2>
+          <p>Straight-line lane race — jump and dodge obstacles.</p>
+        </button>
       </div>
     </section>
 
@@ -124,10 +129,53 @@
         <canvas id="pongCanvas" width="900" height="500"></canvas>
       </div>
     </section>
+
+    <section class="game-screen hidden" id="carSection">
+      <div class="game-container car-panel">
+        <button class="back-btn" data-screen="menu">← Back to Menu</button>
+        <div class="car-header">
+          <h1>Car Race</h1>
+          <div class="car-info">
+            <div id="carLeftLabel"></div>
+            <div id="carRightLabel"></div>
+          </div>
+        </div>
+
+        <section class="car-setup" id="carSetup">
+          <div class="mode-switcher">
+            <button class="car-mode-btn active" data-car-mode="single">Single Player</button>
+            <button class="car-mode-btn" data-car-mode="multiplayer">Multiplayer</button>
+          </div>
+          <div class="car-player-inputs">
+            <input id="carPlayerOneName" type="text" maxlength="18" placeholder="Player 1 Name" />
+            <input id="carPlayerTwoName" type="text" maxlength="18" placeholder="Player 2 Name" class="hidden" />
+          </div>
+
+          <div class="pong-difficulty-group" id="carDifficultyGroup">
+            <label>Bot Level</label>
+            <div class="pong-difficulty-switcher">
+              <button type="button" class="pong-difficulty-btn active" data-pong-difficulty="easy">Easy</button>
+              <button type="button" class="pong-difficulty-btn" data-pong-difficulty="medium">Medium</button>
+              <button type="button" class="pong-difficulty-btn" data-pong-difficulty="hard">Hard</button>
+            </div>
+          </div>
+
+          <div class="car-lives" id="carLives">Lives: 3</div>
+          <button class="start-btn" id="carStartBtn">Start Race</button>
+        </section>
+
+        <div class="car-status" id="carGameStatus"></div>
+        <canvas id="carCanvas" width="900" height="500"></canvas>
+        <div class="car-end-actions hidden" id="carEndActions">
+          <button class="action-btn" id="carRestartBtn">Play Again</button>
+        </div>
+      </div>
+    </section>
   </main>
   <script src="menu.js"></script>
   <script src="tictactoe.js"></script>
   <script src="pong.js"></script>
+  <script src="car.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

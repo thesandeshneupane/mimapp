@@ -50,6 +50,10 @@ function showScreen(screen) {
     stopPong();
   }
 
+  if (screen !== 'car' && typeof stopCar === 'function') {
+    stopCar();
+  }
+
   if (screen === 'pong') {
     pongEndActions.classList.add('hidden');
   }
@@ -642,6 +646,13 @@ menuButtons.forEach((button) => {
       updatePongLabels();
       pongSetup.classList.remove('hidden');
       pongStatus.classList.add('hidden');
+    } else if (selectedGame === 'car-race') {
+      showScreen('car');
+      if (typeof resizeCanvas === 'function') resizeCanvas();
+      const carSetup = document.getElementById('carSetup');
+      const carStatus = document.getElementById('carGameStatus');
+      if (carSetup) carSetup.classList.remove('hidden');
+      if (carStatus) carStatus.classList.add('hidden');
     }
   });
 });
