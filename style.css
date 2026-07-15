@@ -106,6 +106,7 @@ button {
   margin-bottom: 12px;
 }
 
+
 .tic-tac-toe-panel {
   width: min(95vw, 420px);
   text-align: center;
@@ -437,15 +438,148 @@ button {
   color: #93c5fd;
 }
 
-.car-panel { width: min(95vw, 980px); }
-.car-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
-.car-info { display:flex; gap:10px; align-items:center; color:#cbd5e1 }
-.car-setup { display:flex; flex-direction:column; gap:10px; align-items:center; margin-bottom:12px; }
-.car-mode-btn { padding:8px 12px; border-radius:999px; background:#1e293b; color:#cbd5e1; border:none; cursor:pointer }
-.car-mode-btn.active { background:#38bdf8; color:#082f49 }
-#carCanvas { width:100%; height:auto; display:block; background: linear-gradient(180deg,#081124,#061220); border-radius:12px; border:2px solid #1e293b; margin-top:10px }
-.car-lives { text-align:center; margin-bottom:8px; color:#fff }
-.car-player-inputs input { padding:10px 12px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#e2e8f0 }
+.connect-board {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  width: min(95vw, 720px);
+  margin: 0 auto;
+}
+
+.checkers-board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  width: min(95vw, 720px);
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.checkers-square {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.checkers-square.light {
+  background: #e2e8f0;
+}
+
+.checkers-square.dark {
+  background: #334155;
+}
+
+.checkers-square.selected {
+  box-shadow: inset 0 0 0 4px rgba(56,189,248,0.85);
+}
+
+.checkers-square.valid {
+  box-shadow: inset 0 0 0 4px rgba(134,239,172,0.8);
+}
+
+.checkers-piece {
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: #ffffff;
+  text-transform: uppercase;
+  border: 2px solid rgba(255,255,255,0.16);
+}
+
+.checkers-piece.red {
+  background: radial-gradient(circle at 30% 30%, #fecaca 0%, #dc2626 70%);
+}
+
+.checkers-piece.black {
+  background: radial-gradient(circle at 30% 30%, #cbd5e1 0%, #0f172a 70%);
+}
+
+.checkers-piece.king {
+  box-shadow: 0 0 0 2px rgba(56,189,248,0.75);
+}
+
+.checkers-piece::after {
+  content: attr(data-king);
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.95);
+}
+
+.connect-cell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  border: 1px solid #334155;
+  background: radial-gradient(circle at 50% 40%, rgba(255,255,255,0.06), transparent 45%), #0f172a;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.connect-cell:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 0 0 1px rgba(56,189,248,0.45);
+}
+
+.connect-disc {
+  position: absolute;
+  left: 50%;
+  top: -120%;
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  transform: translateX(-50%) translateY(0);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.18), 0 8px 18px rgba(0,0,0,0.22);
+}
+
+.connect-disc.red {
+  background: radial-gradient(circle at 35% 30%, #ffb3b3 0%, #dc2626 55%);
+}
+
+.connect-disc.yellow {
+  background: radial-gradient(circle at 35% 30%, #fef3c7 0%, #f59e0b 55%);
+}
+
+.connect-disc.drop {
+  animation: dropDisc 0.35s ease forwards;
+}
+
+.connect-disc.win::before,
+.connect-disc.win::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 60%;
+  height: 4px;
+  background: rgba(56,189,248,0.95);
+  border-radius: 999px;
+  transform-origin: center;
+}
+
+.connect-disc.win::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.connect-disc.win::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+@keyframes dropDisc {
+  to {
+    top: 10%;
+  }
+}
+
 .cell.win {
   animation: win-glow 0.4s ease forwards;
   background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(134,239,172,0.2));

@@ -1,12 +1,14 @@
+(function() {
  // Tic Tac Toe logic (moved from script.js)
+const ticTacToeSection = document.getElementById('ticTacToeSection');
 const board = document.getElementById('board');
 const status = document.getElementById('status');
 const playAgainBtn = document.getElementById('playAgainBtn');
 const mainMenuBtn = document.getElementById('mainMenuBtn');
 const gameActions = document.getElementById('gameActions');
-const modeButtons = document.querySelectorAll('.mode-btn');
-const difficultyButtons = document.querySelectorAll('.difficulty-btn');
-const cells = document.querySelectorAll('.cell');
+const modeButtons = ticTacToeSection.querySelectorAll('.mode-btn');
+const difficultyButtons = ticTacToeSection.querySelectorAll('.difficulty-btn');
+const cells = ticTacToeSection.querySelectorAll('.cell');
 const setupPanel = document.getElementById('setupPanel');
 const gameArea = document.getElementById('gameArea');
 const setupForm = document.getElementById('setupForm');
@@ -118,7 +120,7 @@ function findBestMove() {
 
 function botMove(){ if(!gameActive||gameMode!=='single'||currentPlayer!=='O') return; botThinking=true; updateStatus('Bot is thinking...'); setTimeout(()=>{ const best=findBestMove(); botThinking=false; if(best===null){ handleEndGame(null); return; } applyMove(best,'O'); const winner=checkWinnerForState(gameState); if(winner){ handleEndGame(winner); return; } if(isBoardFull()){ handleEndGame(null); return; } currentPlayer='X'; updateStatus(`${playerNames.X}'s turn`); },250); }
 
-function handleCellClick(e){ const idx=Number(e.target.dataset.index); if(!gameActive||gameState[idx]||botThinking) return; if(gameMode==='single' && currentPlayer==='O') return; applyMove(idx,currentPlayer); const winner=checkWinnerForState(gameState); if(winner){ handleEndGame(winner); return; } if(isBoardFull()){ handleEndGame(null); return; } currentPlayer = currentPlayer==='X'?'O':'X'; if(gameMode==='single' && currentPlayer==='O') botMove(); updateStatus(`${playerNames[currentPlayer] || (currentPlayer==='X'?'Player X':'Player O')}'s turn`); }
+function handleCellClick(e){ const clickedCell = e.target.closest('.cell'); if(!clickedCell || !board.contains(clickedCell)) return; const idx=Number(clickedCell.dataset.index); if(!gameActive||gameState[idx]||botThinking) return; if(gameMode==='single' && currentPlayer==='O') return; applyMove(idx,currentPlayer); const winner=checkWinnerForState(gameState); if(winner){ handleEndGame(winner); return; } if(isBoardFull()){ handleEndGame(null); return; } currentPlayer = currentPlayer==='X'?'O':'X'; if(gameMode==='single' && currentPlayer==='O') botMove(); updateStatus(`${playerNames[currentPlayer] || (currentPlayer==='X'?'Player X':'Player O')}'s turn`); }
 
 function resetGame(){ currentPlayer = gameMode==='multiplayer'? nextStartingPlayer : 'X'; gameActive=true; gameState=Array(9).fill(''); botThinking=false; gameActions.classList.add('hidden'); cells.forEach(c=>{ c.textContent=''; c.classList.remove('x','o','win'); }); showWinningLine(null); if(gameMode==='multiplayer') nextStartingPlayer = nextStartingPlayer === 'X' ? 'O' : 'X'; updateStatus(`${playerNames[currentPlayer]}'s turn`); }
 
@@ -136,3 +138,4 @@ modeButtons.forEach(btn=>{ btn.addEventListener('click', ()=>{ gameMode=btn.data
 difficultyButtons.forEach(btn=>{ btn.addEventListener('click', ()=>{ difficulty=btn.dataset.difficulty; difficultyButtons.forEach(b=>b.classList.toggle('active', b===btn)); }); });
 setupForm.addEventListener('submit',(e)=>{ e.preventDefault(); startMatch(); });
 updateModeUI();
+})();

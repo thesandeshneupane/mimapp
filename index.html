@@ -24,10 +24,15 @@
           <h2>Pong</h2>
           <p>Race the ball and defend your side.</p>
         </button>
-        <button class="game-card" data-game="car-race">
-          <span class="game-icon">🏎️</span>
-          <h2>Car Race</h2>
-          <p>Straight-line lane race — jump and dodge obstacles.</p>
+        <button class="game-card" data-game="connect-four">
+          <span class="game-icon">🔴</span>
+          <h2>Connect</h2>
+          <p>Drop four discs in a row horizontally, vertically, or diagonally.</p>
+        </button>
+        <button class="game-card" data-game="checkers">
+          <span class="game-icon">♟️</span>
+          <h2>Checkers</h2>
+          <p>Jump pieces, crown kings, and capture the opponent.</p>
         </button>
       </div>
     </section>
@@ -86,6 +91,95 @@
       </div>
     </section>
 
+    <section class="game-screen hidden" id="checkersSection">
+      <div class="game-container checkers-panel">
+        <button class="back-btn" data-screen="menu">← Back to Menu</button>
+        <h1>Checkers</h1>
+
+        <section class="setup-panel" id="checkersSetupPanel">
+          <h2>Match Setup</h2>
+          <div class="mode-switcher">
+            <button class="mode-btn active" data-checkers-mode="multiplayer">Multiplayer</button>
+            <button class="mode-btn" data-checkers-mode="single">Single Player</button>
+          </div>
+          <form id="checkersSetupForm" class="setup-form">
+            <label for="checkersPlayerOneName">Player 1 Name</label>
+            <input id="checkersPlayerOneName" type="text" maxlength="18" placeholder="Red Player" />
+
+            <div class="player-two-group" id="checkersPlayerTwoGroup">
+              <label for="checkersPlayerTwoName">Player 2 Name</label>
+              <input id="checkersPlayerTwoName" type="text" maxlength="18" placeholder="Black Player" />
+            </div>
+
+            <div class="difficulty-group hidden" id="checkersDifficultyGroup">
+              <label>Bot Difficulty</label>
+              <div class="difficulty-switcher">
+                <button type="button" class="difficulty-btn active" data-checkers-difficulty="easy">Easy</button>
+                <button type="button" class="difficulty-btn" data-checkers-difficulty="medium">Medium</button>
+                <button type="button" class="difficulty-btn" data-checkers-difficulty="hard">Hard</button>
+              </div>
+            </div>
+
+            <button type="submit" class="start-btn" id="checkersStartBtn">Start Match</button>
+          </form>
+        </section>
+
+        <section class="game-area hidden" id="checkersGameArea">
+          <div class="status" id="checkersStatus">Red's turn</div>
+          <div class="board checkers-board" id="checkersBoard"></div>
+          <div class="game-actions hidden" id="checkersGameActions">
+            <button class="action-btn" id="checkersPlayAgainBtn">New Game</button>
+            <button class="action-btn secondary" id="checkersMainMenuBtn">Main Menu</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="game-screen hidden" id="connectSection">
+      <div class="game-container connect-panel">
+        <button class="back-btn" data-screen="menu">← Back to Menu</button>
+        <h1>Connect</h1>
+
+        <section class="setup-panel" id="connectSetupPanel">
+          <h2>Match Setup</h2>
+          <div class="mode-switcher">
+            <button class="mode-btn active" data-connect-mode="multiplayer">Multiplayer</button>
+            <button class="mode-btn" data-connect-mode="single">Single Player</button>
+          </div>
+          <form id="connectSetupForm" class="setup-form">
+            <label for="connectPlayerOneName">Player 1 Name</label>
+            <input id="connectPlayerOneName" type="text" maxlength="18" placeholder="Player 1" />
+
+            <div class="player-two-group" id="connectPlayerTwoGroup">
+              <label for="connectPlayerTwoName">Player 2 Name</label>
+              <input id="connectPlayerTwoName" type="text" maxlength="18" placeholder="Player 2" />
+            </div>
+
+            <div class="difficulty-group hidden" id="connectDifficultyGroup">
+              <label>Bot Difficulty</label>
+              <div class="difficulty-switcher">
+                <button type="button" class="difficulty-btn active" data-connect-difficulty="easy">Easy</button>
+                <button type="button" class="difficulty-btn" data-connect-difficulty="medium">Medium</button>
+                <button type="button" class="difficulty-btn" data-connect-difficulty="hard">Hard</button>
+              </div>
+            </div>
+
+            <button type="submit" class="start-btn" id="connectStartBtn">Start Match</button>
+          </form>
+        </section>
+
+        <section class="game-area hidden" id="connectGameArea">
+          <div class="status" id="connectStatus">Player 1's turn</div>
+          <div class="board connect-board" id="connectBoard"></div>
+          <div class="game-actions hidden" id="connectGameActions">
+            <button class="action-btn" id="connectPlayAgainBtn">New Game</button>
+            <button class="action-btn secondary" id="connectMainMenuBtn">Main Menu</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+
     <section class="game-screen hidden" id="pongSection">
       <div class="game-container pong-panel">
         <button class="back-btn" data-screen="menu">← Back to Menu</button>
@@ -130,52 +224,11 @@
       </div>
     </section>
 
-    <section class="game-screen hidden" id="carSection">
-      <div class="game-container car-panel">
-        <button class="back-btn" data-screen="menu">← Back to Menu</button>
-        <div class="car-header">
-          <h1>Car Race</h1>
-          <div class="car-info">
-            <div id="carLeftLabel"></div>
-            <div id="carRightLabel"></div>
-          </div>
-        </div>
-
-        <section class="car-setup" id="carSetup">
-          <div class="mode-switcher">
-            <button class="car-mode-btn active" data-car-mode="single">Single Player</button>
-            <button class="car-mode-btn" data-car-mode="multiplayer">Multiplayer</button>
-          </div>
-          <div class="car-player-inputs">
-            <input id="carPlayerOneName" type="text" maxlength="18" placeholder="Player 1 Name" />
-            <input id="carPlayerTwoName" type="text" maxlength="18" placeholder="Player 2 Name" class="hidden" />
-          </div>
-
-          <div class="pong-difficulty-group" id="carDifficultyGroup">
-            <label>Bot Level</label>
-            <div class="pong-difficulty-switcher">
-              <button type="button" class="pong-difficulty-btn active" data-pong-difficulty="easy">Easy</button>
-              <button type="button" class="pong-difficulty-btn" data-pong-difficulty="medium">Medium</button>
-              <button type="button" class="pong-difficulty-btn" data-pong-difficulty="hard">Hard</button>
-            </div>
-          </div>
-
-          <div class="car-lives" id="carLives">Lives: 3</div>
-          <button class="start-btn" id="carStartBtn">Start Race</button>
-        </section>
-
-        <div class="car-status" id="carGameStatus"></div>
-        <canvas id="carCanvas" width="900" height="500"></canvas>
-        <div class="car-end-actions hidden" id="carEndActions">
-          <button class="action-btn" id="carRestartBtn">Play Again</button>
-        </div>
-      </div>
-    </section>
   </main>
   <script src="menu.js"></script>
   <script src="tictactoe.js"></script>
+  <script src="connect.js"></script>
+  <script src="checkers.js"></script>
   <script src="pong.js"></script>
-  <script src="car.js"></script>
-  <script src="script.js"></script>
 </body>
 </html>

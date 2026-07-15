@@ -1,0 +1,332 @@
+(function() {
+const checkersSetupPanel = document.getElementById('checkersSetupPanel');
+const checkersSetupForm = document.getElementById('checkersSetupForm');
+const checkersPlayerOneInput = document.getElementById('checkersPlayerOneName');
+const checkersPlayerTwoInput = document.getElementById('checkersPlayerTwoName');
+const checkersPlayerTwoGroup = document.getElementById('checkersPlayerTwoGroup');
+const checkersDifficultyGroup = document.getElementById('checkersDifficultyGroup');
+const checkersStatus = document.getElementById('checkersStatus');
+const checkersBoardElement = document.getElementById('checkersBoard');
+const checkersGameArea = document.getElementById('checkersGameArea');
+const checkersGameActions = document.getElementById('checkersGameActions');
+const checkersPlayAgainBtn = document.getElementById('checkersPlayAgainBtn');
+const checkersMainMenuBtn = document.getElementById('checkersMainMenuBtn');
+const checkersModeButtons = document.querySelectorAll('[data-checkers-mode]');
+const checkersDifficultyButtons = document.querySelectorAll('[data-checkers-difficulty]');
+
+const BOARD_SIZE = 8;
+const DARK_SQUARE = 'dark';
+const LIGHT_SQUARE = 'light';
+const RED = 'red';
+const BLACK = 'black';
+const EMPTY = null;
+
+let gameMode = 'multiplayer';
+let difficulty = 'easy';
+let gameActive = false;
+let currentPlayer = RED;
+let selectedIndex = null;
+let boardState = [];
+let playerNames = { red: 'Red', black: 'Black' };
+let botTimeout = null;
+const BOT_DELAY = 500;
+
+const DIRECTIONS = {
+  red: [-9, -7],
+  black: [7, 9],
+  king: [-9, -7, 7, 9]
+};
+
+function createBoard() {
+  checkersBoardElement.innerHTML = '';
+  boardState = Array(64).fill(EMPTY);
+
+  for (let row = 0; row < BOARD_SIZE; row += 1) {
+    for (let col = 0; col < BOARD_SIZE; col += 1) {
+      const index = row * BOARD_SIZE + col;
+      const square = document.createElement('button');
+      square.type = 'button';
+      square.className = `checkers-square ${((row + col) % 2 === 0) ? LIGHT_SQUARE : DARK_SQUARE}`;
+      square.dataset.index = index;
+      square.addEventListener('click', () => handleSquareClick(index));
+      checkersBoardElement.appendChild(square);
+    }
+  }
+}
+
+function getSquare(index) {
+  return checkersBoardElement.children[index];
+}
+
+function setPiece(index, piece) {
+  boardState[index] = piece;
+  const square = getSquare(index);
+  square.innerHTML = '';
+  square.classList.remove('selected', 'valid');
+  if (piece) {
+    const pieceEl = document.createElement('div');
+    pieceEl.className = `checkers-piece ${piece.color}${piece.king ? ' king' : ''}`;
+    pieceEl.dataset.king = piece.king ? 'K' : '';
+    square.appendChild(pieceEl);
+  }
+}
+
+function initializePieces() {
+  for (let index = 0; index < 24; index += 1) {
+    const row = Math.floor(index / BOARD_SIZE);
+    const col = index % BOARD_SIZE;
+    if ((row + col) % 2 !== 0) {
+      setPiece(index, { color: BLACK, king: false });
+    }
+  }
+
+  for (let index = 40; index < 64; index += 1) {
+    const row = Math.floor(index / BOARD_SIZE);
+    const col = index % BOARD_SIZE;
+    if ((row + col) % 2 !== 0) {
+      setPiece(index, { color: RED, king: false });
+    }
+  }
+}
+
+function updateStatus(message) {
+  checkersStatus.textContent = message;
+}
+
+function resetSelection() {
+  selectedIndex = null;
+  Array.from(checkersBoardElement.children).forEach(square => {
+    square.classList.remove('selected', 'valid');
+  });
+}
+
+function getPiece(index) {
+  return boardState[index];
+}
+
+function isInBounds(index) {
+  return index >= 0 && index < 64;
+}
+
+function getValidMoves(index) {
+  const piece = getPiece(index);
+  if (!piece) return [];
+  const directions = piece.king ? DIRECTIONS.king : DIRECTIONS[piece.color];
+  const moves = [];
+
+  directions.forEach(direction => {
+    const target = index + direction;
+    if (!isInBounds(target)) return;
+    const row = Math.floor(index / BOARD_SIZE);
+    const col = index % BOARD_SIZE;
+    const targetRow = Math.floor(target / BOARD_SIZE);
+    const targetCol = target % BOARD_SIZE;
+    if (Math.abs(targetRow - row) !== 1 || Math.abs(targetCol - col) !== 1) return;
+    if (getPiece(target) === EMPTY && ((targetRow + targetCol) % 2 !== 0)) {
+      moves.push({ type: 'move', target });
+    }
+
+    const jumpTarget = target + direction;
+    if (!isInBounds(jumpTarget)) return;
+    const targetPiece = getPiece(target);
+    if (targetPiece && targetPiece.color !== piece.color && getPiece(jumpTarget) === EMPTY) {
+      const jumpRow = Math.floor(jumpTarget / BOARD_SIZE);
+      const jumpCol = jumpTarget % BOARD_SIZE;
+      if (Math.abs(jumpRow - row) === 2 && Math.abs(jumpCol - col) === 2) {
+        moves.push({ type: 'jump', target: jumpTarget, remove: target });
+      }
+    }
+  });
+
+  return moves;
+}
+
+function highlightMoves(moves) {
+  moves.forEach((move) => {
+    const square = getSquare(move.target);
+    square.classList.add('valid');
+  });
+}
+
+function switchPlayer() {
+  currentPlayer = currentPlayer === RED ? BLACK : RED;
+  updateStatus(`${playerNames[currentPlayer]}'s turn`);
+}
+
+function crownPiece(index) {
+  const piece = getPiece(index);
+  if (!piece) return;
+  const row = Math.floor(index / BOARD_SIZE);
+  if ((piece.color === RED && row === 0) || (piece.color === BLACK && row === 7)) {
+    piece.king = true;
+    setPiece(index, piece);
+  }
+}
+
+function applyMove(index, move) {
+  const piece = getPiece(selectedIndex);
+  setPiece(selectedIndex, EMPTY);
+  setPiece(move.target, piece);
+  if (move.type === 'jump') {
+    setPiece(move.remove, EMPTY);
+  }
+  crownPiece(move.target);
+  resetSelection();
+  switchPlayer();
+}
+
+function handleSquareClick(index) {
+  if (!gameActive) return;
+
+  const piece = getPiece(index);
+  if (selectedIndex === null) {
+    if (piece && piece.color === currentPlayer) {
+      selectedIndex = index;
+      getSquare(index).classList.add('selected');
+      highlightMoves(getValidMoves(index));
+    }
+    return;
+  }
+
+  const moves = getValidMoves(selectedIndex);
+  const chosenMove = moves.find(move => move.target === index);
+  if (chosenMove) {
+    applyMove(index, chosenMove);
+    if (gameMode === 'single' && gameActive && currentPlayer === BLACK) {
+      performBotMove();
+    }
+    return;
+  }
+
+  resetSelection();
+  if (!playerHasMoves()) {
+    handleEndGame(null);
+    return;
+  }
+
+  if (piece && piece.color === currentPlayer) {
+    selectedIndex = index;
+    getSquare(index).classList.add('selected');
+    highlightMoves(getValidMoves(index));
+  }
+}
+
+function getAllMoves(color) {
+  const candidates = [];
+  boardState.forEach((piece, index) => {
+    if (piece && piece.color === color) {
+      const moves = getValidMoves(index);
+      if (moves.length) {
+        candidates.push({ index, moves });
+      }
+    }
+  });
+  return candidates;
+}
+
+function playerHasMoves() {
+  return getAllMoves(currentPlayer).length > 0;
+}
+
+function performBotMove() {
+  if (botTimeout) {
+    clearTimeout(botTimeout);
+  }
+
+  botTimeout = setTimeout(() => {
+    const moves = getAllMoves(BLACK);
+    if (!moves.length) {
+      handleEndGame(currentPlayer === RED ? BLACK : RED);
+      return;
+    }
+
+    let choice = moves[0];
+    if (difficulty === 'medium') {
+      choice = moves[Math.floor(Math.random() * moves.length)];
+    } else if (difficulty === 'hard') {
+      choice = moves.reduce((best, current) => {
+        return current.moves.length > best.moves.length ? current : best;
+      }, choice);
+    }
+
+    const move = choice.moves[Math.floor(Math.random() * choice.moves.length)];
+    selectedIndex = choice.index;
+    applyMove(choice.index, move);
+  }, BOT_DELAY);
+}
+
+function handleEndGame(winner) {
+  gameActive = false;
+  checkersGameActions.classList.remove('hidden');
+  if (winner) {
+    updateStatus(`${playerNames[winner]} wins!`);
+  } else {
+    updateStatus("It's a draw!");
+  }
+}
+
+function resetGame() {
+  gameActive = true;
+  currentPlayer = RED;
+  selectedIndex = null;
+  createBoard();
+  initializePieces();
+  resetSelection();
+  updateStatus(`${playerNames.red}'s turn`);
+  checkersGameActions.classList.add('hidden');
+}
+
+function updateModeUI() {
+  if (gameMode === 'single') {
+    checkersPlayerTwoGroup.classList.add('hidden');
+    checkersDifficultyGroup.classList.remove('hidden');
+  } else {
+    checkersPlayerTwoGroup.classList.remove('hidden');
+    checkersDifficultyGroup.classList.add('hidden');
+  }
+}
+
+function startMatch() {
+  const redName = checkersPlayerOneInput.value.trim() || 'Red';
+  const blackName = gameMode === 'single' ? 'Bot' : (checkersPlayerTwoInput.value.trim() || 'Black');
+  playerNames = { red: redName, black: blackName };
+  checkersSetupPanel.classList.add('hidden');
+  checkersGameArea.classList.remove('hidden');
+  checkersGameActions.classList.add('hidden');
+  resetGame();
+}
+
+function stopCheckers() {
+  gameActive = false;
+}
+
+function init() {
+  checkersModeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      gameMode = btn.dataset.checkersMode;
+      checkersModeButtons.forEach((b) => b.classList.toggle('active', b === btn));
+      updateModeUI();
+    });
+  });
+
+  checkersDifficultyButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      difficulty = btn.dataset.checkersDifficulty;
+      checkersDifficultyButtons.forEach((b) => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  checkersSetupForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    startMatch();
+  });
+
+  checkersPlayAgainBtn.addEventListener('click', resetGame);
+  checkersMainMenuBtn.addEventListener('click', () => showScreen('menu'));
+
+  updateModeUI();
+}
+
+init();
+window.stopCheckers = stopCheckers;
+})();

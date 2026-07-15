@@ -1,19 +1,22 @@
 const menuSection = document.getElementById('mainMenu');
 const ticTacToeSection = document.getElementById('ticTacToeSection');
+const connectSection = document.getElementById('connectSection');
+const checkersSection = document.getElementById('checkersSection');
 const pongSection = document.getElementById('pongSection');
-const carSection = document.getElementById('carSection');
 
 function showScreen(screen) {
   menuSection.classList.toggle('hidden', screen !== 'menu');
   ticTacToeSection.classList.toggle('hidden', screen !== 'tic-tac-toe');
+  connectSection.classList.toggle('hidden', screen !== 'connect');
+  checkersSection.classList.toggle('hidden', screen !== 'checkers');
   pongSection.classList.toggle('hidden', screen !== 'pong');
-  if (carSection) carSection.classList.toggle('hidden', screen !== 'car');
 
   if (screen !== 'pong' && typeof stopPong === 'function') {
     stopPong();
   }
-  if (screen !== 'car' && typeof stopCar === 'function') {
-    stopCar();
+
+  if (screen !== 'checkers' && typeof stopCheckers === 'function') {
+    stopCheckers();
   }
 
   if (screen === 'pong' && document.getElementById('pongEndActions')) {
@@ -51,13 +54,22 @@ menuButtons.forEach((button) => {
       const pongStatus = document.getElementById('pongStatus');
       if (pongSetup) pongSetup.classList.remove('hidden');
       if (pongStatus) pongStatus.classList.add('hidden');
-    } else if (selectedGame === 'car-race') {
-      showScreen('car');
-      if (typeof resizeCanvas === 'function') resizeCanvas();
-      const carSetup = document.getElementById('carSetup');
-      const carStatus = document.getElementById('carGameStatus');
-      if (carSetup) carSetup.classList.remove('hidden');
-      if (carStatus) carStatus.classList.add('hidden');
+    } else if (selectedGame === 'connect-four') {
+      showScreen('connect');
+      const connectSetup = document.getElementById('connectSetupPanel');
+      const connectGameArea = document.getElementById('connectGameArea');
+      const connectGameActions = document.getElementById('connectGameActions');
+      if (connectSetup) connectSetup.classList.remove('hidden');
+      if (connectGameArea) connectGameArea.classList.add('hidden');
+      if (connectGameActions) connectGameActions.classList.add('hidden');
+    } else if (selectedGame === 'checkers') {
+      showScreen('checkers');
+      const checkersSetup = document.getElementById('checkersSetupPanel');
+      const checkersGameArea = document.getElementById('checkersGameArea');
+      const checkersGameActions = document.getElementById('checkersGameActions');
+      if (checkersSetup) checkersSetup.classList.remove('hidden');
+      if (checkersGameArea) checkersGameArea.classList.add('hidden');
+      if (checkersGameActions) checkersGameActions.classList.add('hidden');
     }
   });
 });
