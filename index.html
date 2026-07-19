@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <link rel="icon" type="image/jpeg" href="logo.jpeg">
   <title>Multiplayer in Multiverse</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="retro.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -13,27 +15,41 @@
         <p class="eyebrow">Multiplayer in Multiverse</p>
         <h1>Choose a Game</h1>
       </div>
-      <div class="game-cards">
-        <button class="game-card" data-game="tic-tac-toe">
-          <span class="game-icon">✖️</span>
-          <h2>Tic Tac Toe</h2>
-          <p>Play classic turns against another player or the bot.</p>
-        </button>
-        <button class="game-card" data-game="pong">
-          <span class="game-icon">🏓</span>
-          <h2>Pong</h2>
-          <p>Race the ball and defend your side.</p>
-        </button>
-        <button class="game-card" data-game="connect-four">
-          <span class="game-icon">🔴</span>
-          <h2>Connect</h2>
-          <p>Drop four discs in a row horizontally, vertically, or diagonally.</p>
-        </button>
-        <button class="game-card" data-game="checkers">
-          <span class="game-icon">♟️</span>
-          <h2>Checkers</h2>
-          <p>Jump pieces, crown kings, and capture the opponent.</p>
-        </button>
+      <div class="menu-group">
+        <h2>Multiplayer Games</h2>
+        <div class="game-cards">
+          <button class="game-card" data-game="tic-tac-toe">
+            <span class="game-icon">✖️</span>
+            <h2>Tic Tac Toe</h2>
+            <p>Play classic turns against another player or the bot.</p>
+          </button>
+          <button class="game-card" data-game="pong">
+            <span class="game-icon">🏓</span>
+            <h2>Pong</h2>
+            <p>Race the ball and defend your side.</p>
+          </button>
+          <button class="game-card" data-game="connect-four">
+            <span class="game-icon">🔴</span>
+            <h2>Connect</h2>
+            <p>Drop four discs in a row horizontally, vertically, or diagonally.</p>
+          </button>
+          <button class="game-card" data-game="checkers">
+            <span class="game-icon">♟️</span>
+            <h2>Checkers</h2>
+            <p>Jump pieces, crown kings, and capture the opponent.</p>
+          </button>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <h2>Single Player Games</h2>
+        <div class="game-cards">
+          <button class="game-card" data-game="retro">
+            <span class="game-icon">🏎️</span>
+            <h2>Retro Racer</h2>
+            <p>Dodge traffic, beat your high score, and race in classic retro style.</p>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -224,11 +240,79 @@
       </div>
     </section>
 
+    <section class="game-screen hidden" id="retroSection">
+  <div class="game-container retro-panel">
+
+    <div id="game-container">
+
+      <div id="game-screen" class="screen active">
+
+        <div id="hud">
+
+          <div class="hud-item">
+            <span class="hud-label">SCORE</span>
+            <span class="hud-value" id="hud-score">0</span>
+          </div>
+
+          <div class="hud-item">
+            <span class="hud-label">SPEED</span>
+            <span class="hud-value" id="hud-speed">1</span>
+          </div>
+
+          <div class="hud-item">
+            <span class="hud-label">HI-SCORE</span>
+            <span class="hud-value" id="hud-highscore">0</span>
+          </div>
+
+        </div>
+
+        <canvas id="game-canvas"></canvas>
+
+      </div>
+
+      <!-- Game Over -->
+      <div id="gameover-screen" class="screen">
+
+        <div class="gameover-content">
+
+          <h2 class="gameover-title">
+            GAME OVER
+          </h2>
+
+          <div class="crash-emoji">
+            💥
+          </div>
+
+          <p class="final-score">
+            Score:
+            <span id="final-score">0</span>
+          </p>
+
+          <p class="high-score-msg" id="high-score-msg"></p>
+
+          <button id="btn-restart" class="retro-btn">
+            ↻ RESTART
+          </button>
+
+          <button id="btn-menu" class="retro-btn secondary">
+            ◂ MENU
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
   </main>
   <script src="menu.js"></script>
   <script src="tictactoe.js"></script>
   <script src="connect.js"></script>
   <script src="checkers.js"></script>
   <script src="pong.js"></script>
+  <script src="retro.js"></script>
 </body>
 </html>

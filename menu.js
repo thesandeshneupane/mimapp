@@ -3,6 +3,7 @@ const ticTacToeSection = document.getElementById('ticTacToeSection');
 const connectSection = document.getElementById('connectSection');
 const checkersSection = document.getElementById('checkersSection');
 const pongSection = document.getElementById('pongSection');
+const retroSection = document.getElementById('retroSection');
 
 function showScreen(screen) {
   menuSection.classList.toggle('hidden', screen !== 'menu');
@@ -10,6 +11,7 @@ function showScreen(screen) {
   connectSection.classList.toggle('hidden', screen !== 'connect');
   checkersSection.classList.toggle('hidden', screen !== 'checkers');
   pongSection.classList.toggle('hidden', screen !== 'pong');
+  retroSection.classList.toggle('hidden', screen !== 'retro');
 
   if (screen !== 'pong' && typeof stopPong === 'function') {
     stopPong();
@@ -23,6 +25,7 @@ function showScreen(screen) {
     document.getElementById('pongEndActions').classList.add('hidden');
   }
 
+  
   if (screen === 'menu') {
     const setupPanel = document.getElementById('setupPanel');
     const gameArea = document.getElementById('gameArea');
@@ -70,6 +73,11 @@ menuButtons.forEach((button) => {
       if (checkersSetup) checkersSetup.classList.remove('hidden');
       if (checkersGameArea) checkersGameArea.classList.add('hidden');
       if (checkersGameActions) checkersGameActions.classList.add('hidden');
+    } else if (selectedGame === 'retro') {
+      showScreen('retro');
+      if (window.retroRacer) {
+        window.retroRacer.startGame();
+      }
     }
   });
 });

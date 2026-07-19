@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🏎️ Retro Racer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="game-container">
+    <!-- Title Screen -->
+    <div id="title-screen" class="screen active">
+      <div class="title-content">
+        <h1 class="game-title">RETRO<br>RACER</h1>
+        <div class="title-car">🏎️</div>
+        <button id="btn-play" class="retro-btn">▶ PLAY</button>
+        <button id="btn-connect" class="retro-btn secondary">📱 CONNECT PHONE</button>
+        <button id="btn-ai" class="retro-btn secondary">🤖 AI MODE</button>
+        <div id="connection-panel" class="hidden">
+          <div id="qr-container">
+            <img id="qr-code" alt="QR Code">
+          </div>
+          <p class="room-id">Room: <span id="room-id-display">---</span></p>
+          <p class="connection-info" id="connection-info">Waiting for controller...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+      <div id="hud">
+        <div class="hud-item">
+          <span class="hud-label">SCORE</span>
+          <span class="hud-value" id="hud-score">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">SPEED</span>
+          <span class="hud-value" id="hud-speed">1</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">HI-SCORE</span>
+          <span class="hud-value" id="hud-highscore">0</span>
+        </div>
+        <div class="hud-item controller-status" id="hud-controller">
+          <span class="status-dot disconnected" id="controller-dot"></span>
+          <span id="controller-label">No Controller</span>
+        </div>
+      </div>
+      <canvas id="game-canvas"></canvas>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameover-screen" class="screen">
+      <div class="gameover-content">
+        <h2 class="gameover-title">GAME OVER</h2>
+        <div class="crash-emoji">💥</div>
+        <p class="final-score">Score: <span id="final-score">0</span></p>
+        <p class="high-score-msg" id="high-score-msg"></p>
+        <button id="btn-restart" class="retro-btn">↻ RESTART</button>
+        <button id="btn-menu" class="retro-btn secondary">◂ MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/renderer.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/enemy.js"></script>
+  <script src="js/collision.js"></script>
+  <script src="js/score.js"></script>
+  <script src="js/controls.js"></script>
+  <script src="js/websocket-client.js"></script>
+  <script src="js/ai-driver.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
