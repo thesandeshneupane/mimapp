@@ -5,12 +5,17 @@
   box-sizing: border-box;
 }
 
+html {
+  min-height: 100%;
+}
+
 body {
   background: #000;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   font-family: 'Press Start 2P', monospace;
   color: #00ff00;
-  height: 100vh;
+  min-height: 100vh;
   width: 100vw;
 }
 
