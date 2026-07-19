@@ -127,6 +127,44 @@
   animation: hudGlow 3.5s ease-in-out infinite alternate;
 }
 
+#retroSection #retro-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  z-index: 12;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+#retroSection .retro-control-btn {
+  pointer-events: auto;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid #00ff00;
+  background: rgba(0, 0, 0, 0.8);
+  color: #00ff00;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.24);
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+#retroSection .retro-control-btn:hover,
+#retroSection .retro-control-btn:focus {
+  background: rgba(0, 255, 0, 0.16);
+  transform: scale(1.04);
+}
+
+#retroSection .retro-control-btn:active {
+  transform: scale(0.96);
+}
+
 #retroSection .hud-item {
   display: flex;
   flex-direction: column;

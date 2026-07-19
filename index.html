@@ -50,6 +50,11 @@
             <h2>Retro Racer</h2>
             <p>Dodge traffic, beat your high score, and race in classic retro style.</p>
           </button>
+          <button class="game-card" data-game="flappy">
+            <span class="game-icon">🐦</span>
+            <h2>Flappy Bird</h2>
+            <p>Keep the bird airborne, avoid pipes, and protect its lives.</p>
+          </button>
         </div>
       </div>
 
@@ -247,7 +252,17 @@
         <div class="pong-end-actions hidden" id="pongEndActions">
           <button class="action-btn" id="pongRestartBtn">Play Again</button>
         </div>
-        <canvas id="pongCanvas" width="900" height="500"></canvas>
+        <div class="pong-arena">
+          <div class="pong-controls pong-controls-left" id="pong-left-controls">
+            <button id="pong-btn-left-up" type="button" class="pong-control-btn">▲</button>
+            <button id="pong-btn-left-down" type="button" class="pong-control-btn">▼</button>
+          </div>
+          <canvas id="pongCanvas" width="900" height="500"></canvas>
+          <div class="pong-controls pong-controls-right" id="pong-right-controls">
+            <button id="pong-btn-right-up" type="button" class="pong-control-btn">▲</button>
+            <button id="pong-btn-right-down" type="button" class="pong-control-btn">▼</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -275,6 +290,11 @@
             <span class="hud-value" id="retro-hud-highscore">0</span>
           </div>
 
+        </div>
+
+        <div id="retro-controls">
+          <button id="retro-btn-left" type="button" class="retro-control-btn">←</button>
+          <button id="retro-btn-right" type="button" class="retro-control-btn">→</button>
         </div>
 
         <canvas id="retro-game-canvas"></canvas>
@@ -318,6 +338,44 @@
   </div>
 </section>
 
+    <section class="game-screen hidden" id="flappySection">
+      <div class="game-container flappy-panel">
+        <button class="back-btn" data-screen="menu">← Back to Menu</button>
+        <h1>Flappy Bird</h1>
+
+        <div class="flappy-hud" id="flappyHud">
+          <div class="hud-item">
+            <span class="hud-label">SCORE</span>
+            <span class="hud-value" id="flappy-hud-score">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">LIVES</span>
+            <span class="hud-value" id="flappy-hud-lives">3</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">HI-SCORE</span>
+            <span class="hud-value" id="flappy-hud-highscore">0</span>
+          </div>
+        </div>
+
+        <p class="flappy-instructions">Click or press Space to flap. Avoid the pipes and do not hit the top or bottom.</p>
+        <button id="flappyStartBtn" class="start-btn">Start Game</button>
+
+        <div class="flappy-canvas-wrapper">
+          <canvas id="flappyCanvas"></canvas>
+        </div>
+
+        <div id="flappyGameOver" class="gameover-panel hidden">
+          <p class="gameover-title">GAME OVER</p>
+          <p class="final-score">Score: <span id="flappy-final-score">0</span></p>
+          <p class="high-score-msg" id="flappy-high-score-msg"></p>
+          <div class="game-actions">
+            <button id="flappyRestartBtn" class="action-btn">Play Again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
   <script src="menu.js"></script>
   <script src="tictactoe.js"></script>
@@ -325,5 +383,4 @@
   <script src="checkers.js"></script>
   <script src="pong.js"></script>
   <script src="retro.js"></script>
-</body>
-</html>
+  <script src="flappy.js"></script>

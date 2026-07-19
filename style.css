@@ -213,6 +213,93 @@ button {
   align-items: center;
 }
 
+.flappy-panel {
+  width: min(95vw, 980px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.flappy-hud {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 860px;
+  margin-bottom: 10px;
+}
+
+.flappy-hud .hud-item {
+  display: grid;
+  gap: 6px;
+  padding: 16px 18px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid #334155;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.flappy-hud .hud-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+
+.flappy-hud .hud-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.flappy-instructions {
+  max-width: 760px;
+  text-align: center;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+.flappy-canvas-wrapper {
+  width: 100%;
+  max-width: 900px;
+  border: 2px solid #334155;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #020617;
+}
+
+.gameover-panel {
+  width: min(100%, 760px);
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid #334155;
+  border-radius: 18px;
+  padding: 22px;
+  text-align: center;
+  display: grid;
+  gap: 14px;
+}
+
+.gameover-title {
+  font-size: 1.6rem;
+  color: #f87171;
+}
+
+.gameover-panel .final-score,
+.gameover-panel .high-score-msg {
+  color: #cbd5e1;
+}
+
+.gameover-panel .game-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.gameover-panel .action-btn {
+  width: auto;
+}
+
 .pong-header {
   width: 100%;
   display: flex;
@@ -347,11 +434,68 @@ button {
 #pongCanvas {
   margin: 0 auto;
   width: 100%;
+  max-width: 900px;
   height: auto;
   display: block;
   background: #020617;
   border-radius: 12px;
   border: 2px solid #1e293b;
+}
+
+.pong-arena {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto 10px;
+}
+
+.pong-controls {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.pong-controls-left {
+  left: -76px;
+}
+
+.pong-controls-right {
+  right: -76px;
+}
+
+.pong-controls.hidden {
+  display: none;
+}
+
+.pong-control-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  border: 2px solid #38bdf8;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.pong-control-btn:hover,
+.pong-control-btn:focus {
+  background: rgba(56, 189, 248, 0.15);
+  transform: scale(1.03);
+}
+
+.pong-control-btn:active {
+  transform: scale(0.96);
 }
 
 .setup-panel {

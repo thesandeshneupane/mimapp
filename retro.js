@@ -1122,6 +1122,22 @@ class Game {
         window.showScreen('menu');
       }
     });
+
+    // On-screen controls for users who prefer buttons over keyboard
+    const retroLeftButton = document.getElementById('retro-btn-left');
+    const retroRightButton = document.getElementById('retro-btn-right');
+
+    if (retroLeftButton) {
+      retroLeftButton.addEventListener('click', () => {
+        if (this.state === 'playing') this.player.moveLeft();
+      });
+    }
+
+    if (retroRightButton) {
+      retroRightButton.addEventListener('click', () => {
+        if (this.state === 'playing') this.player.moveRight();
+      });
+    }
   }
 
 

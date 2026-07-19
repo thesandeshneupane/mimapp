@@ -4,6 +4,7 @@ const connectSection = document.getElementById('connectSection');
 const checkersSection = document.getElementById('checkersSection');
 const pongSection = document.getElementById('pongSection');
 const retroSection = document.getElementById('retroSection');
+const flappySection = document.getElementById('flappySection');
 
 function showScreen(screen) {
   menuSection.classList.toggle('hidden', screen !== 'menu');
@@ -12,6 +13,7 @@ function showScreen(screen) {
   checkersSection.classList.toggle('hidden', screen !== 'checkers');
   pongSection.classList.toggle('hidden', screen !== 'pong');
   retroSection.classList.toggle('hidden', screen !== 'retro');
+  flappySection.classList.toggle('hidden', screen !== 'flappy');
 
   if (screen !== 'pong' && typeof stopPong === 'function') {
     stopPong();
@@ -19,6 +21,10 @@ function showScreen(screen) {
 
   if (screen !== 'checkers' && typeof stopCheckers === 'function') {
     stopCheckers();
+  }
+
+  if (screen !== 'flappy' && typeof stopFlappy === 'function') {
+    stopFlappy();
   }
 
   if (screen === 'pong' && document.getElementById('pongEndActions')) {
@@ -77,6 +83,11 @@ menuButtons.forEach((button) => {
       showScreen('retro');
       if (window.retroRacer) {
         window.retroRacer.startGame();
+      }
+    } else if (selectedGame === 'flappy') {
+      showScreen('flappy');
+      if (window.flappyGame) {
+        window.flappyGame.resetGame();
       }
     }
   });
