@@ -1,22 +1,16 @@
- /* ─── Reset & Base ──────────────────────────────────────────── */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  min-height: 100%;
-}
-
-body {
+ /* ─── Retro Racer Section ────────────────────────────────────── */
+#retroSection {
   background: #000;
-  overflow-x: hidden;
-  overflow-y: auto;
   font-family: 'Press Start 2P', monospace;
   color: #00ff00;
+  overflow-x: hidden;
+  overflow-y: auto;
   min-height: 100vh;
   width: 100vw;
+}
+
+#retroSection .game-container {
+  position: relative;
 }
 
 /* ─── Game Container ────────────────────────────────────────── */
@@ -31,7 +25,7 @@ body {
 } */
 
 /* ─── Screens ───────────────────────────────────────────────── */
-.screen {
+#retroSection .screen {
   position: absolute;
   top: 0;
   left: 0;
@@ -42,17 +36,17 @@ body {
   align-items: center;
 }
 
-.screen.active {
+#retroSection .screen.active {
   display: flex;
 }
 
 /* ─── Title Screen ──────────────────────────────────────────── */
-.title-content {
+#retroSection .title-content {
   text-align: center;
   animation: fadeIn 0.5s ease-in;
 }
 
-.game-title {
+#retroSection .game-title {
   font-size: 3rem;
   color: #00ff00;
   text-shadow:
@@ -64,14 +58,14 @@ body {
   line-height: 1.3;
 }
 
-.title-car {
+#retroSection .title-car {
   font-size: 4rem;
   margin: 1.5rem 0;
   animation: bounce 1s infinite alternate;
 }
 
 /* ─── Retro Buttons ─────────────────────────────────────────── */
-.retro-btn {
+#retroSection .retro-btn {
   font-family: 'Press Start 2P', monospace;
   font-size: 0.9rem;
   padding: 15px 30px;
@@ -88,23 +82,23 @@ body {
   text-transform: uppercase;
 }
 
-.retro-btn:hover {
+#retroSection .retro-btn:hover {
   background: #00ff00;
   color: #000;
   box-shadow: 0 0 15px #00ff00;
 }
 
-.retro-btn:active {
+#retroSection .retro-btn:active {
   transform: scale(0.95);
 }
 
-.retro-btn.secondary {
+#retroSection .retro-btn.secondary {
   border-color: #008800;
   color: #008800;
   font-size: 0.7rem;
 }
 
-.retro-btn.secondary:hover {
+#retroSection .retro-btn.secondary:hover {
   background: #008800;
   color: #000;
   box-shadow: 0 0 15px #008800;
@@ -112,52 +106,53 @@ body {
 
 
 /* ─── HUD ───────────────────────────────────────────────────── */
-#hud {
+#retroSection #retro-hud {
   position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 16px;
+  left: 16px;
+  transform: none;
   z-index: 10;
   display: flex;
-  justify-content: center;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 12px;
-  padding: 12px 18px;
+  padding: 16px;
   background: rgba(0, 0, 0, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
+  border-radius: 18px;
   box-shadow: 0 0 35px rgba(59, 130, 246, 0.18), inset 0 0 1px rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(10px);
-  max-width: calc(100% - 32px);
+  max-width: calc(40vw - 32px);
+  min-width: 220px;
   animation: hudGlow 3.5s ease-in-out infinite alternate;
 }
 
-.hud-item {
+#retroSection .hud-item {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  min-width: 110px;
+  align-items: flex-start;
+  min-width: 150px;
   padding: 12px 16px;
-  border-radius: 999px;
+  border-radius: 18px;
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.5));
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 0 18px rgba(0, 0, 0, 0.2);
   text-shadow: 0 0 10px rgba(255, 255, 255, 0.12);
 }
 
-.hud-item:nth-child(1) {
+#retroSection .hud-item:nth-child(1) {
   background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.28), rgba(15, 23, 42, 0.8));
 }
 
-.hud-item:nth-child(2) {
+#retroSection .hud-item:nth-child(2) {
   background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.28), rgba(15, 23, 42, 0.8));
 }
 
-.hud-item:nth-child(3) {
+#retroSection .hud-item:nth-child(3) {
   background: radial-gradient(circle at top left, rgba(245, 158, 11, 0.28), rgba(15, 23, 42, 0.8));
 }
 
-.hud-label {
+#retroSection .hud-label {
   display: block;
   font-size: 0.65rem;
   color: rgba(249, 250, 251, 0.75);
@@ -165,7 +160,7 @@ body {
   letter-spacing: 0.08em;
 }
 
-.hud-value {
+#retroSection .hud-value {
   font-size: 1.05rem;
   font-weight: 800;
   color: #f8fafc;
@@ -181,47 +176,47 @@ body {
   }
 }
 
-.controller-status {
+#retroSection .controller-status {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.status-dot {
+#retroSection .status-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
   display: inline-block;
 }
 
-.status-dot.connected {
+#retroSection .status-dot.connected {
   background: #00ff00;
   box-shadow: 0 0 6px #00ff00;
 }
 
-.status-dot.disconnected {
+#retroSection .status-dot.disconnected {
   background: #ff0000;
 }
 
-#controller-label {
+#retroSection #controller-label {
   font-size: 0.5rem;
   color: #888;
 }
 
 /* ─── Canvas ────────────────────────────────────────────────── */
-#game-canvas {
+#retroSection #retro-game-canvas {
   display: block;
   background: #1a1a2e;
   image-rendering: pixelated;
 }
 
 /* ─── Game Over ─────────────────────────────────────────────── */
-.gameover-content {
+#retroSection .gameover-content {
   text-align: center;
   animation: shakeIn 0.5s ease-out;
 }
 
-.gameover-title {
+#retroSection .gameover-title {
   font-size: 2.5rem;
   color: #ff0000;
   text-shadow:
@@ -230,18 +225,18 @@ body {
   margin-bottom: 1rem;
 }
 
-.crash-emoji {
+#retroSection .crash-emoji {
   font-size: 5rem;
   margin: 1rem 0;
 }
 
-.final-score {
+#retroSection .final-score {
   font-size: 1.2rem;
   color: #ffff00;
   margin: 1rem 0;
 }
 
-.high-score-msg {
+#retroSection .high-score-msg {
   font-size: 0.8rem;
   color: #00ff00;
   margin-bottom: 1rem;

@@ -1050,7 +1050,7 @@ class AIDriver {
  */
 class Game {
   constructor() {
-    this.canvas = document.getElementById('game-canvas');
+    this.canvas = document.getElementById('retro-game-canvas');
     this.renderer = new Renderer(this.canvas);
     this.player = new Player(this.renderer);
     this.enemyManager = new EnemyManager(this.renderer);
@@ -1112,11 +1112,11 @@ class Game {
 
   setupUI() {
     // Game over buttons
-    document.getElementById('btn-restart').addEventListener('click', () => {
+    document.getElementById('retro-btn-restart').addEventListener('click', () => {
       this.startGame();
     });
 
-    document.getElementById('btn-menu').addEventListener('click', () => {
+    document.getElementById('retro-btn-menu').addEventListener('click', () => {
       this.state = 'menu';
       if (typeof window.showScreen === 'function') {
         window.showScreen('menu');
@@ -1130,7 +1130,7 @@ class Game {
     this.state = 'countdown';
     this.countdownValue = 3;
     this.countdownTimer = 0;
-    this.showScreen('game-screen');
+    this.showScreen('retro-game-screen');
     this.startGameLoop();
   }
 
@@ -1256,11 +1256,11 @@ class Game {
   }
 
   updateHUD(speed) {
-    document.getElementById('hud-score').textContent =
+    document.getElementById('retro-hud-score').textContent =
       this.scoreManager.displayScore.toLocaleString();
-    document.getElementById('hud-speed').textContent =
+    document.getElementById('retro-hud-speed').textContent =
       speed.toFixed(1);
-    document.getElementById('hud-highscore').textContent =
+    document.getElementById('retro-hud-highscore').textContent =
       this.scoreManager.highScore.toLocaleString();
   }
 
@@ -1271,10 +1271,10 @@ class Game {
 
     // Short delay to show explosion
     setTimeout(() => {
-      document.getElementById('final-score').textContent =
+      document.getElementById('retro-final-score').textContent =
         this.scoreManager.score.toLocaleString();
 
-      const highScoreMsg = document.getElementById('high-score-msg');
+      const highScoreMsg = document.getElementById('retro-high-score-msg');
       if (isNewHighScore) {
         highScoreMsg.textContent = '🏆 NEW HIGH SCORE! 🏆';
         highScoreMsg.style.color = '#FFD700';
@@ -1283,7 +1283,7 @@ class Game {
         highScoreMsg.style.color = '#00ff00';
       }
 
-      this.showScreen('gameover-screen');
+      this.showScreen('retro-gameover-screen');
 
       if (this.wsClient.connected) {
         this.wsClient.sendGameState({
@@ -1301,7 +1301,7 @@ class Game {
 
     const backButton = document.querySelector('#retroSection .back-btn');
     if (backButton) {
-      backButton.style.display = screenId === 'gameover-screen' ? 'none' : '';
+      backButton.style.display = screenId === 'retro-gameover-screen' ? 'none' : '';
     }
   }
 }

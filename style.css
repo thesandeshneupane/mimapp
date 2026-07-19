@@ -126,16 +126,21 @@ button {
   gap: 12px;
 }
 
-.footer-link {
+.footer-link,
+.footer-copy a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: #7dd3fc;
   text-decoration: none;
   border: 1px solid rgba(56, 189, 248, 0.28);
   padding: 10px 16px;
   border-radius: 999px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
-.footer-link:hover {
+.footer-link:hover,
+.footer-copy a:hover {
   background: rgba(56, 189, 248, 0.08);
   transform: translateY(-1px);
   box-shadow: 0 0 16px rgba(56, 189, 248, 0.18);
