@@ -79,6 +79,12 @@ button {
   border-color: #38bdf8;
 }
 
+.game-card.recent {
+  border-color: #facc15;
+  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.15);
+  transform: translateY(-3px);
+}
+
 .game-icon {
   display: inline-grid;
   place-items: center;
@@ -442,6 +448,27 @@ button {
   border: 2px solid #1e293b;
 }
 
+.move-tracker {
+  margin: 12px auto;
+  color: #7dd3fc;
+  font-size: 0.98rem;
+  text-align: center;
+  width: min(100%, 900px);
+}
+
+.checkers-square.last-move-from,
+.checkers-square.last-move-to {
+  box-shadow: inset 0 0 0 3px rgba(56, 189, 248, 0.9);
+}
+
+.checkers-square.last-move-from {
+  outline: 2px solid rgba(56, 189, 248, 0.8);
+}
+
+.checkers-square.last-move-to {
+  outline: 2px solid rgba(236, 72, 153, 0.85);
+}
+
 .pong-arena {
   position: relative;
   display: flex;
@@ -486,6 +513,7 @@ button {
   font-size: 1.2rem;
   cursor: pointer;
   transition: transform 0.12s ease, background 0.12s ease;
+  touch-action: manipulation;
 }
 
 .pong-control-btn:hover,
@@ -496,6 +524,46 @@ button {
 
 .pong-control-btn:active {
   transform: scale(0.96);
+}
+
+@media (max-width: 760px) {
+  .pong-arena {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .pong-controls {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    transform: none;
+    flex-direction: row;
+    gap: 12px;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+  }
+
+  .pong-controls-left {
+    order: 2;
+  }
+
+  .pong-controls-right {
+    order: 0;
+  }
+
+  .pong-controls-left,
+  .pong-controls-right {
+    width: auto;
+  }
+
+  .pong-control-btn {
+    width: 64px;
+    height: 64px;
+    font-size: 1.3rem;
+  }
 }
 
 .setup-panel {

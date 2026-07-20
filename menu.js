@@ -6,6 +6,27 @@ const pongSection = document.getElementById('pongSection');
 const retroSection = document.getElementById('retroSection');
 const flappySection = document.getElementById('flappySection');
 
+const screenToMenuKey = {
+  'tic-tac-toe': 'tic-tac-toe',
+  connect: 'connect-four',
+  checkers: 'checkers',
+  pong: 'pong',
+  retro: 'retro',
+  flappy: 'flappy'
+};
+
+let lastVisitedGame = null;
+
+function highlightLastVisitedGameCard() {
+  if (!lastVisitedGame) return;
+  const gameKey = screenToMenuKey[lastVisitedGame] || lastVisitedGame;
+  const card = document.querySelector(`[data-game="${gameKey}"]`);
+  if (!card) return;
+  card.classList.add('recent');
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => card.classList.remove('recent'), 2000);
+}
+
 function showScreen(screen) {
   menuSection.classList.toggle('hidden', screen !== 'menu');
   ticTacToeSection.classList.toggle('hidden', screen !== 'tic-tac-toe');
@@ -39,6 +60,9 @@ function showScreen(screen) {
     if (setupPanel) setupPanel.classList.remove('hidden');
     if (gameArea) gameArea.classList.add('hidden');
     if (gameActions) gameActions.classList.add('hidden');
+    highlightLastVisitedGameCard();
+  } else if (screenToMenuKey[screen]) {
+    lastVisitedGame = screen;
   }
 }
 

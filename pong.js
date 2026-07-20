@@ -17,6 +17,7 @@ const pongRestartBtn = document.getElementById('pongRestartBtn');
 const pongPlayerTwoGroup = document.getElementById('pongPlayerTwoGroup');
 const pongLeftControls = document.getElementById('pong-left-controls');
 const pongRightControls = document.getElementById('pong-right-controls');
+const pongArena = document.querySelector('.pong-arena');
 const pongBtnLeftUp = document.getElementById('pong-btn-left-up');
 const pongBtnLeftDown = document.getElementById('pong-btn-left-down');
 const pongBtnRightUp = document.getElementById('pong-btn-right-up');
@@ -85,7 +86,7 @@ function startPong(){ if(pongRunning) return; pongPlayerOne = pongPlayerOneName.
     if(!pongRunning) return;
 
     const paddleHeight = 90;
-    const paddleSpeed = 6;
+    const paddleSpeed = 7;
 
     if (keys.w) leftPaddleY = Math.max(0,leftPaddleY-paddleSpeed);
     if (keys.s) leftPaddleY = Math.min(pongCanvas.height-paddleHeight,leftPaddleY+paddleSpeed);
@@ -139,35 +140,34 @@ function updatePongControlVisibility() {
   }
 }
 
-if (pongBtnLeftUp) {
-  pongBtnLeftUp.addEventListener('click', () => {
+const pongButtonControls = [
+  { button: pongBtnLeftUp, key: 'w' },
+  { button: pongBtnLeftDown, key: 's' },
+  { button: pongBtnRightUp, key: 'arrowUp' },
+  { button: pongBtnRightDown, key: 'arrowDown' }
+];
+
+function bindPongButtonControl(control) {
+  if (!control.button) return;
+
+  const press = (event) => {
+    event.preventDefault();
     if (!pongRunning) return;
-    leftPaddleY = Math.max(0, leftPaddleY - 20);
-  });
+    keys[control.key] = true;
+    control.button.setPointerCapture(event.pointerId);
+  };
+
+  const release = () => {
+    keys[control.key] = false;
+  };
+
+  control.button.addEventListener('pointerdown', press);
+  control.button.addEventListener('pointerup', release);
+  control.button.addEventListener('pointercancel', release);
+  control.button.addEventListener('lostpointercapture', release);
 }
 
-if (pongBtnLeftDown) {
-  pongBtnLeftDown.addEventListener('click', () => {
-    if (!pongRunning) return;
-    const paddleHeight = 90;
-    leftPaddleY = Math.min(pongCanvas.height - paddleHeight, leftPaddleY + 20);
-  });
-}
-
-if (pongBtnRightUp) {
-  pongBtnRightUp.addEventListener('click', () => {
-    if (!pongRunning) return;
-    rightPaddleY = Math.max(0, rightPaddleY - 20);
-  });
-}
-
-if (pongBtnRightDown) {
-  pongBtnRightDown.addEventListener('click', () => {
-    if (!pongRunning) return;
-    const paddleHeight = 90;
-    rightPaddleY = Math.min(pongCanvas.height - paddleHeight, rightPaddleY + 20);
-  });
-}
+pongButtonControls.forEach(bindPongButtonControl);
 
 pongModeButtons.forEach((button)=>{ button.addEventListener('click', ()=>{ pongMode = button.dataset.pongMode; pongModeButtons.forEach(btn=>btn.classList.toggle('active', btn===button)); if(pongMode==='multiplayer'){ pongDifficultyGroup.classList.add('hidden'); if(pongPlayerTwoGroup) pongPlayerTwoGroup.classList.remove('hidden'); } else { pongDifficultyGroup.classList.remove('hidden'); if(pongPlayerTwoGroup) pongPlayerTwoGroup.classList.add('hidden'); } updatePongLabels(); updatePongControlVisibility(); }); });
 

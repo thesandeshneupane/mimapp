@@ -6,6 +6,7 @@ const checkersPlayerTwoInput = document.getElementById('checkersPlayerTwoName');
 const checkersPlayerTwoGroup = document.getElementById('checkersPlayerTwoGroup');
 const checkersDifficultyGroup = document.getElementById('checkersDifficultyGroup');
 const checkersStatus = document.getElementById('checkersStatus');
+const checkersMoveTracker = document.getElementById('checkersMoveTracker');
 const checkersBoardElement = document.getElementById('checkersBoard');
 const checkersGameArea = document.getElementById('checkersGameArea');
 const checkersGameActions = document.getElementById('checkersGameActions');
@@ -29,6 +30,8 @@ let selectedIndex = null;
 let boardState = [];
 let playerNames = { red: 'Red', black: 'Black' };
 let botTimeout = null;
+let lastMoveFrom = null;
+let lastMoveTo = null;
 const BOT_DELAY = 500;
 
 const DIRECTIONS = {
@@ -153,6 +156,42 @@ function switchPlayer() {
   updateStatus(`${playerNames[currentPlayer]}'s turn`);
 }
 
+function formatSquare(index) {
+  const row = Math.floor(index / BOARD_SIZE);
+  const col = index % BOARD_SIZE;
+  const file = String.fromCharCode(65 + col);
+  const rank = 8 - row;
+  return `${file}${rank}`;
+}
+
+function clearLastMoveHighlight() {
+  if (lastMoveFrom !== null) {
+    const square = getSquare(lastMoveFrom);
+    if (square) square.classList.remove('last-move-from');
+  }
+  if (lastMoveTo !== null) {
+    const square = getSquare(lastMoveTo);
+    if (square) square.classList.remove('last-move-to');
+  }
+}
+
+function updateMoveTracker(from, to, color) {
+  if (!checkersMoveTracker) return;
+  checkersMoveTracker.textContent = `${playerNames[color]} moved from ${formatSquare(from)} to ${formatSquare(to)}`;
+  checkersMoveTracker.classList.remove('hidden');
+}
+
+function setLastMove(from, to, color) {
+  clearLastMoveHighlight();
+  lastMoveFrom = from;
+  lastMoveTo = to;
+  const fromSquare = getSquare(from);
+  const toSquare = getSquare(to);
+  if (fromSquare) fromSquare.classList.add('last-move-from');
+  if (toSquare) toSquare.classList.add('last-move-to');
+  updateMoveTracker(from, to, color);
+}
+
 function crownPiece(index) {
   const piece = getPiece(index);
   if (!piece) return;
@@ -165,6 +204,7 @@ function crownPiece(index) {
 
 function applyMove(index, move) {
   const piece = getPiece(selectedIndex);
+  setLastMove(selectedIndex, move.target, piece.color);
   setPiece(selectedIndex, EMPTY);
   setPiece(move.target, piece);
   if (move.type === 'jump') {
@@ -269,9 +309,16 @@ function resetGame() {
   gameActive = true;
   currentPlayer = RED;
   selectedIndex = null;
+  lastMoveFrom = null;
+  lastMoveTo = null;
   createBoard();
   initializePieces();
   resetSelection();
+  clearLastMoveHighlight();
+  if (checkersMoveTracker) {
+    checkersMoveTracker.textContent = '';
+    checkersMoveTracker.classList.add('hidden');
+  }
   updateStatus(`${playerNames.red}'s turn`);
   checkersGameActions.classList.add('hidden');
 }
