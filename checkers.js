@@ -27,6 +27,7 @@ let difficulty = 'easy';
 let gameActive = false;
 let currentPlayer = RED;
 let selectedIndex = null;
+let forcedJumpIndex = null;
 let boardState = [];
 let playerNames = { red: 'Red', black: 'Black' };
 let botTimeout = null;
@@ -204,6 +205,7 @@ function crownPiece(index) {
 
 function applyMove(index, move) {
   const piece = getPiece(selectedIndex);
+  const wasKing = piece.king;
   setLastMove(selectedIndex, move.target, piece.color);
   setPiece(selectedIndex, EMPTY);
   setPiece(move.target, piece);
@@ -212,7 +214,29 @@ function applyMove(index, move) {
   }
   crownPiece(move.target);
   resetSelection();
+
+  // A piece must continue capturing with the same turn when another jump exists.
+  // In standard checkers, reaching the king row ends the turn even if crowned.
+  const wasCrowned = !wasKing && piece.king;
+  const followUpJumps = move.type === 'jump' && !wasCrowned
+    ? getValidMoves(move.target).filter((nextMove) => nextMove.type === 'jump')
+    : [];
+
+  if (followUpJumps.length) {
+    selectedIndex = move.target;
+    forcedJumpIndex = move.target;
+    getSquare(move.target).classList.add('selected');
+    highlightMoves(followUpJumps);
+    updateStatus(`${playerNames[piece.color]} must continue jumping`);
+    return true;
+  }
+
+  forcedJumpIndex = null;
   switchPlayer();
+  if (!playerHasMoves()) {
+    handleEndGame(currentPlayer === RED ? BLACK : RED);
+  }
+  return false;
 }
 
 function handleSquareClick(index) {
@@ -238,9 +262,11 @@ function handleSquareClick(index) {
     return;
   }
 
+  if (forcedJumpIndex !== null) return;
+
   resetSelection();
   if (!playerHasMoves()) {
-    handleEndGame(null);
+    handleEndGame(currentPlayer === RED ? BLACK : RED);
     return;
   }
 
@@ -274,7 +300,9 @@ function performBotMove() {
   }
 
   botTimeout = setTimeout(() => {
-    const moves = getAllMoves(BLACK);
+    const moves = forcedJumpIndex !== null
+      ? [{ index: forcedJumpIndex, moves: getValidMoves(forcedJumpIndex).filter((move) => move.type === 'jump') }]
+      : getAllMoves(BLACK);
     if (!moves.length) {
       handleEndGame(currentPlayer === RED ? BLACK : RED);
       return;
@@ -291,7 +319,10 @@ function performBotMove() {
 
     const move = choice.moves[Math.floor(Math.random() * choice.moves.length)];
     selectedIndex = choice.index;
-    applyMove(choice.index, move);
+    const continuesJump = applyMove(choice.index, move);
+    if (continuesJump && gameActive && currentPlayer === BLACK) {
+      performBotMove();
+    }
   }, BOT_DELAY);
 }
 
@@ -309,6 +340,7 @@ function resetGame() {
   gameActive = true;
   currentPlayer = RED;
   selectedIndex = null;
+  forcedJumpIndex = null;
   lastMoveFrom = null;
   lastMoveTo = null;
   createBoard();
