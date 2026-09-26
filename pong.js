@@ -80,7 +80,7 @@ function stopPong(){ if(pongAnimationId){ cancelAnimationFrame(pongAnimationId);
 
 function endPongIfNeeded(){ if(leftScore>=PONG_WINNING_SCORE || rightScore>=PONG_WINNING_SCORE){ const winner = leftScore>rightScore ? pongLeftLabel.textContent : pongRightLabel.textContent; setPongStatus(`${winner} wins the match!`); pongEndActions.classList.remove('hidden'); pongStatus.classList.remove('hidden'); stopPong(); return true; } return false; }
 
-function startPong(){ if(pongRunning) return; pongPlayerOne = pongPlayerOneName.value.trim() || (pongMode==='single'?'You':'Player 1'); pongPlayerTwo = pongMode==='single'?'CPU':pongPlayerTwoName.value.trim()||'Opponent'; pongSetup.classList.add('hidden'); if(pongEndActions) pongEndActions.classList.add('hidden'); if(pongStatus) pongStatus.classList.remove('hidden'); updatePongLabels(); leftPaddleY=200; rightPaddleY=200; leftScore=0; rightScore=0; resetBall(); updatePongScore(); setPongStatus('First to 3 points will win'); pongRunning=true;
+function startPong(){ if(pongRunning) return; pongPlayerOne = pongPlayerOneName.value.trim(); pongPlayerTwo = pongPlayerTwoName.value.trim(); if(!pongPlayerOne){ pongPlayerOneName.setCustomValidity('Enter Player 1 name to start.'); pongPlayerOneName.reportValidity(); pongPlayerOneName.focus(); return; } if(pongMode==='multiplayer'&&!pongPlayerTwo){ pongPlayerTwoName.setCustomValidity('Enter Player 2 name to start.'); pongPlayerTwoName.reportValidity(); pongPlayerTwoName.focus(); return; } pongPlayerOneName.setCustomValidity(''); pongPlayerTwoName.setCustomValidity(''); pongPlayerTwo = pongMode==='single'?'CPU':pongPlayerTwo; pongSetup.classList.add('hidden'); if(pongEndActions) pongEndActions.classList.add('hidden'); if(pongStatus) pongStatus.classList.remove('hidden'); updatePongLabels(); leftPaddleY=200; rightPaddleY=200; leftScore=0; rightScore=0; resetBall(); updatePongScore(); setPongStatus('First to 3 points will win'); pongRunning=true; pongCanvas.focus();
 
   const pongLoop = () => {
     if(!pongRunning) return;
@@ -126,6 +126,15 @@ window.addEventListener('keyup',(e)=>{ if(e.key==='w'||e.key==='W') keys.w=false
 // UI listeners
 pongStartBtn.addEventListener('click', ()=> startPong());
 if(pongRestartBtn) pongRestartBtn.addEventListener('click', ()=> startPong());
+[pongPlayerOneName, pongPlayerTwoName].forEach((input) => {
+  input.addEventListener('input', () => input.setCustomValidity(''));
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      startPong();
+    }
+  });
+});
 
 function updatePongControlVisibility() {
   if (pongLeftControls) {
@@ -170,6 +179,7 @@ function bindPongButtonControl(control) {
 pongButtonControls.forEach(bindPongButtonControl);
 
 pongModeButtons.forEach((button)=>{ button.addEventListener('click', ()=>{ pongMode = button.dataset.pongMode; pongModeButtons.forEach(btn=>btn.classList.toggle('active', btn===button)); if(pongMode==='multiplayer'){ pongDifficultyGroup.classList.add('hidden'); if(pongPlayerTwoGroup) pongPlayerTwoGroup.classList.remove('hidden'); } else { pongDifficultyGroup.classList.remove('hidden'); if(pongPlayerTwoGroup) pongPlayerTwoGroup.classList.add('hidden'); } updatePongLabels(); updatePongControlVisibility(); }); });
+pongModeButtons.forEach((button) => button.addEventListener('click', () => pongPlayerTwoName.setCustomValidity('')));
 
 updatePongControlVisibility();
 

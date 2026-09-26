@@ -124,9 +124,9 @@ function handleCellClick(e){ const clickedCell = e.target.closest('.cell'); if(!
 
 function resetGame(){ currentPlayer = gameMode==='multiplayer'? nextStartingPlayer : 'X'; gameActive=true; gameState=Array(9).fill(''); botThinking=false; gameActions.classList.add('hidden'); cells.forEach(c=>{ c.textContent=''; c.classList.remove('x','o','win'); }); showWinningLine(null); if(gameMode==='multiplayer') nextStartingPlayer = nextStartingPlayer === 'X' ? 'O' : 'X'; updateStatus(`${playerNames[currentPlayer]}'s turn`); }
 
-function updateModeUI(){ if(gameMode==='single'){ playerTwoGroup.classList.add('hidden'); difficultyGroup.classList.remove('hidden'); } else { playerTwoGroup.classList.remove('hidden'); difficultyGroup.classList.add('hidden'); } }
+function updateModeUI(){ playerTwoInput.setCustomValidity(''); if(gameMode==='single'){ playerTwoGroup.classList.add('hidden'); playerTwoInput.required=false; difficultyGroup.classList.remove('hidden'); } else { playerTwoGroup.classList.remove('hidden'); playerTwoInput.required=true; difficultyGroup.classList.add('hidden'); } playerOneInput.required=true; }
 
-function startMatch(){ const p1=playerOneInput.value.trim(); const p2=playerTwoInput.value.trim(); playerNames = { X: p1 || 'Player X', O: gameMode==='single' ? 'Bot' : (p2 || 'Player O') }; setupPanel.classList.add('hidden'); gameArea.classList.remove('hidden'); gameActions.classList.add('hidden'); resetGame(); }
+function startMatch(){ const p1=playerOneInput.value.trim(); const p2=playerTwoInput.value.trim(); if(!p1){ playerOneInput.setCustomValidity('Enter Player 1 name to start.'); playerOneInput.reportValidity(); playerOneInput.focus(); return; } if(gameMode==='multiplayer'&&!p2){ playerTwoInput.setCustomValidity('Enter Player 2 name to start.'); playerTwoInput.reportValidity(); playerTwoInput.focus(); return; } playerOneInput.setCustomValidity(''); playerTwoInput.setCustomValidity(''); playerNames = { X: p1, O: gameMode==='single' ? 'Bot' : p2 }; setupPanel.classList.add('hidden'); gameArea.classList.remove('hidden'); gameActions.classList.add('hidden'); resetGame(); cells[0].focus(); }
 
 function handleEndGame(winner){ gameActive=false; gameActions.classList.remove('hidden'); if(winner){ updateStatus(`${playerNames[winner]} wins!`); const combo=getWinningCombo(gameState); showWinningLine(combo); } else { updateStatus("It's a draw!"); showWinningLine(null); } }
 
@@ -137,5 +137,6 @@ mainMenuBtn.addEventListener('click', ()=> { window.location.href = 'menu.html';
 modeButtons.forEach(btn=>{ btn.addEventListener('click', ()=>{ gameMode=btn.dataset.mode; modeButtons.forEach(b=>b.classList.toggle('active', b===btn)); updateModeUI(); }); });
 difficultyButtons.forEach(btn=>{ btn.addEventListener('click', ()=>{ difficulty=btn.dataset.difficulty; difficultyButtons.forEach(b=>b.classList.toggle('active', b===btn)); }); });
 setupForm.addEventListener('submit',(e)=>{ e.preventDefault(); startMatch(); });
+[playerOneInput, playerTwoInput].forEach((input)=>input.addEventListener('input',()=>input.setCustomValidity('')));
 updateModeUI();
 })();

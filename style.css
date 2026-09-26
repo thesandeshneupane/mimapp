@@ -415,6 +415,34 @@ button {
   color: #b6c9c0;
 }
 
+.arrowahead-start-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.arrowahead-start-form[hidden] {
+  display: none;
+}
+
+.arrowahead-start-form .arcade-player-name {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.arrowahead-start-form .arrowahead-button {
+  min-width: 150px;
+}
+
+.arrowahead-player-display {
+  color: #a7f3d0;
+  font-size: 0.9rem;
+}
+
 .arrowahead-hud {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -473,6 +501,12 @@ button {
 .arrowahead-arrow {
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.arrowahead-arrow:disabled,
+.arrowahead-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .arrowahead-arrow:hover {
@@ -556,6 +590,10 @@ button {
 }
 
 .arrowahead-next[hidden] {
+  display: none;
+}
+
+.arrowahead-player-display[hidden] {
   display: none;
 }
 

@@ -356,23 +356,43 @@ function resetGame() {
 }
 
 function updateModeUI() {
+  checkersPlayerTwoInput.setCustomValidity('');
   if (gameMode === 'single') {
     checkersPlayerTwoGroup.classList.add('hidden');
+    checkersPlayerTwoInput.required = false;
     checkersDifficultyGroup.classList.remove('hidden');
   } else {
     checkersPlayerTwoGroup.classList.remove('hidden');
+    checkersPlayerTwoInput.required = true;
     checkersDifficultyGroup.classList.add('hidden');
   }
+  checkersPlayerOneInput.required = true;
 }
 
 function startMatch() {
-  const redName = checkersPlayerOneInput.value.trim() || 'Red';
-  const blackName = gameMode === 'single' ? 'Bot' : (checkersPlayerTwoInput.value.trim() || 'Black');
-  playerNames = { red: redName, black: blackName };
+  const redName = checkersPlayerOneInput.value.trim();
+  const blackName = checkersPlayerTwoInput.value.trim();
+  if (!redName) {
+    checkersPlayerOneInput.setCustomValidity('Enter Player 1 name to start.');
+    checkersPlayerOneInput.reportValidity();
+    checkersPlayerOneInput.focus();
+    return;
+  }
+  if (gameMode === 'multiplayer' && !blackName) {
+    checkersPlayerTwoInput.setCustomValidity('Enter Player 2 name to start.');
+    checkersPlayerTwoInput.reportValidity();
+    checkersPlayerTwoInput.focus();
+    return;
+  }
+  checkersPlayerOneInput.setCustomValidity('');
+  checkersPlayerTwoInput.setCustomValidity('');
+  const opponentName = gameMode === 'single' ? 'Bot' : blackName;
+  playerNames = { red: redName, black: opponentName };
   checkersSetupPanel.classList.add('hidden');
   checkersGameArea.classList.remove('hidden');
   checkersGameActions.classList.add('hidden');
   resetGame();
+  checkersBoardElement.querySelector('.checkers-square.dark')?.focus();
 }
 
 function stopCheckers() {
@@ -398,6 +418,17 @@ function init() {
   checkersSetupForm.addEventListener('submit', (event) => {
     event.preventDefault();
     startMatch();
+  });
+
+  [checkersPlayerOneInput, checkersPlayerTwoInput].forEach((input) => {
+    input.addEventListener('input', () => input.setCustomValidity(''));
+    const startOnEnter = (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        if (!checkersSetupPanel.classList.contains('hidden')) startMatch();
+      }
+    };
+    input.addEventListener('keydown', startOnEnter);
   });
 
   checkersPlayAgainBtn.addEventListener('click', resetGame);

@@ -18,6 +18,14 @@
           <p>Rotate the arrows to guide the trail from START to EXIT.</p>
         </header>
 
+        <form class="arrowahead-start-form" id="arrowStartForm">
+          <label class="arcade-player-name" for="arrowPlayerName">Player name
+            <input id="arrowPlayerName" type="text" maxlength="18" placeholder="Your name" autocomplete="nickname" required />
+          </label>
+          <button class="arrowahead-button arrowahead-next" type="submit">Start Puzzle <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="arrowahead-player-display" id="arrowPlayerDisplay" hidden></p>
+
         <div class="arrowahead-hud" aria-live="polite">
           <div><span>LEVEL</span><strong id="arrowLevel">1</strong></div>
           <div><span>ARROWS</span><strong id="arrowCount">8</strong></div>
@@ -28,9 +36,9 @@
           <div class="arrowahead-board" id="arrowBoard" role="group" aria-label="Arrow puzzle board"></div>
         </div>
 
-        <p class="arrowahead-status" id="arrowStatus" role="status" aria-live="polite">Rotate arrows to find the exit.</p>
+        <p class="arrowahead-status" id="arrowStatus" role="status" aria-live="polite" hidden>Enter your name to begin.</p>
         <div class="arrowahead-actions">
-          <button class="arrowahead-button arrowahead-reset" id="arrowReset" type="button" aria-label="Reset this level">↻ <span>Reset</span></button>
+          <button class="arrowahead-button arrowahead-reset" id="arrowReset" type="button" aria-label="Reset this level" disabled>↻ <span>Reset</span></button>
           <button class="arrowahead-button arrowahead-next" id="arrowNext" type="button" hidden>Next level <span aria-hidden="true">→</span></button>
         </div>
       </div>

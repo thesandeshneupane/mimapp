@@ -109,6 +109,12 @@
   }
 
   function startGame() {
+    if (!playerNameInput.value.trim()) {
+      status.textContent = 'Enter your name before starting the game.';
+      playerNameInput.focus();
+      return;
+    }
+
     level = 1;
     score = 0;
     lives = 3;
@@ -119,7 +125,15 @@
     previousTime = performance.now();
     cancelAnimationFrame(animationId);
     animationId = requestAnimationFrame(loop);
+    canvas.focus();
   }
+
+  playerNameInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      startGame();
+    }
+  });
 
   function launchBall() {
     if (!started || paused || launched || transitionTimer > 0) return;
@@ -144,7 +158,7 @@
     if (lives <= 0) {
       started = false;
       status.textContent = `Game over — you reached level ${level}.`;
-      GameScores.recordRun('brickbreaker', playerNameInput.value.trim() || 'Player', score);
+      GameScores.recordRun('brickbreaker', playerNameInput.value.trim(), score);
       GameScores.render(records, 'brickbreaker');
       showOverlay('Game Over', `Final score: ${score.toLocaleString()} · Level reached: ${level}`, 'Play Again');
       return;

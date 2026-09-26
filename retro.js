@@ -1162,6 +1162,7 @@ class Game {
     this.countdownValue = 3;
     this.countdownTimer = 0;
     this.showScreen('retro-game-screen');
+    document.getElementById('retro-game-canvas').focus();
     this.startGameLoop();
   }
 

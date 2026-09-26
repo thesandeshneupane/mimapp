@@ -32,13 +32,13 @@
 
         <p class="flappy-instructions">Click or press Space to flap. Avoid the pipes and do not hit the top or bottom.</p>
         <label class="arcade-player-name" id="flappyPlayerNameGroup" for="flappyPlayerName">Player name
-          <input id="flappyPlayerName" type="text" maxlength="18" placeholder="Your name" autocomplete="nickname" />
+          <input id="flappyPlayerName" type="text" maxlength="18" placeholder="Your name" autocomplete="nickname" required />
         </label>
         <p class="flappy-player-display hidden" id="flappyCurrentPlayer"></p>
         <button type="button" id="flappyStartBtn" class="start-btn">Start Game</button>
 
         <div class="flappy-canvas-wrapper">
-          <canvas id="flappyCanvas"></canvas>
+          <canvas id="flappyCanvas" tabindex="0" aria-label="Flappy Bird game area"></canvas>
         </div>
 
         <div id="flappyGameOver" class="gameover-panel hidden">

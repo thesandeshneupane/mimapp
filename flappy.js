@@ -60,6 +60,15 @@ class FlappyGame {
   attachEvents() {
     window.addEventListener('resize', this.resize);
     this.canvas.addEventListener('click', this.handleInput);
+    flappyPlayerNameInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        this.handleInput();
+      }
+    });
+    flappyPlayerNameInput.addEventListener('input', () => {
+      flappyPlayerNameInput.setCustomValidity('');
+    });
     document.addEventListener('keydown', (event) => {
       if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]')) return;
       if (event.code === 'Space' || event.code === 'ArrowUp') {
@@ -115,7 +124,13 @@ class FlappyGame {
   startGame() {
     if (this.isRunning || this.isGameOver) return;
     if (!this.playerName) {
-      this.playerName = flappyPlayerNameInput.value.trim() || 'Player';
+      this.playerName = flappyPlayerNameInput.value.trim();
+      if (!this.playerName) {
+        flappyPlayerNameInput.setCustomValidity('Enter your name to start.');
+        flappyPlayerNameInput.reportValidity();
+        flappyPlayerNameInput.focus();
+        return;
+      }
       flappyPlayerNameGroup.classList.add('hidden');
       flappyCurrentPlayer.textContent = `Playing as ${this.playerName}`;
       flappyCurrentPlayer.classList.remove('hidden');
@@ -127,6 +142,7 @@ class FlappyGame {
     flappyGameOverEl.classList.add('hidden');
     this.lastTimestamp = performance.now();
     this.animationFrameId = requestAnimationFrame(this.gameLoop);
+    this.canvas.focus();
   }
 
   stopGame() {

@@ -233,26 +233,45 @@ function startMatch(event) {
 
   const playerOneName = connectPlayerOneInput.value.trim();
   const playerTwoName = connectPlayerTwoInput.value.trim();
+  if (!playerOneName) {
+    connectPlayerOneInput.setCustomValidity('Enter Player 1 name to start.');
+    connectPlayerOneInput.reportValidity();
+    connectPlayerOneInput.focus();
+    return;
+  }
+  if (gameMode === 'multiplayer' && !playerTwoName) {
+    connectPlayerTwoInput.setCustomValidity('Enter Player 2 name to start.');
+    connectPlayerTwoInput.reportValidity();
+    connectPlayerTwoInput.focus();
+    return;
+  }
+  connectPlayerOneInput.setCustomValidity('');
+  connectPlayerTwoInput.setCustomValidity('');
 
   playerNames = {
-    R: playerOneName || 'Player 1',
-    Y: gameMode === 'single' ? 'Bot' : (playerTwoName || 'Player 2')
+    R: playerOneName,
+    Y: gameMode === 'single' ? 'Bot' : playerTwoName
   };
 
   connectSetupPanel.classList.add('hidden');
   connectGameArea.classList.remove('hidden');
   connectGameActions.classList.add('hidden');
   resetGame();
+  boardCells[0]?.focus();
 }
 
 function updateModeUI() {
+  connectPlayerTwoInput.setCustomValidity('');
   if (gameMode === 'single') {
     connectPlayerTwoGroup.classList.add('hidden');
+    connectPlayerTwoInput.required = false;
     connectDifficultyGroup.classList.remove('hidden');
   } else {
     connectPlayerTwoGroup.classList.remove('hidden');
+    connectPlayerTwoInput.required = true;
     connectDifficultyGroup.classList.add('hidden');
   }
+  connectPlayerOneInput.required = true;
 }
 
 function getValidColumns() {
@@ -468,6 +487,9 @@ connectDifficultyButtons.forEach((button) => {
 });
 
 connectSetupForm.addEventListener('submit', startMatch);
+[connectPlayerOneInput, connectPlayerTwoInput].forEach((input) => {
+  input.addEventListener('input', () => input.setCustomValidity(''));
+});
 
 buildConnectBoard();
 updateModeUI();

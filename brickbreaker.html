@@ -15,18 +15,18 @@
         <h1>Brick Breaker</h1>
         <p class="brickbreaker-instructions">Move with ← → or A / D, or guide the paddle with your mouse or finger. Brick colors show durability. Press Space or click to launch.</p>
 
+        <label class="arcade-player-name" for="brickPlayerName">Player name
+          <input id="brickPlayerName" type="text" maxlength="18" placeholder="Your name" autocomplete="nickname" required aria-required="true" />
+        </label>
+        <div class="score-records brickbreaker-records" id="brickRecords" aria-live="polite"></div>
         <div class="brickbreaker-hud" aria-live="polite">
           <div class="hud-item"><span class="hud-label">LEVEL</span><span class="hud-value" id="brickLevel">1</span></div>
           <div class="hud-item"><span class="hud-label">SCORE</span><span class="hud-value" id="brickScore">0</span></div>
           <div class="hud-item"><span class="hud-label">LIVES</span><span class="hud-value" id="brickLives">3</span></div>
         </div>
-        <label class="arcade-player-name" for="brickPlayerName">Player name
-          <input id="brickPlayerName" type="text" maxlength="18" placeholder="Your name" autocomplete="nickname" />
-        </label>
-        <div class="score-records brickbreaker-records" id="brickRecords" aria-live="polite"></div>
 
         <div class="brickbreaker-stage">
-          <canvas id="brickBreakerCanvas" width="900" height="600" aria-label="Brick Breaker game board"></canvas>
+          <canvas id="brickBreakerCanvas" width="900" height="600" tabindex="0" aria-label="Brick Breaker game board"></canvas>
           <div class="brickbreaker-overlay" id="brickOverlay">
             <h2 id="brickOverlayTitle">Ready?</h2>
             <p id="brickOverlayMessage">Break every brick to advance. New levels add more bricks, tougher colors, and a shorter paddle.</p>
