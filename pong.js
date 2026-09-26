@@ -120,7 +120,7 @@ function startPong(){ if(pongRunning) return; pongPlayerOne = pongPlayerOneName.
 
 // key handling shared
 const keys = { w:false, s:false, arrowUp:false, arrowDown:false };
-window.addEventListener('keydown',(e)=>{ if(e.key==='w'||e.key==='W') keys.w=true; if(e.key==='s'||e.key==='S') keys.s=true; if(e.key==='ArrowUp') keys.arrowUp=true; if(e.key==='ArrowDown') keys.arrowDown=true; });
+window.addEventListener('keydown',(e)=>{ if(e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]')) return; if(e.key==='w'||e.key==='W') keys.w=true; if(e.key==='s'||e.key==='S') keys.s=true; if(e.key==='ArrowUp') keys.arrowUp=true; if(e.key==='ArrowDown') keys.arrowDown=true; });
 window.addEventListener('keyup',(e)=>{ if(e.key==='w'||e.key==='W') keys.w=false; if(e.key==='s'||e.key==='S') keys.s=false; if(e.key==='ArrowUp') keys.arrowUp=false; if(e.key==='ArrowDown') keys.arrowDown=false; });
 
 // UI listeners

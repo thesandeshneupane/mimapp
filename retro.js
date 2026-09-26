@@ -698,6 +698,7 @@ class Controls {
 
   setupListeners() {
     document.addEventListener('keydown', (e) => {
+      if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]')) return;
       if (this.keys[e.code]) return; // Prevent repeat
       this.keys[e.code] = true;
 

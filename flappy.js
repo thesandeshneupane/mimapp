@@ -53,6 +53,7 @@ class FlappyGame {
     window.addEventListener('resize', this.resize);
     this.canvas.addEventListener('click', this.handleInput);
     document.addEventListener('keydown', (event) => {
+      if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]')) return;
       if (event.code === 'Space' || event.code === 'ArrowUp') {
         event.preventDefault();
         this.handleInput();
