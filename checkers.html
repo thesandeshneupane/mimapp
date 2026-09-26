@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/jpeg" href="logo.jpeg" />
+  <title>Checkers | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen" id="checkersSection">
+      <div class="game-container checkers-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <h1>Checkers</h1>
+
+        <section class="setup-panel" id="checkersSetupPanel">
+          <h2>Match Setup</h2>
+          <div class="mode-switcher">
+            <button type="button" class="mode-btn active" data-checkers-mode="multiplayer">Multiplayer</button>
+            <button type="button" class="mode-btn" data-checkers-mode="single">Single Player</button>
+          </div>
+          <form id="checkersSetupForm" class="setup-form">
+            <label for="checkersPlayerOneName">Player 1 Name</label>
+            <input id="checkersPlayerOneName" type="text" maxlength="18" placeholder="Red Player" />
+
+            <div class="player-two-group" id="checkersPlayerTwoGroup">
+              <label for="checkersPlayerTwoName">Player 2 Name</label>
+              <input id="checkersPlayerTwoName" type="text" maxlength="18" placeholder="Black Player" />
+            </div>
+
+            <div class="difficulty-group hidden" id="checkersDifficultyGroup">
+              <label>Bot Difficulty</label>
+              <div class="difficulty-switcher">
+                <button type="button" class="difficulty-btn active" data-checkers-difficulty="easy">Easy</button>
+                <button type="button" class="difficulty-btn" data-checkers-difficulty="medium">Medium</button>
+                <button type="button" class="difficulty-btn" data-checkers-difficulty="hard">Hard</button>
+              </div>
+            </div>
+
+            <button type="submit" class="start-btn" id="checkersStartBtn">Start Match</button>
+          </form>
+        </section>
+
+        <section class="game-area hidden" id="checkersGameArea">
+          <div class="status" id="checkersStatus">Red's turn</div>
+          <div class="move-tracker hidden" id="checkersMoveTracker"></div>
+          <div class="board checkers-board" id="checkersBoard"></div>
+          <div class="game-actions hidden" id="checkersGameActions">
+            <button type="button" class="action-btn" id="checkersPlayAgainBtn">New Game</button>
+            <button type="button" class="action-btn secondary" id="checkersMainMenuBtn">Main Menu</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="checkers.js"></script>
+</body>
+</html>

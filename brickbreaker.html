@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/jpeg" href="logo.jpeg" />
+  <title>Brick Breaker | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen">
+      <div class="game-container brickbreaker-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <h1>Brick Breaker</h1>
+        <p class="brickbreaker-instructions">Move with ← → or A / D, or guide the paddle with your mouse or finger. Brick colors show durability. Press Space or click to launch.</p>
+
+        <div class="brickbreaker-hud" aria-live="polite">
+          <div class="hud-item"><span class="hud-label">LEVEL</span><span class="hud-value" id="brickLevel">1</span></div>
+          <div class="hud-item"><span class="hud-label">SCORE</span><span class="hud-value" id="brickScore">0</span></div>
+          <div class="hud-item"><span class="hud-label">LIVES</span><span class="hud-value" id="brickLives">3</span></div>
+        </div>
+        <label class="arcade-player-name" for="brickPlayerName">Player name
+          <input id="brickPlayerName" type="text" maxlength="18" placeholder="Your name" autocomplete="nickname" />
+        </label>
+        <div class="score-records brickbreaker-records" id="brickRecords" aria-live="polite"></div>
+
+        <div class="brickbreaker-stage">
+          <canvas id="brickBreakerCanvas" width="900" height="600" aria-label="Brick Breaker game board"></canvas>
+          <div class="brickbreaker-overlay" id="brickOverlay">
+            <h2 id="brickOverlayTitle">Ready?</h2>
+            <p id="brickOverlayMessage">Break every brick to advance. New levels add more bricks, tougher colors, and a shorter paddle.</p>
+            <button type="button" class="start-btn" id="brickStartBtn">Start Game</button>
+          </div>
+        </div>
+        <p class="brickbreaker-status" id="brickStatus" role="status">Ready to play</p>
+      </div>
+    </section>
+  </main>
+  <script src="scores.js"></script>
+  <script src="brickbreaker.js"></script>
+</body>
+</html>

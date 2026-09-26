@@ -7,6 +7,11 @@ const flappyFinalScoreEl = document.getElementById('flappy-final-score');
 const flappyHighScoreMsgEl = document.getElementById('flappy-high-score-msg');
 const flappyStartBtn = document.getElementById('flappyStartBtn');
 const flappyRestartBtn = document.getElementById('flappyRestartBtn');
+const flappyPlayerNameInput = document.getElementById('flappyPlayerName');
+const flappyPlayerNameGroup = document.getElementById('flappyPlayerNameGroup');
+const flappyCurrentPlayer = document.getElementById('flappyCurrentPlayer');
+const flappyHighscoreNameEl = document.getElementById('flappy-hud-highscore-name');
+const flappyRecords = document.getElementById('flappyRecords');
 
 class FlappyGame {
   constructor(canvas) {
@@ -16,7 +21,10 @@ class FlappyGame {
     this.isGameOver = false;
     this.lastTimestamp = 0;
     this.scoreTimer = 0;
-    this.highScore = parseInt(localStorage.getItem('flappyHighScore') || '0', 10);
+    const savedRecord = GameScores.getBest('flappy');
+    this.highScore = savedRecord?.score || 0;
+    this.highScoreName = savedRecord?.name || '';
+    this.playerName = '';
     this.obstacleInterval = 1600;
     this.obstacleTimer = 0;
     this.animationFrameId = null;
@@ -106,6 +114,12 @@ class FlappyGame {
 
   startGame() {
     if (this.isRunning || this.isGameOver) return;
+    if (!this.playerName) {
+      this.playerName = flappyPlayerNameInput.value.trim() || 'Player';
+      flappyPlayerNameGroup.classList.add('hidden');
+      flappyCurrentPlayer.textContent = `Playing as ${this.playerName}`;
+      flappyCurrentPlayer.classList.remove('hidden');
+    }
     this.isRunning = true;
     this.hitCooldown = 0;
     flappyStartBtn.classList.add('hidden');
@@ -325,12 +339,14 @@ class FlappyGame {
     flappyScoreEl.textContent = this.score.toLocaleString();
     flappyLivesEl.textContent = this.lives.toString();
     flappyHighscoreEl.textContent = this.highScore.toLocaleString();
+    flappyHighscoreNameEl.textContent = this.highScoreName ? `by ${this.highScoreName}` : 'No record yet';
   }
 
   endGame() {
     this.isGameOver = true;
     this.stopGame();
     this.saveHighScore();
+    GameScores.render(flappyRecords, 'flappy');
     flappyFinalScoreEl.textContent = this.score.toLocaleString();
     flappyGameOverEl.classList.remove('hidden');
     flappyRestartBtn.classList.remove('hidden');
@@ -338,19 +354,22 @@ class FlappyGame {
   }
 
   saveHighScore() {
-    if (this.score > this.highScore) {
-      this.highScore = this.score;
-      localStorage.setItem('flappyHighScore', this.highScore.toString());
-      flappyHighScoreMsgEl.textContent = '🏆 NEW HIGH SCORE! 🏆';
+    const previousHighScore = this.highScore;
+    const best = GameScores.recordRun('flappy', this.playerName || 'Player', this.score);
+    this.highScore = best?.score || 0;
+    this.highScoreName = best?.name || '';
+    if (this.score > previousHighScore) {
+      flappyHighScoreMsgEl.textContent = '🏆 New personal best! 🏆';
       flappyHighScoreMsgEl.style.color = '#FFD700';
     } else {
-      flappyHighScoreMsgEl.textContent = `High Score: ${this.highScore.toLocaleString()}`;
+      flappyHighScoreMsgEl.textContent = 'Run complete';
       flappyHighScoreMsgEl.style.color = '#7dd3fc';
     }
     this.updateHud();
   }
 }
 
+GameScores.render(flappyRecords, 'flappy');
 window.flappyGame = new FlappyGame(flappyCanvas);
 
 function stopFlappy() {

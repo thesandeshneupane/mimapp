@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/jpeg" href="logo.jpeg" />
+  <title>Tic Tac Toe | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen" id="ticTacToeSection">
+      <div class="game-container tic-tac-toe-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <h1>Tic Tac Toe</h1>
+
+        <section class="setup-panel" id="setupPanel">
+          <h2>Match Setup</h2>
+          <div class="mode-switcher">
+            <button type="button" class="mode-btn active" data-mode="multiplayer">Multiplayer</button>
+            <button type="button" class="mode-btn" data-mode="single">Single Player</button>
+          </div>
+          <form id="setupForm" class="setup-form">
+            <label for="playerOneName">Player 1 Name</label>
+            <input id="playerOneName" type="text" maxlength="18" placeholder="Player X" />
+
+            <div class="player-two-group" id="playerTwoGroup">
+              <label for="playerTwoName">Player 2 Name</label>
+              <input id="playerTwoName" type="text" maxlength="18" placeholder="Player O" />
+            </div>
+
+            <div class="difficulty-group hidden" id="difficultyGroup">
+              <label>Bot Difficulty</label>
+              <div class="difficulty-switcher">
+                <button type="button" class="difficulty-btn active" data-difficulty="easy">Easy</button>
+                <button type="button" class="difficulty-btn" data-difficulty="medium">Medium</button>
+                <button type="button" class="difficulty-btn" data-difficulty="hard">Hard</button>
+              </div>
+            </div>
+
+            <button type="submit" class="start-btn" id="startBtn">Start Match</button>
+          </form>
+        </section>
+
+        <section class="game-area hidden" id="gameArea">
+          <div class="status" id="status">Player X's turn</div>
+          <div class="board" id="board">
+            <button type="button" class="cell" data-index="0"></button>
+            <button type="button" class="cell" data-index="1"></button>
+            <button type="button" class="cell" data-index="2"></button>
+            <button type="button" class="cell" data-index="3"></button>
+            <button type="button" class="cell" data-index="4"></button>
+            <button type="button" class="cell" data-index="5"></button>
+            <button type="button" class="cell" data-index="6"></button>
+            <button type="button" class="cell" data-index="7"></button>
+            <button type="button" class="cell" data-index="8"></button>
+          </div>
+          <div class="game-actions hidden" id="gameActions">
+            <button type="button" class="action-btn" id="playAgainBtn">New Game</button>
+            <button type="button" class="action-btn secondary" id="mainMenuBtn">Main Menu</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="tictactoe.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/jpeg" href="logo.jpeg" />
+  <title>Retro Racer | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="retro.css" />
+</head>
+<body>
+  <main class="game-screen" id="retroSection">
+    <a class="back-btn" href="menu.html">← Back to Menu</a>
+    <section class="retro-start-overlay" id="retroStartOverlay">
+      <form class="retro-start-panel" id="retroStartForm">
+        <p class="eyebrow">Retro Racer</p>
+        <h1>Ready to race?</h1>
+        <p>Enter your name to start and save your high score.</p>
+        <label for="retroPlayerName">Player name</label>
+        <input id="retroPlayerName" type="text" maxlength="18" placeholder="Your name" autocomplete="nickname" required />
+        <button class="retro-btn" type="submit">Start Racing</button>
+        <a class="retro-menu-link" href="menu.html">Back to Menu</a>
+      </form>
+    </section>
+    <div class="game-container retro-panel">
+      <div id="retro-game-container">
+        <div id="retro-game-screen" class="screen active">
+          <div id="retro-hud">
+            <div class="hud-item">
+              <span class="hud-label">SCORE</span>
+              <span class="hud-value" id="retro-hud-score">0</span>
+            </div>
+            <div class="hud-item">
+              <span class="hud-label">SPEED</span>
+              <span class="hud-value" id="retro-hud-speed">1</span>
+            </div>
+            <div class="hud-item">
+              <span class="hud-label">HI-SCORE</span>
+              <span class="hud-value" id="retro-hud-highscore">0</span>
+            </div>
+          </div>
+
+          <div id="retro-controls">
+            <button id="retro-btn-left" type="button" class="retro-control-btn" aria-label="Steer left">←</button>
+            <button id="retro-btn-right" type="button" class="retro-control-btn" aria-label="Steer right">→</button>
+          </div>
+
+          <canvas id="retro-game-canvas"></canvas>
+        </div>
+
+        <div id="retro-gameover-screen" class="screen">
+          <div class="gameover-content">
+            <h2 class="gameover-title">GAME OVER</h2>
+            <div class="crash-emoji">💥</div>
+            <p class="final-score">Score: <span id="retro-final-score">0</span></p>
+            <p class="high-score-msg" id="retro-high-score-msg"></p>
+            <div class="score-records retro-score-records" id="retroRecords" aria-live="polite"></div>
+            <button id="retro-btn-restart" type="button" class="retro-btn">↻ RESTART</button>
+            <button id="retro-btn-menu" type="button" class="retro-btn secondary">◂ MENU</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="scores.js"></script>
+  <script src="retro.js"></script>
+</body>
+</html>

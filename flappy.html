@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/jpeg" href="logo.jpeg" />
+  <title>Flappy Bird | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen" id="flappySection">
+      <div class="game-container flappy-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <h1>Flappy Bird</h1>
+
+        <div class="flappy-hud" id="flappyHud">
+          <div class="hud-item">
+            <span class="hud-label">SCORE</span>
+            <span class="hud-value" id="flappy-hud-score">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">LIVES</span>
+            <span class="hud-value" id="flappy-hud-lives">3</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">HI-SCORE</span>
+            <span class="hud-value" id="flappy-hud-highscore">0</span>
+            <span class="high-score-by" id="flappy-hud-highscore-name">No record yet</span>
+          </div>
+        </div>
+
+        <p class="flappy-instructions">Click or press Space to flap. Avoid the pipes and do not hit the top or bottom.</p>
+        <label class="arcade-player-name" id="flappyPlayerNameGroup" for="flappyPlayerName">Player name
+          <input id="flappyPlayerName" type="text" maxlength="18" placeholder="Your name" autocomplete="nickname" />
+        </label>
+        <p class="flappy-player-display hidden" id="flappyCurrentPlayer"></p>
+        <button type="button" id="flappyStartBtn" class="start-btn">Start Game</button>
+
+        <div class="flappy-canvas-wrapper">
+          <canvas id="flappyCanvas"></canvas>
+        </div>
+
+        <div id="flappyGameOver" class="gameover-panel hidden">
+          <p class="gameover-title">GAME OVER</p>
+          <p class="final-score">Score: <span id="flappy-final-score">0</span></p>
+          <p class="high-score-msg" id="flappy-high-score-msg"></p>
+          <div class="score-records" id="flappyRecords" aria-live="polite"></div>
+          <div class="game-actions">
+            <button type="button" id="flappyRestartBtn" class="action-btn">Play Again</button>
+            <a class="action-btn secondary" href="menu.html">Main Menu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="scores.js"></script>
+  <script src="flappy.js"></script>
+</body>
+</html>

@@ -441,12 +441,7 @@ function evaluateWindows(player) {
 }
 
 function returnToMenu() {
-  connectGameArea.classList.add('hidden');
-  connectGameActions.classList.add('hidden');
-  connectSetupPanel.classList.remove('hidden');
-  if (typeof showScreen === 'function') {
-    showScreen('menu');
-  }
+  window.location.href = 'menu.html';
 }
 
 connectBoard.addEventListener('click', handleBoardClick);

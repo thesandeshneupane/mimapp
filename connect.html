@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/jpeg" href="logo.jpeg" />
+  <title>Connect Four | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen" id="connectSection">
+      <div class="game-container connect-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <h1>Connect</h1>
+
+        <section class="setup-panel" id="connectSetupPanel">
+          <h2>Match Setup</h2>
+          <div class="mode-switcher">
+            <button type="button" class="mode-btn active" data-connect-mode="multiplayer">Multiplayer</button>
+            <button type="button" class="mode-btn" data-connect-mode="single">Single Player</button>
+          </div>
+          <form id="connectSetupForm" class="setup-form">
+            <label for="connectPlayerOneName">Player 1 Name</label>
+            <input id="connectPlayerOneName" type="text" maxlength="18" placeholder="Player 1" />
+
+            <div class="player-two-group" id="connectPlayerTwoGroup">
+              <label for="connectPlayerTwoName">Player 2 Name</label>
+              <input id="connectPlayerTwoName" type="text" maxlength="18" placeholder="Player 2" />
+            </div>
+
+            <div class="difficulty-group hidden" id="connectDifficultyGroup">
+              <label>Bot Difficulty</label>
+              <div class="difficulty-switcher">
+                <button type="button" class="difficulty-btn active" data-connect-difficulty="easy">Easy</button>
+                <button type="button" class="difficulty-btn" data-connect-difficulty="medium">Medium</button>
+                <button type="button" class="difficulty-btn" data-connect-difficulty="hard">Hard</button>
+              </div>
+            </div>
+
+            <button type="submit" class="start-btn" id="connectStartBtn">Start Match</button>
+          </form>
+        </section>
+
+        <section class="game-area hidden" id="connectGameArea">
+          <div class="status" id="connectStatus">Player 1's turn</div>
+          <div class="board connect-board" id="connectBoard"></div>
+          <div class="game-actions hidden" id="connectGameActions">
+            <button type="button" class="action-btn" id="connectPlayAgainBtn">New Game</button>
+            <button type="button" class="action-btn secondary" id="connectMainMenuBtn">Main Menu</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="connect.js"></script>
+</body>
+</html>

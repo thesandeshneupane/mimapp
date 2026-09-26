@@ -584,7 +584,10 @@ class CollisionSystem {
 class ScoreManager {
   constructor() {
     this.score = 0;
-    this.highScore = parseInt(localStorage.getItem('retroRacerHighScore') || '0');
+    this.highScore = Math.max(
+      parseInt(localStorage.getItem('retroRacerHighScore') || '0', 10),
+      GameScores.getBest('retro')?.score || 0
+    );
     this.displayScore = 0;
     this.multiplier = 1;
     this.combo = 0;
@@ -1112,6 +1115,19 @@ class Game {
   }
 
   setupUI() {
+    const startOverlay = document.getElementById('retroStartOverlay');
+    const startForm = document.getElementById('retroStartForm');
+    startForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const playerName = document.getElementById('retroPlayerName').value.trim();
+      if (!playerName) {
+        document.getElementById('retroPlayerName').focus();
+        return;
+      }
+      startOverlay.classList.add('hidden');
+      this.startGame();
+    });
+
     // Game over buttons
     document.getElementById('retro-btn-restart').addEventListener('click', () => {
       this.startGame();
@@ -1119,9 +1135,7 @@ class Game {
 
     document.getElementById('retro-btn-menu').addEventListener('click', () => {
       this.state = 'menu';
-      if (typeof window.showScreen === 'function') {
-        window.showScreen('menu');
-      }
+      window.location.href = 'menu.html';
     });
 
     // On-screen controls for users who prefer buttons over keyboard
@@ -1285,6 +1299,11 @@ class Game {
     this.state = 'gameover';
 
     const isNewHighScore = this.scoreManager.saveHighScore();
+    const playerName = document.getElementById('retroPlayerName').value.trim() || 'Player';
+    const best = GameScores.recordRun('retro', playerName, this.scoreManager.score);
+    this.scoreManager.highScore = Math.max(this.scoreManager.highScore, best?.score || 0);
+    document.getElementById('retro-hud-highscore').textContent = this.scoreManager.highScore.toLocaleString();
+    GameScores.render(document.getElementById('retroRecords'), 'retro');
 
     // Short delay to show explosion
     setTimeout(() => {
@@ -1296,7 +1315,7 @@ class Game {
         highScoreMsg.textContent = '🏆 NEW HIGH SCORE! 🏆';
         highScoreMsg.style.color = '#FFD700';
       } else {
-        highScoreMsg.textContent = `High Score: ${this.scoreManager.highScore.toLocaleString()}`;
+        highScoreMsg.textContent = 'Run complete';
         highScoreMsg.style.color = '#00ff00';
       }
 
@@ -1328,10 +1347,14 @@ class Game {
 document.addEventListener('DOMContentLoaded', () => {
   console.log('🏎️ Retro Racer initializing...');
 
+  GameScores.render(document.getElementById('retroRecords'), 'retro');
+
   const game = new Game();
 
   // Make game globally accessible for debugging
   window.retroRacer = game;
+  game.updateHUD(1);
+  game.draw();
 
   console.log('🏎️ Retro Racer ready!');
   console.log('Controls: Arrow Keys / A,D to steer | Space for boost | P to pause');

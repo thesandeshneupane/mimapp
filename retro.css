@@ -1,5 +1,6 @@
  /* ─── Retro Racer Section ────────────────────────────────────── */
 #retroSection {
+  position: relative;
   background: #000;
   font-family: 'Press Start 2P', monospace;
   color: #00ff00;
@@ -11,6 +12,84 @@
 
 #retroSection .game-container {
   position: relative;
+}
+
+#retroSection > .back-btn {
+  position: absolute;
+  top: 12px;
+  left: 20px;
+  z-index: 20;
+}
+
+#retroSection .retro-start-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.86);
+}
+
+#retroSection #retroStartOverlay.hidden {
+  display: none;
+}
+
+#retroSection .retro-start-panel {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  width: min(100%, 460px);
+  padding: 32px 24px;
+  border: 2px solid #00ff00;
+  border-radius: 16px;
+  background: #050505;
+  box-shadow: 0 0 28px rgba(0, 255, 0, 0.18);
+  text-align: center;
+}
+
+#retroSection .retro-start-panel h1 {
+  color: #00ff00;
+  font-size: clamp(1.2rem, 4vw, 1.8rem);
+  line-height: 1.5;
+}
+
+#retroSection .retro-start-panel p {
+  color: #a3a3a3;
+  font-size: 0.62rem;
+  line-height: 1.8;
+}
+
+#retroSection .retro-start-panel label {
+  color: #b8ffb8;
+  font-size: 0.62rem;
+}
+
+#retroSection .retro-start-panel input {
+  width: min(100%, 300px);
+  padding: 12px;
+  border: 1px solid #00aa00;
+  border-radius: 8px;
+  background: #000;
+  color: #00ff00;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.7rem;
+}
+
+#retroSection .retro-start-panel input:focus {
+  outline: 2px solid #00ff00;
+  outline-offset: 2px;
+}
+
+#retroSection .retro-menu-link {
+  color: #8a8a8a;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.55rem;
+  text-decoration: none;
+}
+
+#retroSection .retro-menu-link:hover {
+  color: #00ff00;
 }
 
 /* ─── Game Container ────────────────────────────────────────── */
@@ -355,4 +434,18 @@
   #retroSection .hud-value {
     font-size: 0.82rem;
   }
+}
+
+#retroSection .retro-score-records {
+  margin: 12px auto;
+  padding: 10px;
+  border-color: rgba(0, 255, 0, 0.4);
+  background: rgba(0, 0, 0, 0.78);
+  color: #b8ffb8;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.55rem;
+}
+
+#retroSection .retro-score-records .score-record-line:first-child {
+  color: #facc15;
 }

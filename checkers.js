@@ -369,7 +369,7 @@ function init() {
   });
 
   checkersPlayAgainBtn.addEventListener('click', resetGame);
-  checkersMainMenuBtn.addEventListener('click', () => showScreen('menu'));
+  checkersMainMenuBtn.addEventListener('click', () => { window.location.href = 'menu.html'; });
 
   updateModeUI();
 }

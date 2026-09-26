@@ -133,7 +133,7 @@ function handleEndGame(winner){ gameActive=false; gameActions.classList.remove('
 // Attach listeners
 board.addEventListener('click', handleCellClick);
 playAgainBtn.addEventListener('click', resetGame);
-mainMenuBtn.addEventListener('click', ()=> showScreen('menu'));
+mainMenuBtn.addEventListener('click', ()=> { window.location.href = 'menu.html'; });
 modeButtons.forEach(btn=>{ btn.addEventListener('click', ()=>{ gameMode=btn.dataset.mode; modeButtons.forEach(b=>b.classList.toggle('active', b===btn)); updateModeUI(); }); });
 difficultyButtons.forEach(btn=>{ btn.addEventListener('click', ()=>{ difficulty=btn.dataset.difficulty; difficultyButtons.forEach(b=>b.classList.toggle('active', b===btn)); }); });
 setupForm.addEventListener('submit',(e)=>{ e.preventDefault(); startMatch(); });
