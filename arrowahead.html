@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/jpeg" href="logo.jpeg" />
+  <title>Arrow Ahead | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen">
+      <div class="game-container arrowahead-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <header class="arrowahead-heading">
+          <p class="arrowahead-kicker">A route-finding puzzle</p>
+          <h1>Arrow Ahead</h1>
+          <p>Rotate the arrows to guide the trail from START to EXIT.</p>
+        </header>
+
+        <div class="arrowahead-hud" aria-live="polite">
+          <div><span>LEVEL</span><strong id="arrowLevel">1</strong></div>
+          <div><span>ARROWS</span><strong id="arrowCount">8</strong></div>
+          <div><span>ROTATIONS</span><strong id="arrowTurns">0</strong></div>
+        </div>
+
+        <div class="arrowahead-board-wrap">
+          <div class="arrowahead-board" id="arrowBoard" role="group" aria-label="Arrow puzzle board"></div>
+        </div>
+
+        <p class="arrowahead-status" id="arrowStatus" role="status" aria-live="polite">Rotate arrows to find the exit.</p>
+        <div class="arrowahead-actions">
+          <button class="arrowahead-button arrowahead-reset" id="arrowReset" type="button" aria-label="Reset this level">↻ <span>Reset</span></button>
+          <button class="arrowahead-button arrowahead-next" id="arrowNext" type="button" hidden>Next level <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="arrowahead.js"></script>
+</body>
+</html>
