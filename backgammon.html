@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play Backgammon with a friend or challenge the bot. Roll dice, hit blots, and bear off all your checkers to win." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Multiplayer in Multiverse" />
+  <meta property="og:title" content="Backgammon | Multiplayer in Multiverse" />
+  <meta property="og:description" content="Race checkers around the board, enter from the bar, and bear off to win." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="backgammon-logo.svg" />
+  <title>Backgammon | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell backgammon-screen">
+    <section class="game-screen">
+      <div class="game-container backgammon-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <header class="backgammon-heading">
+          <p class="backgammon-kicker">Roll · Race · Bear Off</p>
+          <h1>Backgammon</h1>
+        </header>
+
+        <section class="setup-panel backgammon-setup" id="backgammonSetup">
+          <h2>Player Setup</h2>
+          <p>Race your checkers around the board, hit single opposing checkers, and bear off all 15 to win.</p>
+          <div class="mode-switcher backgammon-mode-switcher" role="group" aria-label="Choose opponent">
+            <button type="button" class="mode-btn active" id="backgammonMultiplayerMode" aria-pressed="true">Multiplayer</button>
+            <button type="button" class="mode-btn" id="backgammonBotMode" aria-pressed="false">Bot</button>
+          </div>
+          <form id="backgammonSetupForm" class="setup-form backgammon-setup-form">
+            <label for="backgammonPlayerOne">Your name</label>
+            <input id="backgammonPlayerOne" type="text" maxlength="18" placeholder="Player 1" autocomplete="nickname" required />
+            <div class="backgammon-opponent-name" id="backgammonOpponentNameGroup">
+              <label for="backgammonPlayerTwo">Opponent's name</label>
+              <input id="backgammonPlayerTwo" type="text" maxlength="18" placeholder="Player 2" required />
+            </div>
+            <div class="difficulty-group backgammon-bot-level hidden" id="backgammonBotLevelGroup">
+              <label>Bot level</label>
+              <div class="difficulty-switcher" role="group" aria-label="Bot level">
+                <button type="button" class="difficulty-btn active" data-backgammon-bot-level="easy" aria-pressed="true">Easy</button>
+                <button type="button" class="difficulty-btn" data-backgammon-bot-level="medium" aria-pressed="false">Medium</button>
+                <button type="button" class="difficulty-btn" data-backgammon-bot-level="hard" aria-pressed="false">Hard</button>
+              </div>
+            </div>
+            <button type="submit" class="start-btn">Start Game</button>
+          </form>
+        </section>
+
+        <section class="backgammon-game hidden" id="backgammonGame">
+          <div class="backgammon-scoreboard">
+            <article class="backgammon-player-card is-current" id="backgammonPlayerOneCard">
+              <span class="backgammon-player-name" id="backgammonPlayerOneName">Player 1</span>
+              <span>Bar: <strong id="backgammonPlayerOneBar">0</strong></span>
+              <span>Off: <strong id="backgammonPlayerOneOff">0</strong> / 15</span>
+            </article>
+            <div class="backgammon-dice-area">
+              <p class="backgammon-status" id="backgammonStatus" role="status" aria-live="polite"></p>
+              <div class="backgammon-dice" id="backgammonDice" aria-label="Remaining dice"></div>
+              <button type="button" class="start-btn backgammon-roll-btn" id="backgammonRoll">Roll Dice</button>
+            </div>
+            <article class="backgammon-player-card" id="backgammonPlayerTwoCard">
+              <span class="backgammon-player-name" id="backgammonPlayerTwoName">Player 2</span>
+              <span>Bar: <strong id="backgammonPlayerTwoBar">0</strong></span>
+              <span>Off: <strong id="backgammonPlayerTwoOff">0</strong> / 15</span>
+            </article>
+          </div>
+
+          <div class="backgammon-board-scroll">
+            <div class="backgammon-board" id="backgammonBoard" role="group" aria-label="Backgammon board">
+              <div class="backgammon-half backgammon-top" id="backgammonTop"></div>
+              <div class="backgammon-center">
+                <button type="button" class="backgammon-bar" id="backgammonBarOne" aria-label="Player 1 bar checkers">
+                  <span>BAR</span><strong>0</strong>
+                </button>
+                <button type="button" class="backgammon-bar" id="backgammonBarTwo" aria-label="Player 2 bar checkers">
+                  <span>BAR</span><strong>0</strong>
+                </button>
+              </div>
+              <div class="backgammon-half backgammon-bottom" id="backgammonBottom"></div>
+            </div>
+          </div>
+
+          <div class="backgammon-off-trays">
+            <button type="button" class="backgammon-off-tray" id="backgammonOffOne" aria-label="Player 1 bear off">
+              <span id="backgammonOffOneName">Player 1</span><strong>Bear off: <b>0</b></strong>
+            </button>
+            <button type="button" class="backgammon-off-tray" id="backgammonOffTwo" aria-label="Player 2 bear off">
+              <span id="backgammonOffTwoName">Player 2</span><strong>Bear off: <b>0</b></strong>
+            </button>
+          </div>
+          <p class="backgammon-help">Select a checker, then a highlighted point or your bear-off tray. A checker on the bar must re-enter before other checkers can move.</p>
+          <div class="backgammon-result hidden" id="backgammonResult" role="status" aria-live="polite"></div>
+          <div class="game-actions backgammon-actions">
+            <button type="button" class="action-btn" id="backgammonNewGame">New Game</button>
+            <button type="button" class="action-btn secondary" id="backgammonChangePlayers">Change Players</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="backgammon.js"></script>
+</body>
+</html>

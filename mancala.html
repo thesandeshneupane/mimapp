@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play Mancala with a friend or challenge the bot. Sow seeds around the board, capture pieces, and finish with the highest store." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Multiplayer in Multiverse" />
+  <meta property="og:title" content="Mancala | Multiplayer in Multiverse" />
+  <meta property="og:description" content="Take turns sowing seeds against a friend or the bot, capturing pieces, and claiming the biggest store." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="mancala-logo.svg" />
+  <title>Mancala | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen mancala-screen">
+      <div class="game-container mancala-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <header class="mancala-heading">
+          <p class="mancala-kicker">Two-player strategy</p>
+          <h1>Mancala</h1>
+        </header>
+
+        <section class="setup-panel mancala-setup" id="mancalaSetup">
+          <h2>Player Setup</h2>
+          <p>Take turns sowing seeds counterclockwise. Land in your store for another turn, or capture seeds from an opposite pit.</p>
+          <div class="mode-switcher mancala-opponent-switcher" role="group" aria-label="Choose opponent">
+            <button type="button" class="mode-btn active" id="mancalaMultiplayerMode" aria-pressed="true">Multiplayer</button>
+            <button type="button" class="mode-btn" id="mancalaBotMode" aria-pressed="false">Bot</button>
+          </div>
+          <form id="mancalaSetupForm" class="setup-form mancala-setup-form">
+            <label for="mancalaPlayerOne">Your name</label>
+            <input id="mancalaPlayerOne" type="text" maxlength="18" placeholder="Player 1" autocomplete="nickname" required />
+            <div class="mancala-opponent-name" id="mancalaOpponentNameGroup">
+              <label for="mancalaPlayerTwo">Opponent's name</label>
+              <input id="mancalaPlayerTwo" type="text" maxlength="18" placeholder="Player 2" required />
+            </div>
+            <div class="difficulty-group mancala-bot-level hidden" id="mancalaBotLevelGroup">
+              <label>Bot level</label>
+              <div class="difficulty-switcher" role="group" aria-label="Bot level">
+                <button type="button" class="difficulty-btn active" data-mancala-bot-level="easy" aria-pressed="true">Easy</button>
+                <button type="button" class="difficulty-btn" data-mancala-bot-level="medium" aria-pressed="false">Medium</button>
+                <button type="button" class="difficulty-btn" data-mancala-bot-level="hard" aria-pressed="false">Hard</button>
+              </div>
+            </div>
+            <button type="submit" class="start-btn">Start Game</button>
+          </form>
+        </section>
+
+        <section class="mancala-game hidden" id="mancalaGame">
+          <p class="mancala-status" id="mancalaStatus" role="status" aria-live="polite"></p>
+          <div class="mancala-board-scroll">
+            <div class="mancala-board" id="mancalaBoard" role="group" aria-label="Mancala game board">
+              <div class="mancala-store mancala-store-two" id="mancalaStoreTwo">
+                <span class="mancala-store-name" id="mancalaPlayerTwoName">Player 2</span>
+                <strong class="mancala-store-score" id="mancalaPlayerTwoScore">0</strong>
+                <span class="mancala-store-caption">Store</span>
+              </div>
+              <div class="mancala-pit-field">
+                <div class="mancala-row" id="mancalaPlayerTwoPits" role="group" aria-label="Player 2 pits"></div>
+                <div class="mancala-row" id="mancalaPlayerOnePits" role="group" aria-label="Player 1 pits"></div>
+              </div>
+              <div class="mancala-store mancala-store-one" id="mancalaStoreOne">
+                <span class="mancala-store-name" id="mancalaPlayerOneName">Player 1</span>
+                <strong class="mancala-store-score" id="mancalaPlayerOneScore">0</strong>
+                <span class="mancala-store-caption">Store</span>
+              </div>
+            </div>
+          </div>
+          <p class="mancala-help">Choose a non-empty pit on your side. The number in each pit shows its exact seed count.</p>
+          <div class="mancala-result hidden" id="mancalaResult" role="status" aria-live="polite"></div>
+          <div class="game-actions mancala-actions">
+            <button type="button" class="action-btn" id="mancalaNewGame">New Game</button>
+            <button type="button" class="action-btn secondary" id="mancalaChangePlayers">Change Players</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="mancala.js"></script>
+</body>
+</html>

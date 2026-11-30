@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play chess against a friend or a bot. Choose a difficulty and make your moves on a responsive board." />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Chess | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen">
+      <div class="game-container chess-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <header class="chess-heading">
+          <p>Plan · Protect · Checkmate</p>
+          <h1>Chess</h1>
+        </header>
+
+        <section class="setup-panel chess-setup" id="chessSetup">
+          <h2>Player Setup</h2>
+          <div class="mode-switcher chess-mode-switcher" role="group" aria-label="Choose opponent">
+            <button type="button" class="mode-btn active" data-chess-mode="multiplayer" aria-pressed="true">Two Players</button>
+            <button type="button" class="mode-btn" data-chess-mode="bot" aria-pressed="false">Play vs Bot</button>
+          </div>
+          <form id="chessSetupForm" class="setup-form chess-setup-form">
+            <label for="chessPlayerOne">White player</label>
+            <input id="chessPlayerOne" type="text" maxlength="18" placeholder="White Player" autocomplete="nickname" required />
+            <div id="chessPlayerTwoGroup">
+              <label for="chessPlayerTwo">Black player</label>
+              <input id="chessPlayerTwo" type="text" maxlength="18" placeholder="Black Player" required />
+            </div>
+            <div class="difficulty-group hidden" id="chessDifficultyGroup">
+              <label>Bot difficulty</label>
+              <div class="difficulty-switcher" role="group" aria-label="Bot difficulty">
+                <button type="button" class="difficulty-btn active" data-chess-difficulty="easy" aria-pressed="true">Easy</button>
+                <button type="button" class="difficulty-btn" data-chess-difficulty="medium" aria-pressed="false">Medium</button>
+                <button type="button" class="difficulty-btn" data-chess-difficulty="hard" aria-pressed="false">Hard</button>
+              </div>
+            </div>
+            <button type="submit" class="start-btn">Start Game</button>
+          </form>
+        </section>
+
+        <section class="game-area chess-game hidden" id="chessGame">
+          <div class="chess-scoreboard">
+            <article class="chess-player-card is-current" id="chessWhiteCard">
+              <span class="chess-player-side">White</span>
+              <strong id="chessWhiteName">White</strong>
+              <span class="chess-captured" id="chessWhiteCaptured" aria-label="Black pieces captured"></span>
+            </article>
+            <article class="chess-player-card" id="chessBlackCard">
+              <span class="chess-player-side">Black</span>
+              <strong id="chessBlackName">Black</strong>
+              <span class="chess-captured" id="chessBlackCaptured" aria-label="White pieces captured"></span>
+            </article>
+          </div>
+          <p class="chess-status" id="chessStatus" role="status" aria-live="polite"></p>
+          <div class="chess-promotion hidden" id="chessPromotion" role="group" aria-label="Choose a promotion piece">
+            <span>Promote pawn to:</span>
+            <button type="button" class="chess-promotion-button" data-chess-promotion="Q" aria-label="Queen">♕ Queen</button>
+            <button type="button" class="chess-promotion-button" data-chess-promotion="R" aria-label="Rook">♖ Rook</button>
+            <button type="button" class="chess-promotion-button" data-chess-promotion="B" aria-label="Bishop">♗ Bishop</button>
+            <button type="button" class="chess-promotion-button" data-chess-promotion="N" aria-label="Knight">♘ Knight</button>
+            <button type="button" class="chess-promotion-button secondary" id="chessCancelPromotion">Cancel</button>
+          </div>
+          <div class="chess-board" id="chessBoard" role="group" aria-label="Chess board"></div>
+          <details class="chess-history">
+            <summary>Move history</summary>
+            <ol id="chessMoveHistory"></ol>
+          </details>
+          <div class="chess-result hidden" id="chessResult" role="status" aria-live="polite">
+            <strong id="chessResultTitle"></strong>
+            <span id="chessResultSummary"></span>
+          </div>
+          <div class="game-actions chess-actions">
+            <button type="button" class="action-btn" id="chessNewGame">New Game</button>
+            <button type="button" class="action-btn secondary" id="chessChangePlayers">Change Players</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="chess.js"></script>
+</body>
+</html>

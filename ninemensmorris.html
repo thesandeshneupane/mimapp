@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play Nine Men's Morris with a friend or challenge the bot. Form mills, capture pieces, and outmaneuver your opponent." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Multiplayer in Multiverse" />
+  <meta property="og:title" content="Nine Men's Morris | Multiplayer in Multiverse" />
+  <meta property="og:description" content="Place pieces, form mills, and capture your opponent in Nine Men's Morris." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="ninemensmorris-logo.svg" />
+  <title>Nine Men's Morris | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen morris-screen">
+      <div class="game-container morris-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <header class="morris-heading">
+          <p class="morris-kicker">Place · Connect · Capture</p>
+          <h1>Nine Men's Morris</h1>
+        </header>
+
+        <section class="setup-panel morris-setup" id="morrisSetup">
+          <h2>Player Setup</h2>
+          <p>Place nine pieces each. Make a mill by lining up three pieces to capture an opponent's piece.</p>
+          <div class="mode-switcher morris-mode-switcher" role="group" aria-label="Choose opponent">
+            <button type="button" class="mode-btn active" id="morrisMultiplayerMode" aria-pressed="true">Multiplayer</button>
+            <button type="button" class="mode-btn" id="morrisBotMode" aria-pressed="false">Bot</button>
+          </div>
+          <form id="morrisSetupForm" class="setup-form morris-setup-form">
+            <label for="morrisPlayerOne">Your name</label>
+            <input id="morrisPlayerOne" type="text" maxlength="18" placeholder="Player 1" autocomplete="nickname" required />
+            <div class="morris-opponent-name" id="morrisOpponentNameGroup">
+              <label for="morrisPlayerTwo">Opponent's name</label>
+              <input id="morrisPlayerTwo" type="text" maxlength="18" placeholder="Player 2" required />
+            </div>
+            <div class="difficulty-group morris-bot-level hidden" id="morrisBotLevelGroup">
+              <label>Bot level</label>
+              <div class="difficulty-switcher" role="group" aria-label="Bot level">
+                <button type="button" class="difficulty-btn active" data-morris-bot-level="easy" aria-pressed="true">Easy</button>
+                <button type="button" class="difficulty-btn" data-morris-bot-level="medium" aria-pressed="false">Medium</button>
+                <button type="button" class="difficulty-btn" data-morris-bot-level="hard" aria-pressed="false">Hard</button>
+              </div>
+            </div>
+            <button type="submit" class="start-btn">Start Game</button>
+          </form>
+        </section>
+
+        <section class="morris-game hidden" id="morrisGame">
+          <div class="morris-scoreboard">
+            <article class="morris-player-card is-current" id="morrisPlayerOneCard">
+              <span class="morris-player-name" id="morrisPlayerOneName">Player 1</span>
+              <strong><span id="morrisPlayerOneCount">0</span><small> / 9</small></strong>
+              <span>pieces on board</span>
+              <span class="morris-in-hand">In hand: <b id="morrisPlayerOneHand">9</b></span>
+            </article>
+            <article class="morris-player-card" id="morrisPlayerTwoCard">
+              <span class="morris-player-name" id="morrisPlayerTwoName">Player 2</span>
+              <strong><span id="morrisPlayerTwoCount">0</span><small> / 9</small></strong>
+              <span>pieces on board</span>
+              <span class="morris-in-hand">In hand: <b id="morrisPlayerTwoHand">9</b></span>
+            </article>
+          </div>
+          <p class="morris-status" id="morrisStatus" role="status" aria-live="polite"></p>
+          <div class="morris-board" id="morrisBoard" role="group" aria-label="Nine Men's Morris board">
+            <svg class="morris-lines" viewBox="0 0 600 600" aria-hidden="true">
+              <g>
+                <rect x="40" y="40" width="520" height="520" />
+                <rect x="130" y="130" width="340" height="340" />
+                <rect x="220" y="220" width="160" height="160" />
+                <path d="M300 40v180M300 380v180M40 300h180M380 300h180" />
+              </g>
+            </svg>
+            <div class="morris-nodes" id="morrisNodes"></div>
+          </div>
+          <p class="morris-help" id="morrisHelp">Make a line of three pieces to form a mill. With exactly three pieces left, you may fly to any empty point. Repeating the same position three times is a draw.</p>
+          <div class="morris-result hidden" id="morrisResult" role="status" aria-live="polite"></div>
+          <div class="game-actions morris-actions">
+            <button type="button" class="action-btn" id="morrisNewGame">New Game</button>
+            <button type="button" class="action-btn secondary" id="morrisChangePlayers">Change Players</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="ninemensmorris.js"></script>
+</body>
+</html>

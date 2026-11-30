@@ -30,6 +30,7 @@
     revealedSafe: 0,
     elapsedSeconds: 0,
     hitIndex: -1,
+    verticalLayout: false,
     clockTimer: null
   };
 
@@ -72,9 +73,16 @@
     timeElement.textContent = formatTime(state.elapsedSeconds);
   }
 
+  function getDisplayCoordinates(index) {
+    const row = Math.floor(index / state.config.columns);
+    const column = index % state.config.columns;
+    return state.verticalLayout
+      ? { row: column + 1, column: row + 1 }
+      : { row: row + 1, column: column + 1 };
+  }
+
   function updateCell(button, cell, index) {
-    const row = Math.floor(index / state.config.columns) + 1;
-    const column = (index % state.config.columns) + 1;
+    const { row, column } = getDisplayCoordinates(index);
     button.className = 'minesweeper-cell';
     button.textContent = '';
     button.disabled = state.gameOver || cell.revealed;
@@ -116,6 +124,28 @@
     state.buttons.forEach((button, index) => updateCell(button, state.cells[index], index));
   }
 
+  function updateBoardOrientation() {
+    state.verticalLayout = state.level === 'hard'
+      && window.matchMedia('(max-width: 600px)').matches;
+    boardElement.classList.toggle('is-vertical', state.verticalLayout);
+    boardElement.style.setProperty(
+      '--mine-columns',
+      String(state.verticalLayout ? state.config.rows : state.config.columns)
+    );
+    state.buttons.forEach((button, index) => {
+      if (state.verticalLayout) {
+        const row = Math.floor(index / state.config.columns);
+        const column = index % state.config.columns;
+        button.style.gridColumn = String(row + 1);
+        button.style.gridRow = String(column + 1);
+      } else {
+        button.style.removeProperty('grid-column');
+        button.style.removeProperty('grid-row');
+      }
+    });
+    renderBoard();
+  }
+
   function createBoard() {
     const cellCount = state.config.rows * state.config.columns;
     state.cells = Array.from({ length: cellCount }, () => ({
@@ -127,17 +157,16 @@
     state.buttons = [];
     boardElement.replaceChildren();
     boardElement.dataset.level = state.level;
-    boardElement.style.setProperty('--mine-columns', String(state.config.columns));
 
     state.cells.forEach((cell, index) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'minesweeper-cell';
       button.dataset.index = String(index);
-      updateCell(button, cell, index);
       boardElement.appendChild(button);
       state.buttons.push(button);
     });
+    updateBoardOrientation();
   }
 
   function placeMines(safeIndex) {
@@ -314,4 +343,6 @@
     gamePanel.classList.add('hidden');
     setupPanel.classList.remove('hidden');
   });
+
+  window.matchMedia('(max-width: 600px)').addEventListener('change', updateBoardOrientation);
 })();

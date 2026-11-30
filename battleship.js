@@ -130,6 +130,7 @@
             isHorizontal ? 'ship-horizontal' : 'ship-vertical',
             segment === 0 ? 'ship-bow' : segment === ship.cells.length - 1 ? 'ship-stern' : 'ship-middle'
           );
+          if (segment === Math.floor(ship.cells.length / 2)) cell.classList.add('ship-bridge');
         }
         if (shot === 'hit') cell.classList.add('hit');
         if (shot === 'miss') cell.classList.add('miss');
@@ -178,6 +179,9 @@
       for (let cellIndex = 0; cellIndex < ship.size; cellIndex += 1) {
         const cell = document.createElement('span');
         cell.className = 'battleship-ship-choice-cell';
+        if (cellIndex === 0) cell.classList.add('ship-choice-bow');
+        if (cellIndex === ship.size - 1) cell.classList.add('ship-choice-stern');
+        if (cellIndex === Math.floor(ship.size / 2)) cell.classList.add('ship-choice-bridge');
         cells.append(cell);
       }
       button.append(cells);
