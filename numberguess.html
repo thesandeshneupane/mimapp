@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play a two-player Guess the Number game. Take turns choosing secret numbers and compare guesses to find the winner." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Multiplayer in Multiverse" />
+  <meta property="og:title" content="Two-Player Guess the Number" />
+  <meta property="og:description" content="Choose a number, take turns guessing, and see who finds it in fewer tries." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23eab308'/%3E%3Ctext x='32' y='50' font-size='46' text-anchor='middle'%3E🎯%3C/text%3E%3C/svg%3E" />
+  <title>Guess the Number | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen" id="guessNumberSection">
+      <div class="game-container guess-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <h1>Guess the Number</h1>
+
+        <section class="setup-panel" id="guessSetupPanel">
+          <h2>Match Setup</h2>
+          <form id="guessSetupForm" class="setup-form">
+            <label for="guessPlayerOneName">Player 1 Name</label>
+            <input id="guessPlayerOneName" type="text" maxlength="18" placeholder="Player 1" />
+
+            <label for="guessPlayerTwoName">Player 2 Name</label>
+            <input id="guessPlayerTwoName" type="text" maxlength="18" placeholder="Player 2" />
+
+            <div class="range-group">
+              <label>Choose a range</label>
+              <div class="range-switcher" id="guessRangeButtons">
+                <button type="button" class="range-btn active" data-range="10">Below 10</button>
+                <button type="button" class="range-btn" data-range="100">Below 100</button>
+                <button type="button" class="range-btn" data-range="1000">Below 1000</button>
+              </div>
+            </div>
+
+            <button type="submit" class="start-btn" id="guessStartBtn">Start Game</button>
+          </form>
+        </section>
+
+        <section class="game-area hidden" id="guessGameArea">
+          <div class="status" id="guessStatus">Player 1 chooses the secret number.</div>
+          <div class="guess-turn-card">
+            <p class="guess-turn-label">Current Turn</p>
+            <h2 id="guessTurnName">Player 1</h2>
+            <p id="guessTurnContext">Choose a secret number for the other player to guess.</p>
+          </div>
+
+          <div class="guess-grid">
+            <div class="guess-card">
+              <p class="guess-card-label">Attempts</p>
+              <strong id="guessAttempts">0</strong>
+            </div>
+            <div class="guess-card">
+              <p class="guess-card-label">Chances</p>
+              <strong id="guessChances">0</strong>
+            </div>
+            <div class="guess-card">
+              <p class="guess-card-label">Range</p>
+              <strong id="guessRangeDisplay">1 to 10</strong>
+            </div>
+          </div>
+
+          <form id="guessSecretForm" class="guess-form">
+            <label id="guessSecretLabel" for="guessSecretInput">Player 1 chooses a secret number</label>
+            <div class="guess-input-row">
+              <input id="guessSecretInput" type="number" min="1" step="1" placeholder="Choose a number" />
+              <button type="submit" class="action-btn">Set Number</button>
+            </div>
+          </form>
+
+          <form id="guessForm" class="guess-form hidden">
+            <label for="guessInput">Enter your guess</label>
+            <div class="guess-input-row">
+              <input id="guessInput" type="number" min="1" step="1" placeholder="Type a number" />
+              <button type="submit" class="action-btn">Guess</button>
+            </div>
+          </form>
+
+          <div class="guess-feedback" id="guessFeedback">Player 1 sets a number and Player 2 will guess it.</div>
+
+          <div class="game-actions" id="guessGameActions">
+            <button type="button" class="action-btn" id="guessNewGameBtn">New Round</button>
+            <button type="button" class="action-btn secondary" id="guessMenuBtn">Main Menu</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="numberguess.js"></script>
+</body>
+</html>

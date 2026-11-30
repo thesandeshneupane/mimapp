@@ -29,6 +29,15 @@ let gameMode = 'multiplayer';
 let difficulty = 'easy';
 let playerNames = { R: 'Player 1', Y: 'Player 2' };
 
+function sanitizePlayerName(value) {
+  return String(value ?? '')
+    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .replace(/[<>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 18);
+}
+
 function buildConnectBoard() {
   connectBoard.innerHTML = '';
   boardCells = [];
@@ -231,8 +240,10 @@ function resetGame() {
 function startMatch(event) {
   event.preventDefault();
 
-  const playerOneName = connectPlayerOneInput.value.trim();
-  const playerTwoName = connectPlayerTwoInput.value.trim();
+  const playerOneName = sanitizePlayerName(connectPlayerOneInput.value);
+  const playerTwoName = sanitizePlayerName(connectPlayerTwoInput.value);
+  connectPlayerOneInput.value = playerOneName;
+  connectPlayerTwoInput.value = playerTwoName;
   if (!playerOneName) {
     connectPlayerOneInput.setCustomValidity('Enter Player 1 name to start.');
     connectPlayerOneInput.reportValidity();
@@ -286,10 +297,6 @@ function getBestBotMove() {
     return null;
   }
 
-  if (difficulty === 'easy') {
-    return validColumns[Math.floor(Math.random() * validColumns.length)];
-  }
-
   for (const column of validColumns) {
     const row = getLowestOpenRow(column);
     const index = getCellIndex(row, column);
@@ -312,27 +319,69 @@ function getBestBotMove() {
     }
   }
 
-  if (difficulty === 'medium' && Math.random() < 0.44) {
-    return validColumns[Math.floor(Math.random() * validColumns.length)];
-  }
-
-  let bestColumn = validColumns[0];
+  const searchDepth = difficulty === 'easy' ? 1 : difficulty === 'medium' ? 3 : 5;
+  const orderedColumns = validColumns.sort(
+    (a, b) => Math.abs(Math.floor(COLS / 2) - a) - Math.abs(Math.floor(COLS / 2) - b)
+  );
+  let bestColumns = [];
   let bestScore = -Infinity;
+  let alpha = -Infinity;
 
-  validColumns.forEach((column) => {
+  orderedColumns.forEach((column) => {
     const row = getLowestOpenRow(column);
     const index = getCellIndex(row, column);
     boardState[index] = PLAYER_YELLOW;
-    const score = evaluateBoard(PLAYER_YELLOW) - evaluateBoard(PLAYER_RED) * 0.8;
+    const score = searchConnectBoard(searchDepth - 1, PLAYER_RED, alpha, Infinity);
     boardState[index] = null;
 
     if (score > bestScore) {
       bestScore = score;
-      bestColumn = column;
+      bestColumns = [column];
+    } else if (score === bestScore) {
+      bestColumns.push(column);
     }
+    alpha = Math.max(alpha, bestScore);
   });
 
-  return bestColumn;
+  if (difficulty === 'medium' && Math.random() < 0.12) {
+    return orderedColumns[Math.floor(Math.random() * orderedColumns.length)];
+  }
+  return bestColumns[Math.floor(Math.random() * bestColumns.length)] ?? null;
+}
+
+function searchConnectBoard(depth, player, alpha, beta) {
+  if (checkWinningLine(PLAYER_YELLOW)) return 100000 + depth;
+  if (checkWinningLine(PLAYER_RED)) return -100000 - depth;
+  if (depth === 0 || isBoardFull()) return evaluateBoard(PLAYER_YELLOW);
+
+  const validColumns = getValidColumns().sort(
+    (a, b) => Math.abs(Math.floor(COLS / 2) - a) - Math.abs(Math.floor(COLS / 2) - b)
+  );
+  if (player === PLAYER_YELLOW) {
+    let bestScore = -Infinity;
+    for (const column of validColumns) {
+      const row = getLowestOpenRow(column);
+      const index = getCellIndex(row, column);
+      boardState[index] = player;
+      bestScore = Math.max(bestScore, searchConnectBoard(depth - 1, PLAYER_RED, alpha, beta));
+      boardState[index] = null;
+      alpha = Math.max(alpha, bestScore);
+      if (alpha >= beta) break;
+    }
+    return bestScore;
+  }
+
+  let bestScore = Infinity;
+  for (const column of validColumns) {
+    const row = getLowestOpenRow(column);
+    const index = getCellIndex(row, column);
+    boardState[index] = player;
+    bestScore = Math.min(bestScore, searchConnectBoard(depth - 1, PLAYER_YELLOW, alpha, beta));
+    boardState[index] = null;
+    beta = Math.min(beta, bestScore);
+    if (alpha >= beta) break;
+  }
+  return bestScore;
 }
 
 function botMove() {
@@ -395,13 +444,13 @@ function evaluateWindows(player) {
       return 100;
     }
     if (playerCount === 3 && emptyCount === 1) {
-      return 8;
+      return 80;
     }
     if (playerCount === 2 && emptyCount === 2) {
-      return 3;
+      return 12;
     }
     if (opponentCount === 3 && emptyCount === 1) {
-      return -6;
+      return -100;
     }
     return 0;
   };

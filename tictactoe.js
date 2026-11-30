@@ -26,6 +26,15 @@ let botThinking = false;
 let playerNames = { X: 'Player X', O: 'Player O' };
 let nextStartingPlayer = 'X';
 
+function sanitizePlayerName(value) {
+  return String(value ?? '')
+    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .replace(/[<>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 18);
+}
+
 const winningCombinations = [
   [0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]
 ];
@@ -112,10 +121,29 @@ function minimax(state, depth, maximizing) {
 function findBestMove() {
   const immediateWin = getWinningMove(gameState,'O'); if (immediateWin!==null) return immediateWin;
   const block = getWinningMove(gameState,'X'); if (block!==null) return block;
-  if (difficulty==='easy') return getRandomMove(gameState);
-  if (difficulty==='medium' && Math.random()<0.5) return getRandomMove(gameState);
-  const priority=[4,0,2,6,8,1,3,5,7]; for(const m of priority) if (gameState[m]==='') return m;
-  let bestScore=-Infinity, bestMove=null; for(const m of getEmptyIndices(gameState)){ gameState[m]='O'; const s=minimax(gameState,0,false); gameState[m]=''; if(s>bestScore){bestScore=s; bestMove=m;} } return bestMove;
+  const priority = [4,0,2,6,8,1,3,5,7];
+  if (difficulty === 'easy') {
+    const preferredMoves = priority.slice(0, 5).filter((move) => gameState[move] === '');
+    const availableMoves = preferredMoves.length ? preferredMoves : getEmptyIndices(gameState);
+    return availableMoves[Math.floor(Math.random() * availableMoves.length)];
+  }
+
+  let bestScore = -Infinity;
+  let bestMoves = [];
+  for (const move of getEmptyIndices(gameState)) {
+    gameState[move] = 'O';
+    const score = minimax(gameState, 0, false);
+    gameState[move] = '';
+    if (score > bestScore) {
+      bestScore = score;
+      bestMoves = [move];
+    } else if (score === bestScore) {
+      bestMoves.push(move);
+    }
+  }
+
+  if (difficulty === 'medium' && Math.random() < 0.12) return getRandomMove(gameState);
+  return bestMoves[Math.floor(Math.random() * bestMoves.length)] ?? null;
 }
 
 function botMove(){ if(!gameActive||gameMode!=='single'||currentPlayer!=='O') return; botThinking=true; updateStatus('Bot is thinking...'); setTimeout(()=>{ const best=findBestMove(); botThinking=false; if(best===null){ handleEndGame(null); return; } applyMove(best,'O'); const winner=checkWinnerForState(gameState); if(winner){ handleEndGame(winner); return; } if(isBoardFull()){ handleEndGame(null); return; } currentPlayer='X'; updateStatus(`${playerNames.X}'s turn`); },250); }
@@ -126,7 +154,7 @@ function resetGame(){ currentPlayer = gameMode==='multiplayer'? nextStartingPlay
 
 function updateModeUI(){ playerTwoInput.setCustomValidity(''); if(gameMode==='single'){ playerTwoGroup.classList.add('hidden'); playerTwoInput.required=false; difficultyGroup.classList.remove('hidden'); } else { playerTwoGroup.classList.remove('hidden'); playerTwoInput.required=true; difficultyGroup.classList.add('hidden'); } playerOneInput.required=true; }
 
-function startMatch(){ const p1=playerOneInput.value.trim(); const p2=playerTwoInput.value.trim(); if(!p1){ playerOneInput.setCustomValidity('Enter Player 1 name to start.'); playerOneInput.reportValidity(); playerOneInput.focus(); return; } if(gameMode==='multiplayer'&&!p2){ playerTwoInput.setCustomValidity('Enter Player 2 name to start.'); playerTwoInput.reportValidity(); playerTwoInput.focus(); return; } playerOneInput.setCustomValidity(''); playerTwoInput.setCustomValidity(''); playerNames = { X: p1, O: gameMode==='single' ? 'Bot' : p2 }; setupPanel.classList.add('hidden'); gameArea.classList.remove('hidden'); gameActions.classList.add('hidden'); resetGame(); cells[0].focus(); }
+function startMatch(){ const p1=sanitizePlayerName(playerOneInput.value); const p2=sanitizePlayerName(playerTwoInput.value); playerOneInput.value = p1; playerTwoInput.value = p2; if(!p1){ playerOneInput.setCustomValidity('Enter Player 1 name to start.'); playerOneInput.reportValidity(); playerOneInput.focus(); return; } if(gameMode==='multiplayer'&&!p2){ playerTwoInput.setCustomValidity('Enter Player 2 name to start.'); playerTwoInput.reportValidity(); playerTwoInput.focus(); return; } playerOneInput.setCustomValidity(''); playerTwoInput.setCustomValidity(''); playerNames = { X: p1, O: gameMode==='single' ? 'Bot' : p2 }; setupPanel.classList.add('hidden'); gameArea.classList.remove('hidden'); gameActions.classList.add('hidden'); resetGame(); cells[0].focus(); }
 
 function handleEndGame(winner){ gameActive=false; gameActions.classList.remove('hidden'); if(winner){ updateStatus(`${playerNames[winner]} wins!`); const combo=getWinningCombo(gameState); showWinningLine(combo); } else { updateStatus("It's a draw!"); showWinningLine(null); } }
 

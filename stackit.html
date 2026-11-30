@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play Stack It, a browser tower-stacking game. Drop moving blocks, earn perfect-fit bonuses, and keep the tower balanced." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Multiplayer in Multiverse" />
+  <meta property="og:title" content="Stack It Tower Game" />
+  <meta property="og:description" content="Time your drops, stack the blocks, and build a taller tower." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230ea5a4'/%3E%3Ctext x='32' y='50' font-size='46' text-anchor='middle'%3E🗼%3C/text%3E%3C/svg%3E" />
+  <title>Stack It | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen">
+      <div class="game-container stackit-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <header class="stackit-heading">
+          <p class="stackit-kicker">Balance · Timing · Precision</p>
+          <h1>Stack It</h1>
+        </header>
+
+        <label class="arcade-player-name" for="stackPlayerName">Player name
+          <input id="stackPlayerName" type="text" maxlength="18" placeholder="Your name" autocomplete="nickname" required aria-required="true" />
+        </label>
+        <div class="score-records stackit-records" id="stackRecords" aria-live="polite"></div>
+        <div class="stackit-hud" aria-live="polite">
+          <div><span>SCORE</span><strong id="stackScore">0</strong></div>
+          <div><span>STACK</span><strong id="stackHeight">0</strong></div>
+          <div><span>BEST</span><strong id="stackBest">0</strong></div>
+        </div>
+
+        <div class="stackit-stage">
+          <canvas id="stackCanvas" width="860" height="600" tabindex="0" aria-label="Stack It tower stacking game"></canvas>
+          <div class="stackit-overlay" id="stackOverlay">
+            <h2 id="stackOverlayTitle">Ready to stack?</h2>
+            <p id="stackOverlayMessage">Drop each moving block onto the tower. Perfect alignment earns a big bonus; partial landings make the tower lean. Miss the tower and the run ends.</p>
+            <button type="button" class="start-btn" id="stackStartBtn">Start Game</button>
+          </div>
+        </div>
+        <p class="stackit-status" id="stackStatus" role="status">Enter your name and start the tower.</p>
+        <p class="stackit-controls">Click, tap, or press Space to drop the block.</p>
+      </div>
+    </section>
+  </main>
+  <script src="scores.js"></script>
+  <script src="stackit.js"></script>
+</body>
+</html>

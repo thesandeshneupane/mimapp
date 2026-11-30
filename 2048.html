@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Slide numbered tiles on a 4×4 board, merge matching values, and try to reach 2048 in this free browser puzzle." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Multiplayer in Multiverse" />
+  <meta property="og:title" content="2048 Number Puzzle" />
+  <meta property="og:description" content="Merge matching tiles and reach 2048 in a free online puzzle game." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="2048-logo.svg" />
+  <title>2048 | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen">
+      <div class="game-container tile2048-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <header class="tile2048-header">
+          <div>
+            <p class="tile2048-kicker">Number puzzle</p>
+            <h1>2048</h1>
+          </div>
+          <div class="tile2048-scores" aria-live="polite">
+            <div><span>SCORE</span><strong id="tile2048Score">0</strong></div>
+            <div><span>BEST</span><strong id="tile2048Best">0</strong></div>
+          </div>
+        </header>
+
+        <div class="tile2048-toolbar">
+          <p id="tile2048Status" role="status" aria-live="polite">Join matching tiles to reach 2048.</p>
+          <button class="tile2048-new-button" id="tile2048NewGame" type="button">New Game</button>
+        </div>
+
+        <div class="tile2048-board-wrap">
+          <div class="tile2048-board" id="tile2048Board" role="grid" aria-label="2048 game board"></div>
+          <div class="tile2048-overlay hidden" id="tile2048Overlay" aria-live="polite">
+            <h2 id="tile2048OverlayTitle">2048 reached!</h2>
+            <p id="tile2048OverlayMessage">Keep going to beat your best score.</p>
+            <div class="tile2048-overlay-actions">
+              <button class="tile2048-new-button" id="tile2048Continue" type="button">Continue</button>
+              <button class="tile2048-new-button secondary" id="tile2048Restart" type="button">New Game</button>
+            </div>
+          </div>
+        </div>
+        <p class="tile2048-controls">Use arrow keys or swipe to slide the tiles.</p>
+      </div>
+    </section>
+  </main>
+  <script src="scores.js"></script>
+  <script src="2048.js"></script>
+</body>
+</html>

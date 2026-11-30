@@ -13,6 +13,15 @@ const flappyCurrentPlayer = document.getElementById('flappyCurrentPlayer');
 const flappyHighscoreNameEl = document.getElementById('flappy-hud-highscore-name');
 const flappyRecords = document.getElementById('flappyRecords');
 
+function sanitizePlayerName(value) {
+  return String(value ?? '')
+    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .replace(/[<>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 18);
+}
+
 class FlappyGame {
   constructor(canvas) {
     this.canvas = canvas;
@@ -124,7 +133,8 @@ class FlappyGame {
   startGame() {
     if (this.isRunning || this.isGameOver) return;
     if (!this.playerName) {
-      this.playerName = flappyPlayerNameInput.value.trim();
+      this.playerName = sanitizePlayerName(flappyPlayerNameInput.value);
+      flappyPlayerNameInput.value = this.playerName;
       if (!this.playerName) {
         flappyPlayerNameInput.setCustomValidity('Enter your name to start.');
         flappyPlayerNameInput.reportValidity();

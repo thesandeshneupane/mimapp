@@ -35,6 +35,15 @@ let lastMoveFrom = null;
 let lastMoveTo = null;
 const BOT_DELAY = 500;
 
+function sanitizePlayerName(value) {
+  return String(value ?? '')
+    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .replace(/[<>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 18);
+}
+
 const DIRECTIONS = {
   red: [-9, -7],
   black: [7, 9],
@@ -104,16 +113,16 @@ function resetSelection() {
   });
 }
 
-function getPiece(index) {
-  return boardState[index];
+function getPiece(index, state = boardState) {
+  return state[index];
 }
 
 function isInBounds(index) {
   return index >= 0 && index < 64;
 }
 
-function getValidMoves(index) {
-  const piece = getPiece(index);
+function getValidMoves(index, state = boardState) {
+  const piece = getPiece(index, state);
   if (!piece) return [];
   const directions = piece.king ? DIRECTIONS.king : DIRECTIONS[piece.color];
   const moves = [];
@@ -126,14 +135,14 @@ function getValidMoves(index) {
     const targetRow = Math.floor(target / BOARD_SIZE);
     const targetCol = target % BOARD_SIZE;
     if (Math.abs(targetRow - row) !== 1 || Math.abs(targetCol - col) !== 1) return;
-    if (getPiece(target) === EMPTY && ((targetRow + targetCol) % 2 !== 0)) {
+    if (getPiece(target, state) === EMPTY && ((targetRow + targetCol) % 2 !== 0)) {
       moves.push({ type: 'move', target });
     }
 
     const jumpTarget = target + direction;
     if (!isInBounds(jumpTarget)) return;
-    const targetPiece = getPiece(target);
-    if (targetPiece && targetPiece.color !== piece.color && getPiece(jumpTarget) === EMPTY) {
+    const targetPiece = getPiece(target, state);
+    if (targetPiece && targetPiece.color !== piece.color && getPiece(jumpTarget, state) === EMPTY) {
       const jumpRow = Math.floor(jumpTarget / BOARD_SIZE);
       const jumpCol = jumpTarget % BOARD_SIZE;
       if (Math.abs(jumpRow - row) === 2 && Math.abs(jumpCol - col) === 2) {
@@ -277,11 +286,11 @@ function handleSquareClick(index) {
   }
 }
 
-function getAllMoves(color) {
+function getAllMoves(color, state = boardState) {
   const candidates = [];
-  boardState.forEach((piece, index) => {
+  state.forEach((piece, index) => {
     if (piece && piece.color === color) {
-      const moves = getValidMoves(index);
+      const moves = getValidMoves(index, state);
       if (moves.length) {
         candidates.push({ index, moves });
       }
@@ -308,22 +317,103 @@ function performBotMove() {
       return;
     }
 
-    let choice = moves[0];
-    if (difficulty === 'medium') {
-      choice = moves[Math.floor(Math.random() * moves.length)];
-    } else if (difficulty === 'hard') {
-      choice = moves.reduce((best, current) => {
-        return current.moves.length > best.moves.length ? current : best;
-      }, choice);
-    }
-
-    const move = choice.moves[Math.floor(Math.random() * choice.moves.length)];
+    const choice = chooseCheckersBotMove(moves);
     selectedIndex = choice.index;
+    const move = choice.move;
     const continuesJump = applyMove(choice.index, move);
     if (continuesJump && gameActive && currentPlayer === BLACK) {
       performBotMove();
     }
   }, BOT_DELAY);
+}
+
+function simulateCheckersMove(state, from, move) {
+  const nextState = state.map((piece) => piece ? { ...piece } : EMPTY);
+  const piece = nextState[from];
+  nextState[from] = EMPTY;
+  nextState[move.target] = piece;
+  if (move.type === 'jump') nextState[move.remove] = EMPTY;
+
+  const row = Math.floor(move.target / BOARD_SIZE);
+  if ((piece.color === RED && row === 0) || (piece.color === BLACK && row === 7)) {
+    piece.king = true;
+  }
+
+  const wasCrowned = !state[from].king && piece.king;
+  const followUpJumps = move.type === 'jump' && !wasCrowned
+    ? getValidMoves(move.target, nextState).filter((nextMove) => nextMove.type === 'jump')
+    : [];
+  return { state: nextState, forcedIndex: followUpJumps.length ? move.target : null };
+}
+
+function evaluateCheckersState(state) {
+  let score = 0;
+  state.forEach((piece, index) => {
+    if (!piece) return;
+    const row = Math.floor(index / BOARD_SIZE);
+    const col = index % BOARD_SIZE;
+    const advancement = piece.color === BLACK ? row : BOARD_SIZE - 1 - row;
+    const value = 100 + (piece.king ? 50 : 0) + advancement * 4
+      + (col >= 2 && col <= 5 ? 3 : 0);
+    score += piece.color === BLACK ? value : -value;
+  });
+  return score;
+}
+
+function searchCheckers(state, color, depth, alpha, beta, forcedIndex = null) {
+  if (depth <= 0) return evaluateCheckersState(state);
+
+  const moves = forcedIndex !== null
+    ? [{ index: forcedIndex, moves: getValidMoves(forcedIndex, state).filter((move) => move.type === 'jump') }]
+    : getAllMoves(color, state);
+  const availableMoves = moves.flatMap(({ index, moves: pieceMoves }) => (
+    pieceMoves.map((move) => ({ index, move }))
+  )).sort((a, b) => Number(b.move.type === 'jump') - Number(a.move.type === 'jump'));
+
+  if (!availableMoves.length) return color === BLACK ? -100000 : 100000;
+
+  const maximizing = color === BLACK;
+  let bestScore = maximizing ? -Infinity : Infinity;
+  for (const { index, move } of availableMoves) {
+    const result = simulateCheckersMove(state, index, move);
+    const nextColor = result.forcedIndex === null
+      ? (color === BLACK ? RED : BLACK)
+      : color;
+    const nextDepth = result.forcedIndex === null ? depth - 1 : depth;
+    const score = searchCheckers(result.state, nextColor, nextDepth, alpha, beta, result.forcedIndex);
+    bestScore = maximizing ? Math.max(bestScore, score) : Math.min(bestScore, score);
+    if (maximizing) alpha = Math.max(alpha, bestScore);
+    else beta = Math.min(beta, bestScore);
+    if (alpha >= beta) break;
+  }
+  return bestScore;
+}
+
+function chooseCheckersBotMove(moves) {
+  const allMoves = moves.flatMap(({ index, moves: pieceMoves }) => (
+    pieceMoves.map((move) => ({ index, move }))
+  ));
+  const depth = difficulty === 'easy' ? 1 : difficulty === 'medium' ? 2 : 4;
+  let bestScore = -Infinity;
+  let bestMoves = [];
+
+  for (const candidate of allMoves) {
+    const result = simulateCheckersMove(boardState, candidate.index, candidate.move);
+    const nextColor = result.forcedIndex === null ? RED : BLACK;
+    const nextDepth = result.forcedIndex === null ? depth - 1 : depth;
+    const score = searchCheckers(result.state, nextColor, nextDepth, -Infinity, Infinity, result.forcedIndex);
+    if (score > bestScore) {
+      bestScore = score;
+      bestMoves = [candidate];
+    } else if (score === bestScore) {
+      bestMoves.push(candidate);
+    }
+  }
+
+  if (difficulty === 'easy' && Math.random() < 0.25) {
+    return allMoves[Math.floor(Math.random() * allMoves.length)];
+  }
+  return bestMoves[Math.floor(Math.random() * bestMoves.length)] ?? allMoves[0];
 }
 
 function handleEndGame(winner) {
@@ -370,8 +460,10 @@ function updateModeUI() {
 }
 
 function startMatch() {
-  const redName = checkersPlayerOneInput.value.trim();
-  const blackName = checkersPlayerTwoInput.value.trim();
+  const redName = sanitizePlayerName(checkersPlayerOneInput.value);
+  const blackName = sanitizePlayerName(checkersPlayerTwoInput.value);
+  checkersPlayerOneInput.value = redName;
+  checkersPlayerTwoInput.value = blackName;
   if (!redName) {
     checkersPlayerOneInput.setCustomValidity('Enter Player 1 name to start.');
     checkersPlayerOneInput.reportValidity();

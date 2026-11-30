@@ -578,16 +578,27 @@ class CollisionSystem {
     this.explosionFrame = -1;
   }
 }
+function sanitizePlayerName(value) {
+  const safe = String(value ?? '')
+    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .replace(/[<>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 18);
+
+  return safe || 'Player';
+}
+
 /**
  * Score Management System
  */
 class ScoreManager {
   constructor() {
     this.score = 0;
-    this.highScore = Math.max(
-      parseInt(localStorage.getItem('retroRacerHighScore') || '0', 10),
-      GameScores.getBest('retro')?.score || 0
-    );
+    const storedHighScore = Number.parseInt(localStorage.getItem('retroRacerHighScore') || '0', 10);
+    const safeStoredHighScore = Number.isFinite(storedHighScore) && storedHighScore >= 0 ? storedHighScore : 0;
+    const savedBest = Number.isFinite(GameScores.getBest('retro')?.score) ? GameScores.getBest('retro').score : 0;
+    this.highScore = Math.max(safeStoredHighScore, savedBest);
     this.displayScore = 0;
     this.multiplier = 1;
     this.combo = 0;
@@ -663,9 +674,14 @@ class ScoreManager {
   }
 
   saveHighScore() {
-    if (this.score > this.highScore) {
-      this.highScore = this.score;
-      localStorage.setItem('retroRacerHighScore', this.highScore.toString());
+    const safeScore = Number.isFinite(this.score) ? Math.max(0, Math.floor(this.score)) : 0;
+    if (safeScore > this.highScore) {
+      this.highScore = safeScore;
+      try {
+        localStorage.setItem('retroRacerHighScore', this.highScore.toString());
+      } catch (error) {
+        console.warn('Could not save retro high score in this browser.', error);
+      }
       return true;
     }
     return false;
@@ -763,20 +779,58 @@ class GameWebSocket {
     };
   }
 
+  resolveWebSocketUrl(wsUrl) {
+    if (!wsUrl) {
+      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      return `${protocol}//${window.location.host}`;
+    }
+
+    let parsedUrl;
+    try {
+      parsedUrl = new URL(wsUrl, window.location.origin);
+    } catch {
+      throw new Error('Invalid websocket URL.');
+    }
+
+    const expectedProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    if (parsedUrl.protocol !== expectedProtocol) {
+      throw new Error(`WebSocket URL must use ${expectedProtocol}.`);
+    }
+
+    if (parsedUrl.host !== window.location.host || parsedUrl.username || parsedUrl.password) {
+      throw new Error('WebSocket URL must use the same origin as this application.');
+    }
+
+    return parsedUrl.toString();
+  }
+
   async createRoom() {
     try {
-      const response = await fetch('/api/room/create', {
+      const response = await fetch(new URL('/api/room/create', window.location.origin).toString(), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' }
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin'
       });
 
+      if (!response.ok) {
+        throw new Error(`Room creation failed with status ${response.status}.`);
+      }
+
       const data = await response.json();
-      this.roomId = data.roomId;
+      if (!data || typeof data !== 'object') {
+        throw new Error('Invalid room creation response.');
+      }
+
+      if (typeof data.roomId !== 'string' || !data.roomId.trim() || data.roomId.length > 128 || /[\u0000-\u001F\u007F]/.test(data.roomId)) {
+        throw new Error('Server response is missing a valid roomId.');
+      }
+
+      this.roomId = data.roomId.trim();
 
       return {
-        roomId: data.roomId,
-        qrCode: data.qrCode,
-        wsUrl: data.wsUrl
+        roomId: this.roomId,
+        qrCode: typeof data.qrCode === 'string' ? data.qrCode : '',
+        wsUrl: typeof data.wsUrl === 'string' ? this.resolveWebSocketUrl(data.wsUrl) : undefined
       };
     } catch (error) {
       console.error('Failed to create room:', error);
@@ -785,14 +839,11 @@ class GameWebSocket {
   }
 
   connect(wsUrl) {
-    if (!wsUrl) {
-      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      wsUrl = `${protocol}//${window.location.host}`;
-    }
+    const safeWsUrl = this.resolveWebSocketUrl(wsUrl);
 
     return new Promise((resolve, reject) => {
       try {
-        this.ws = new WebSocket(wsUrl);
+        this.ws = new WebSocket(safeWsUrl);
 
         this.ws.onopen = () => {
           console.log('[WS] Connected to server');
@@ -806,7 +857,14 @@ class GameWebSocket {
         };
 
         this.ws.onmessage = (event) => {
-          const message = JSON.parse(event.data);
+          if (typeof event.data !== 'string' || event.data.length > 16384) return;
+          let message;
+          try {
+            message = JSON.parse(event.data);
+          } catch {
+            return;
+          }
+          if (!message || typeof message !== 'object' || Array.isArray(message) || typeof message.type !== 'string') return;
           this.handleMessage(message, resolve);
         };
 
@@ -816,7 +874,7 @@ class GameWebSocket {
           if (this.callbacks.onDisconnected) {
             this.callbacks.onDisconnected();
           }
-          this.attemptReconnect(wsUrl);
+          this.attemptReconnect(safeWsUrl);
         };
 
         this.ws.onerror = (error) => {
@@ -833,8 +891,11 @@ class GameWebSocket {
   }
 
   handleMessage(message, resolveConnect) {
+    if (!message || typeof message !== 'object' || Array.isArray(message) || typeof message.type !== 'string') return;
+
     switch (message.type) {
       case 'JOINED':
+        if (typeof message.roomId !== 'string' || message.roomId.length > 128 || typeof message.role !== 'string' || message.role.length > 32) return;
         this.connected = true;
         console.log(`[WS] Joined room ${message.roomId} as ${message.role}`);
         if (this.callbacks.onConnected) {
@@ -844,29 +905,31 @@ class GameWebSocket {
         break;
 
       case 'CONTROL':
-        if (this.callbacks.onControl) {
-          this.callbacks.onControl(message);
+        if (['LEFT', 'RIGHT', 'BOOST'].includes(message.action) && this.callbacks.onControl) {
+          this.callbacks.onControl({ action: message.action });
         }
         break;
 
       case 'CONTROLLER_JOINED':
+        if (!Number.isSafeInteger(message.totalControllers) || message.totalControllers < 0 || message.totalControllers > 10000) return;
         this.controllerCount = message.totalControllers;
         console.log(`[WS] Controller joined (total: ${this.controllerCount})`);
         if (this.callbacks.onControllerJoined) {
-          this.callbacks.onControllerJoined(message);
+          this.callbacks.onControllerJoined({ totalControllers: this.controllerCount });
         }
         break;
 
       case 'CONTROLLER_LEFT':
+        if (!Number.isSafeInteger(message.totalControllers) || message.totalControllers < 0 || message.totalControllers > 10000) return;
         this.controllerCount = message.totalControllers;
         console.log(`[WS] Controller left (total: ${this.controllerCount})`);
         if (this.callbacks.onControllerLeft) {
-          this.callbacks.onControllerLeft(message);
+          this.callbacks.onControllerLeft({ totalControllers: this.controllerCount });
         }
         break;
 
       case 'ERROR':
-        console.error(`[WS] Server error: ${message.message}`);
+        console.error(`[WS] Server error: ${typeof message.message === 'string' ? message.message.slice(0, 256) : 'Unknown server error'}`);
         break;
 
       case 'PONG':
@@ -1119,9 +1182,12 @@ class Game {
     const startForm = document.getElementById('retroStartForm');
     startForm.addEventListener('submit', (event) => {
       event.preventDefault();
-      const playerName = document.getElementById('retroPlayerName').value.trim();
-      if (!playerName) {
-        document.getElementById('retroPlayerName').focus();
+      const input = document.getElementById('retroPlayerName');
+      const rawPlayerName = String(input.value ?? '');
+      const playerName = sanitizePlayerName(rawPlayerName);
+      input.value = playerName;
+      if (!rawPlayerName.trim()) {
+        input.focus();
         return;
       }
       startOverlay.classList.add('hidden');
@@ -1300,7 +1366,7 @@ class Game {
     this.state = 'gameover';
 
     const isNewHighScore = this.scoreManager.saveHighScore();
-    const playerName = document.getElementById('retroPlayerName').value.trim() || 'Player';
+    const playerName = sanitizePlayerName(document.getElementById('retroPlayerName').value || 'Player');
     const best = GameScores.recordRun('retro', playerName, this.scoreManager.score);
     this.scoreManager.highScore = Math.max(this.scoreManager.highScore, best?.score || 0);
     document.getElementById('retro-hud-highscore').textContent = this.scoreManager.highScore.toLocaleString();

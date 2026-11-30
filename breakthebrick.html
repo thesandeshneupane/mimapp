@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play Break the Brick, an arcade game with aimed shots, numbered bricks, hollow formations, and ball-train pickups." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Multiplayer in Multiverse" />
+  <meta property="og:title" content="Break the Brick Arcade Game" />
+  <meta property="og:description" content="Aim, bounce, and break through numbered hollow brick formations." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ef4444'/%3E%3Ctext x='32' y='50' font-size='46' text-anchor='middle'%3E💥%3C/text%3E%3C/svg%3E" />
+  <title>Break the Brick | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen">
+      <div class="game-container brickbreaker-panel breakthebrick-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <h1>Break the Brick</h1>
+        <p class="brickbreaker-instructions">Aim with your mouse or touch, or press ↑ to rotate right and ↓ to rotate left. Move the paddle with ← → or A / D. Click, tap, or press Space to fire all waiting balls in the same direction. Catch returning balls to stop them and line up your next shot.</p>
+
+        <label class="arcade-player-name" for="breakBrickPlayerName">Player name
+          <input id="breakBrickPlayerName" type="text" maxlength="18" placeholder="Your name" autocomplete="nickname" required aria-required="true" />
+        </label>
+        <div class="score-records brickbreaker-records" id="breakBrickRecords" aria-live="polite"></div>
+        <div class="brickbreaker-hud breakthebrick-hud" aria-live="polite">
+          <div class="hud-item"><span class="hud-label">LEVEL</span><span class="hud-value" id="breakBrickLevel">1</span></div>
+          <div class="hud-item"><span class="hud-label">SCORE</span><span class="hud-value" id="breakBrickScore">0</span></div>
+          <div class="hud-item"><span class="hud-label">BRICKS</span><span class="hud-value" id="breakBrickCount">0</span></div>
+          <div class="hud-item"><span class="hud-label">BALLS</span><span class="hud-value" id="breakBrickBalls">1</span></div>
+          <div class="hud-item"><span class="hud-label">BALL MULTIPLIER</span><span class="hud-value" id="breakBrickMultiplier">2x</span></div>
+        </div>
+
+        <div class="brickbreaker-stage">
+          <canvas id="breakTheBrickCanvas" width="900" height="600" tabindex="0" aria-label="Break the Brick game board"></canvas>
+          <div class="brickbreaker-overlay" id="breakBrickOverlay">
+            <h2 id="breakBrickOverlayTitle">Ready?</h2>
+            <p id="breakBrickOverlayMessage">Break the numbered bricks, thread the hollow formations, and collect + balls. Aim with mouse/touch or ↑/↓, then click, tap, or press Space to fire. Caught balls wait for your next shot.</p>
+            <button type="button" class="start-btn" id="breakBrickStartBtn">Start Game</button>
+          </div>
+        </div>
+        <p class="brickbreaker-status" id="breakBrickStatus" role="status">Ready to play</p>
+      </div>
+    </section>
+  </main>
+  <script src="scores.js"></script>
+  <script src="breakthebrick.js"></script>
+</body>
+</html>

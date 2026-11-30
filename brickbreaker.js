@@ -35,6 +35,15 @@
   let elapsed = 0;
   let pointerActive = false;
 
+  function sanitizePlayerName(value) {
+    return String(value ?? '')
+      .replace(/[\u0000-\u001F\u007F]/g, ' ')
+      .replace(/[<>]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 18);
+  }
+
   function updateHud() {
     levelValue.textContent = String(level);
     scoreValue.textContent = score.toLocaleString();
@@ -109,7 +118,9 @@
   }
 
   function startGame() {
-    if (!playerNameInput.value.trim()) {
+    const playerName = sanitizePlayerName(playerNameInput.value);
+    playerNameInput.value = playerName;
+    if (!playerName) {
       status.textContent = 'Enter your name before starting the game.';
       playerNameInput.focus();
       return;
@@ -158,7 +169,7 @@
     if (lives <= 0) {
       started = false;
       status.textContent = `Game over — you reached level ${level}.`;
-      GameScores.recordRun('brickbreaker', playerNameInput.value.trim(), score);
+      GameScores.recordRun('brickbreaker', sanitizePlayerName(playerNameInput.value), score);
       GameScores.render(records, 'brickbreaker');
       showOverlay('Game Over', `Final score: ${score.toLocaleString()} · Level reached: ${level}`, 'Play Again');
       return;
