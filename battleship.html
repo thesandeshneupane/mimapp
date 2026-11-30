@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Place your fleet and outsmart your opponent in this two-player Battleship game." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Multiplayer in Multiverse" />
+  <meta property="og:title" content="Battleship | Multiplayer in Multiverse" />
+  <meta property="og:description" content="Place your ships, take turns calling coordinates, and sink the enemy fleet." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e7490'/%3E%3Ctext x='32' y='49' font-size='42' text-anchor='middle' fill='white'%3E%E2%9A%93%3C/text%3E%3C/svg%3E" />
+  <title>Battleship | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen">
+      <div class="game-container battleship-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <header class="battleship-heading">
+          <p class="battleship-kicker">PLAN · AIM · OUTSMART</p>
+          <h1>Battleship</h1>
+          <p>Take turns calling coordinates. Sink the whole enemy fleet to win.</p>
+        </header>
+
+        <section class="setup-panel" id="battleshipSetupPanel">
+          <h2>Match Setup</h2>
+          <div class="mode-switcher">
+            <button type="button" class="mode-btn active" data-battleship-mode="multiplayer">Two Players</button>
+            <button type="button" class="mode-btn" data-battleship-mode="single">Play vs Bot</button>
+          </div>
+          <form class="setup-form" id="battleshipSetupForm">
+            <p class="battleship-setup-error hidden" id="battleshipSetupError" role="alert"></p>
+            <label for="battleshipPlayerOneName">Player 1 Name</label>
+            <input id="battleshipPlayerOneName" type="text" maxlength="18" placeholder="Player 1" autocomplete="nickname" />
+            <div id="battleshipPlayerTwoGroup">
+              <label for="battleshipPlayerTwoName">Player 2 Name</label>
+              <input id="battleshipPlayerTwoName" type="text" maxlength="18" placeholder="Player 2" autocomplete="nickname" />
+            </div>
+            <div class="difficulty-group hidden" id="battleshipDifficultyGroup">
+              <label>Bot Difficulty</label>
+              <div class="difficulty-switcher">
+                <button type="button" class="difficulty-btn active" data-battleship-difficulty="easy">Easy</button>
+                <button type="button" class="difficulty-btn" data-battleship-difficulty="medium">Medium</button>
+                <button type="button" class="difficulty-btn" data-battleship-difficulty="hard">Hard</button>
+              </div>
+            </div>
+            <button type="submit" class="start-btn">Start Game</button>
+          </form>
+        </section>
+
+        <section class="game-area hidden" id="battleshipGameArea">
+          <p class="status" id="battleshipStatus" role="status" aria-live="polite"></p>
+
+          <section class="battleship-handoff hidden" id="battleshipHandoff">
+            <p class="battleship-kicker">PASS THE DEVICE</p>
+            <h2 id="battleshipHandoffTitle">Ready?</h2>
+            <p id="battleshipHandoffMessage"></p>
+            <button type="button" class="start-btn" id="battleshipHandoffButton">Continue</button>
+          </section>
+
+          <section class="battleship-play hidden" id="battleshipPlay">
+            <div class="battleship-placement-controls hidden" id="battleshipPlacementControls">
+              <p id="battleshipPlacementProgress"></p>
+              <div class="battleship-control-row">
+                <button type="button" class="action-btn secondary" id="battleshipRotateButton">Orientation: Horizontal</button>
+                <button type="button" class="action-btn secondary" id="battleshipAutoPlaceButton">Auto-place remaining</button>
+              </div>
+              <div class="battleship-shipyard" id="battleshipShipyard" aria-label="Choose a ship to place"></div>
+            </div>
+
+            <div class="battleship-fleet-stats hidden" id="battleshipFleetStats" aria-live="polite">
+              <div>
+                <span>Total ship boxes</span>
+                <strong id="battleshipTotalBoxes">17</strong>
+              </div>
+              <div>
+                <span>Hit by opponent</span>
+                <strong id="battleshipHitsReceived">0</strong>
+              </div>
+              <div>
+                <span>Boxes remaining</span>
+                <strong id="battleshipBoxesRemaining">17</strong>
+              </div>
+              <div>
+                <span id="battleshipHitsScoredLabel">Your hits</span>
+                <strong id="battleshipHitsScored">0</strong>
+              </div>
+            </div>
+
+            <div class="battleship-placement-board hidden">
+              <div class="battleship-board" id="battleshipPlacementBoard" aria-label="Place your ships"></div>
+            </div>
+
+            <div class="battleship-legend" aria-label="Grid legend">
+              <span><i class="legend-ship"></i> Ship</span>
+              <span><i class="legend-hit"></i> Hit</span>
+              <span><i class="legend-miss"></i> Miss</span>
+            </div>
+            <div class="battleship-board-display">
+              <section class="battleship-own-board-panel hidden" id="battleshipOwnBoardPanel">
+                <h2 id="battleshipOwnBoardTitle">Your Grid</h2>
+                <p>Bot shots are marked here; ship positions stay hidden.</p>
+                <div class="battleship-board" id="battleshipOwnBoard" aria-label="Your grid and bot shots"></div>
+              </section>
+              <section class="battleship-battle-panel hidden" id="battleshipBattlePanel">
+                <h2 id="battleshipTargetTitle">Target Grid</h2>
+                <p>Choose a coordinate to fire.</p>
+                <div class="battleship-board" id="battleshipTargetBoard" aria-label="Opponent's grid"></div>
+              </section>
+              <div class="game-actions hidden" id="battleshipGameActions">
+                <button type="button" class="action-btn" id="battleshipNewGameButton">New Game</button>
+                <a class="action-btn secondary battleship-menu-button" href="menu.html">Main Menu</a>
+              </div>
+            </div>
+
+          </section>
+
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="battleship.js"></script>
+</body>
+</html>
