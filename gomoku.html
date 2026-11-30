@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play Gomoku, Five in a Row, against a friend or bot." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/svg+xml" href="gomoku-logo.svg" />
+  <title>Gomoku | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen" id="gomokuSection">
+      <div class="game-container gomoku-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <h1>Gomoku</h1>
+
+        <section class="setup-panel" id="gomokuSetupPanel">
+          <h2>Match Setup</h2>
+          <div class="mode-switcher">
+            <button type="button" class="mode-btn active" data-gomoku-mode="multiplayer">Multiplayer</button>
+            <button type="button" class="mode-btn" data-gomoku-mode="single">Single Player</button>
+          </div>
+          <form id="gomokuSetupForm" class="setup-form">
+            <label for="gomokuPlayerOneName">Black Stone Name</label>
+            <input id="gomokuPlayerOneName" type="text" maxlength="18" placeholder="Black Player" />
+
+            <div class="player-two-group" id="gomokuPlayerTwoGroup">
+              <label for="gomokuPlayerTwoName">White Stone Name</label>
+              <input id="gomokuPlayerTwoName" type="text" maxlength="18" placeholder="White Player" />
+            </div>
+
+            <div class="difficulty-group hidden" id="gomokuDifficultyGroup">
+              <label>Bot Difficulty</label>
+              <div class="difficulty-switcher">
+                <button type="button" class="difficulty-btn active" data-gomoku-difficulty="easy">Easy</button>
+                <button type="button" class="difficulty-btn" data-gomoku-difficulty="medium">Medium</button>
+                <button type="button" class="difficulty-btn" data-gomoku-difficulty="hard">Hard</button>
+              </div>
+            </div>
+
+            <button type="submit" class="start-btn">Start Match</button>
+          </form>
+        </section>
+
+        <section class="game-area hidden" id="gomokuGameArea">
+          <div class="status" id="gomokuStatus">Black's turn</div>
+          <div class="gomoku-result hidden" id="gomokuResult" role="status" aria-live="polite">
+            <span>Winner</span>
+            <strong id="gomokuWinnerName"></strong>
+          </div>
+          <div class="gomoku-board" id="gomokuBoard" aria-label="Gomoku board"></div>
+          <div class="game-actions hidden" id="gomokuGameActions">
+            <button type="button" class="action-btn" id="gomokuPlayAgainBtn">New Game</button>
+            <button type="button" class="action-btn secondary" id="gomokuMainMenuBtn">Main Menu</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="gomoku.js"></script>
+</body>
+</html>

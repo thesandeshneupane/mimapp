@@ -10,7 +10,7 @@
   <meta property="og:title" content="Battleship | Multiplayer in Multiverse" />
   <meta property="og:description" content="Place your ships, take turns calling coordinates, and sink the enemy fleet." />
   <meta name="twitter:card" content="summary" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e7490'/%3E%3Ctext x='32' y='49' font-size='42' text-anchor='middle' fill='white'%3E%E2%9A%93%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="battleship-logo.svg" />
   <title>Battleship | Multiplayer in Multiverse</title>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -63,7 +63,8 @@
 
           <section class="battleship-play hidden" id="battleshipPlay">
             <div class="battleship-placement-controls hidden" id="battleshipPlacementControls">
-              <p id="battleshipPlacementProgress"></p>
+              <h2 class="battleship-placement-title">Build Your Fleet</h2>
+              <p id="battleshipPlacementProgress" role="status" aria-live="polite"></p>
               <div class="battleship-control-row">
                 <button type="button" class="action-btn secondary" id="battleshipRotateButton">Orientation: Horizontal</button>
                 <button type="button" class="action-btn secondary" id="battleshipAutoPlaceButton">Auto-place remaining</button>

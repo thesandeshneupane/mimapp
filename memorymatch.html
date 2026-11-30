@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play Memory Match solo or pass-and-play. Find pairs of matching cards and see who remembers the most." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/svg+xml" href="memorymatch-logo.svg" />
+  <title>Memory Match | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen" id="memoryMatchSection">
+      <div class="game-container memory-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <h1>Memory Match</h1>
+
+        <section class="setup-panel" id="memorySetupPanel">
+          <h2>Game Setup</h2>
+          <div class="mode-switcher">
+            <button type="button" class="mode-btn active" data-memory-mode="multiplayer">Two Players</button>
+            <button type="button" class="mode-btn" data-memory-mode="single">Solo</button>
+          </div>
+          <form id="memorySetupForm" class="setup-form">
+            <label for="memoryPlayerOneName">Player Name</label>
+            <input id="memoryPlayerOneName" type="text" maxlength="18" value="Player 1" required />
+
+            <div id="memoryPlayerTwoGroup">
+              <label for="memoryPlayerTwoName">Player 2 Name</label>
+              <input id="memoryPlayerTwoName" type="text" maxlength="18" value="Player 2" required />
+            </div>
+
+            <div class="difficulty-group">
+              <label>Board Size</label>
+              <div class="difficulty-switcher">
+                <button type="button" class="difficulty-btn active" data-memory-size="16">Classic (4 x 4)</button>
+                <button type="button" class="difficulty-btn" data-memory-size="24">Big (4 x 6)</button>
+                <button type="button" class="difficulty-btn" data-memory-size="36">Expert (6 x 6)</button>
+                <button type="button" class="difficulty-btn" data-memory-size="48">Master (6 x 8)</button>
+              </div>
+            </div>
+
+            <button type="submit" class="start-btn">Start Game</button>
+          </form>
+        </section>
+
+        <section class="game-area hidden" id="memoryGameArea">
+          <div class="status" id="memoryStatus" role="status" aria-live="polite"></div>
+          <div class="memory-stats">
+            <div class="memory-stat" id="memoryPlayerOneStat">
+              <span id="memoryPlayerOneLabel">Pairs</span>
+              <strong id="memoryPlayerOneScore">0</strong>
+            </div>
+            <div class="memory-stat hidden" id="memoryPlayerTwoStat">
+              <span id="memoryPlayerTwoLabel">Player 2</span>
+              <strong id="memoryPlayerTwoScore">0</strong>
+            </div>
+            <div class="memory-stat">
+              <span>Matches</span>
+              <strong id="memoryPairs">0 / 8</strong>
+            </div>
+            <div class="memory-stat">
+              <span>Turns</span>
+              <strong id="memoryTurns">0</strong>
+            </div>
+            <div class="memory-stat">
+              <span>Time</span>
+              <strong id="memoryTime">00:00</strong>
+            </div>
+          </div>
+          <div class="memory-board" id="memoryBoard" aria-label="Memory Match cards"></div>
+          <div class="memory-result hidden" id="memoryResult" role="status" aria-live="polite">
+            <span class="memory-result-label">Game Over</span>
+            <strong id="memoryWinner"></strong>
+            <span id="memorySummary"></span>
+          </div>
+          <div class="game-actions hidden" id="memoryGameActions">
+            <button type="button" class="action-btn" id="memoryPlayAgain">Play Again</button>
+            <button type="button" class="action-btn secondary" id="memoryChangeSetup">Game Setup</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="memorymatch.js"></script>
+</body>
+</html>

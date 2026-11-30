@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play Minesweeper in your browser. Reveal safe squares, flag hidden mines, and clear the board." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/svg+xml" href="minesweeper-logo.svg" />
+  <title>Minesweeper | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen" id="minesweeperSection">
+      <div class="game-container minesweeper-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <h1>Minesweeper</h1>
+
+        <section class="setup-panel" id="minesweeperSetup">
+          <h2>Choose a Difficulty</h2>
+          <div class="difficulty-switcher" role="group" aria-label="Minesweeper difficulty">
+            <button type="button" class="difficulty-btn active" data-mine-level="easy" aria-pressed="true">Easy (9 x 9)</button>
+            <button type="button" class="difficulty-btn" data-mine-level="medium" aria-pressed="false">Medium (16 x 16)</button>
+            <button type="button" class="difficulty-btn" data-mine-level="hard" aria-pressed="false">Hard (16 x 30)</button>
+          </div>
+          <form id="minesweeperSetupForm" class="setup-form minesweeper-setup-form">
+            <label for="minesweeperPlayerName">Player Name</label>
+            <input id="minesweeperPlayerName" type="text" maxlength="18" placeholder="Enter your name" autocomplete="nickname" required />
+            <button type="submit" class="start-btn" id="minesweeperStart">Start Game</button>
+          </form>
+        </section>
+
+        <section class="game-area hidden" id="minesweeperGame">
+          <div class="minesweeper-stats">
+            <div class="minesweeper-stat">
+              <span>Mines left</span>
+              <strong id="minesweeperRemaining">10</strong>
+            </div>
+            <div class="minesweeper-stat">
+              <span>Time</span>
+              <strong id="minesweeperTime">00:00</strong>
+            </div>
+          </div>
+          <p class="status" id="minesweeperStatus" role="status" aria-live="polite">Click a square to start. Avoid mines and flag the ones you spot.</p>
+          <div class="minesweeper-controls">
+            <button type="button" class="action-btn secondary minesweeper-flag-mode" id="minesweeperFlagMode" aria-pressed="false">Flag Mode: Off</button>
+            <span>Right-click a square to flag it, or use Flag Mode on touch screens.</span>
+          </div>
+          <div class="minesweeper-board-scroll" role="group" aria-label="Minesweeper game board">
+            <div class="minesweeper-board" id="minesweeperBoard"></div>
+          </div>
+          <div class="minesweeper-result hidden" id="minesweeperResult" role="status" aria-live="polite">
+            <strong id="minesweeperResultTitle"></strong>
+            <span id="minesweeperResultSummary"></span>
+          </div>
+          <div class="game-actions">
+            <button type="button" class="action-btn" id="minesweeperNewGame">New Game</button>
+            <button type="button" class="action-btn secondary" id="minesweeperChangeLevel">Change Difficulty</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="minesweeper.js"></script>
+</body>
+</html>

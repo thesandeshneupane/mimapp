@@ -2,88 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="refresh" content="0; url=numberguess.html?mode=solo" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Play Guess the Number Solo against the computer across Easy, Medium, Hard, Extremely Hard, and God Mode difficulties." />
-  <meta name="theme-color" content="#0f172a" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Multiplayer in Multiverse" />
-  <meta property="og:title" content="Solo Guess the Number Game" />
-  <meta property="og:description" content="Choose a number range, guess the computer's secret, and test your skill." />
-  <meta name="twitter:card" content="summary" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316a34a'/%3E%3Ctext x='32' y='50' font-size='43' text-anchor='middle'%3E🔍%3C/text%3E%3C/svg%3E" />
-  <title>Guess the Number Solo | Multiplayer in Multiverse</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Guess the Number | Multiplayer in Multiverse</title>
 </head>
 <body>
-  <main class="app-shell">
-    <section class="game-screen" id="soloGuessSection">
-      <div class="game-container guess-panel">
-        <a class="back-btn" href="menu.html">← Back to Menu</a>
-        <h1>Guess the Number Solo</h1>
-
-        <section class="setup-panel" id="soloGuessSetupPanel">
-          <h2>Game Setup</h2>
-          <form id="soloGuessSetupForm" class="setup-form">
-            <label for="soloPlayerName">Player Name</label>
-            <input id="soloPlayerName" type="text" maxlength="18" placeholder="Your Name" />
-
-            <div class="range-group">
-              <label>Choose a difficulty</label>
-              <div class="range-switcher" id="soloGuessRangeButtons">
-                <button type="button" class="range-btn active" data-range="10">Easy (1-10)</button>
-                <button type="button" class="range-btn" data-range="100">Medium (1-100)</button>
-                <button type="button" class="range-btn" data-range="1000">Hard (1-1000)</button>
-                <button type="button" class="range-btn" data-range="10000">Extremely Hard (1-10000)</button>
-                <button type="button" class="range-btn" data-range="100000">God Mode (1-100000)</button>
-              </div>
-            </div>
-
-            <button type="submit" class="start-btn" id="soloGuessStartBtn">Start Game</button>
-          </form>
-        </section>
-
-        <section class="game-area hidden" id="soloGuessGameArea">
-          <div class="status" id="soloGuessStatus">The bot has chosen a number. Start guessing.</div>
-          <div class="guess-turn-card">
-            <p class="guess-turn-label">Current Player</p>
-            <h2 id="soloGuessTurnName">Player</h2>
-            <p id="soloGuessTurnContext">Try to guess the hidden number.</p>
-          </div>
-
-          <div class="guess-grid">
-            <div class="guess-card">
-              <p class="guess-card-label">Guesses</p>
-              <strong id="soloGuessAttempts">0</strong>
-            </div>
-            <div class="guess-card">
-              <p class="guess-card-label">Range</p>
-              <strong id="soloGuessRangeDisplay">1 to 10</strong>
-            </div>
-            <div class="guess-card">
-              <p class="guess-card-label">Difficulty</p>
-              <strong id="soloGuessDifficulty">Easy</strong>
-            </div>
-          </div>
-
-          <form id="soloGuessForm" class="guess-form">
-            <label for="soloGuessInput">Enter your guess</label>
-            <div class="guess-input-row">
-              <input id="soloGuessInput" type="number" min="1" step="1" placeholder="Type a number" />
-              <button type="submit" class="action-btn">Guess</button>
-            </div>
-          </form>
-
-          <div class="guess-feedback" id="soloGuessFeedback">The number is hidden. Give your first guess.</div>
-
-          <div class="game-actions" id="soloGuessGameActions">
-            <button type="button" class="action-btn" id="soloGuessNewGameBtn">New Game</button>
-            <button type="button" class="action-btn secondary" id="soloGuessMenuBtn">Main Menu</button>
-          </div>
-        </section>
-      </div>
-    </section>
-  </main>
-
-  <script src="numberguesssolo.js"></script>
+  <p>Opening Solo Guess the Number… <a href="numberguess.html?mode=solo">Continue</a></p>
+  <script>window.location.replace('numberguess.html?mode=solo');</script>
 </body>
 </html>

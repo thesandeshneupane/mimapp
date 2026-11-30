@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Play a two-player Guess the Number game. Take turns choosing secret numbers and compare guesses to find the winner." />
+  <meta name="description" content="Play Guess the Number solo against the computer or pass-and-play with a friend." />
   <meta name="theme-color" content="#0f172a" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Multiplayer in Multiverse" />
-  <meta property="og:title" content="Two-Player Guess the Number" />
-  <meta property="og:description" content="Choose a number, take turns guessing, and see who finds it in fewer tries." />
+  <meta property="og:title" content="Guess the Number" />
+  <meta property="og:description" content="Choose solo or multiplayer and guess the hidden number." />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23eab308'/%3E%3Ctext x='32' y='50' font-size='46' text-anchor='middle'%3E🎯%3C/text%3E%3C/svg%3E" />
   <title>Guess the Number | Multiplayer in Multiverse</title>
@@ -22,20 +22,28 @@
         <h1>Guess the Number</h1>
 
         <section class="setup-panel" id="guessSetupPanel">
-          <h2>Match Setup</h2>
+          <h2>Game Setup</h2>
+          <div class="mode-switcher">
+            <button type="button" class="mode-btn active" data-guess-mode="multiplayer">Multiplayer</button>
+            <button type="button" class="mode-btn" data-guess-mode="single">Solo</button>
+          </div>
           <form id="guessSetupForm" class="setup-form">
-            <label for="guessPlayerOneName">Player 1 Name</label>
-            <input id="guessPlayerOneName" type="text" maxlength="18" placeholder="Player 1" />
+            <label for="guessPlayerOneName">Player Name</label>
+            <input id="guessPlayerOneName" type="text" maxlength="18" placeholder="Your Name" />
 
-            <label for="guessPlayerTwoName">Player 2 Name</label>
-            <input id="guessPlayerTwoName" type="text" maxlength="18" placeholder="Player 2" />
+            <div class="player-two-group" id="guessPlayerTwoGroup">
+              <label for="guessPlayerTwoName">Player 2 Name</label>
+              <input id="guessPlayerTwoName" type="text" maxlength="18" placeholder="Player 2" />
+            </div>
 
             <div class="range-group">
-              <label>Choose a range</label>
+              <label id="guessRangeLabel">Choose a range</label>
               <div class="range-switcher" id="guessRangeButtons">
-                <button type="button" class="range-btn active" data-range="10">Below 10</button>
-                <button type="button" class="range-btn" data-range="100">Below 100</button>
-                <button type="button" class="range-btn" data-range="1000">Below 1000</button>
+                <button type="button" class="range-btn active" data-range="10" data-multi-label="1-10" data-solo-label="Easy (1-10)">1-10</button>
+                <button type="button" class="range-btn" data-range="100" data-multi-label="1-100" data-solo-label="Medium (1-100)">1-100</button>
+                <button type="button" class="range-btn" data-range="1000" data-multi-label="1-1000" data-solo-label="Hard (1-1000)">1-1000</button>
+                <button type="button" class="range-btn" data-range="10000" data-multi-label="1-10000" data-solo-label="Extremely Hard (1-10000)">1-10000</button>
+                <button type="button" class="range-btn" data-range="100000" data-multi-label="1-100000" data-solo-label="God Mode (1-100000)">1-100000</button>
               </div>
             </div>
 
@@ -44,11 +52,11 @@
         </section>
 
         <section class="game-area hidden" id="guessGameArea">
-          <div class="status" id="guessStatus">Player 1 chooses the secret number.</div>
+          <div class="status" id="guessStatus"></div>
           <div class="guess-turn-card">
-            <p class="guess-turn-label">Current Turn</p>
-            <h2 id="guessTurnName">Player 1</h2>
-            <p id="guessTurnContext">Choose a secret number for the other player to guess.</p>
+            <p class="guess-turn-label" id="guessTurnLabel">Current Turn</p>
+            <h2 id="guessTurnName"></h2>
+            <p id="guessTurnContext"></p>
           </div>
 
           <div class="guess-grid">
@@ -56,9 +64,13 @@
               <p class="guess-card-label">Attempts</p>
               <strong id="guessAttempts">0</strong>
             </div>
-            <div class="guess-card">
+            <div class="guess-card" id="guessChancesCard">
               <p class="guess-card-label">Chances</p>
               <strong id="guessChances">0</strong>
+            </div>
+            <div class="guess-card hidden" id="guessDifficultyCard">
+              <p class="guess-card-label">Difficulty</p>
+              <strong id="guessDifficulty">Easy</strong>
             </div>
             <div class="guess-card">
               <p class="guess-card-label">Range</p>
@@ -67,7 +79,7 @@
           </div>
 
           <form id="guessSecretForm" class="guess-form">
-            <label id="guessSecretLabel" for="guessSecretInput">Player 1 chooses a secret number</label>
+            <label id="guessSecretLabel" for="guessSecretInput"></label>
             <div class="guess-input-row">
               <input id="guessSecretInput" type="number" min="1" step="1" placeholder="Choose a number" />
               <button type="submit" class="action-btn">Set Number</button>
@@ -82,10 +94,10 @@
             </div>
           </form>
 
-          <div class="guess-feedback" id="guessFeedback">Player 1 sets a number and Player 2 will guess it.</div>
+          <div class="guess-feedback" id="guessFeedback"></div>
 
           <div class="game-actions" id="guessGameActions">
-            <button type="button" class="action-btn" id="guessNewGameBtn">New Round</button>
+            <button type="button" class="action-btn" id="guessNewGameBtn">New Game</button>
             <button type="button" class="action-btn secondary" id="guessMenuBtn">Main Menu</button>
           </div>
         </section>

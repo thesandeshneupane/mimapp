@@ -80,7 +80,14 @@
     return `${String.fromCharCode(65 + index % BOARD_SIZE)}${Math.floor(index / BOARD_SIZE) + 1}`;
   }
 
-  function renderBoard(container, { player, isTarget = false, canPlace = false, showShips = true }) {
+  function renderBoard(container, {
+    player,
+    isTarget = false,
+    canPlace = false,
+    showShips = true,
+    impactIndex = null,
+    impactType = 'hit'
+  }) {
     container.replaceChildren();
 
     const emptyCorner = document.createElement('span');
@@ -112,11 +119,31 @@
         cell.className = 'battleship-cell';
         cell.setAttribute('aria-label', `${cellLabel(index)}${shot ? `, ${shot}` : ''}${showShips && !isTarget && shipId !== null ? ', ship' : ''}`);
 
-        if (showShips && !isTarget && shipId !== null) cell.classList.add('ship');
+        if (showShips && !isTarget && shipId !== null) {
+          const ship = player.ships[shipId];
+          const segment = ship.cells.indexOf(index);
+          const isHorizontal = ship.cells.length < 2 ||
+            Math.floor(ship.cells[0] / BOARD_SIZE) === Math.floor(ship.cells[1] / BOARD_SIZE);
+          cell.classList.add(
+            'ship',
+            `ship-${shipId}`,
+            isHorizontal ? 'ship-horizontal' : 'ship-vertical',
+            segment === 0 ? 'ship-bow' : segment === ship.cells.length - 1 ? 'ship-stern' : 'ship-middle'
+          );
+        }
         if (shot === 'hit') cell.classList.add('hit');
         if (shot === 'miss') cell.classList.add('miss');
+        if (isTarget && index === impactIndex && shot) {
+          const impact = document.createElement('span');
+          impact.className = `battleship-impact ${shot === 'hit' ? impactType : 'miss'}`;
+          impact.setAttribute('aria-hidden', 'true');
+          impact.innerHTML = '<span class="battleship-bomb"></span><span class="battleship-blast"></span>';
+          cell.append(impact);
+        }
         if (canPlace) {
           cell.addEventListener('click', () => placeShip(index));
+          cell.addEventListener('pointerenter', () => previewShipPlacement(index));
+          cell.addEventListener('focus', () => previewShipPlacement(index));
         } else if (isTarget) {
           cell.disabled = phase !== 'playing' || shot !== null;
           cell.addEventListener('click', () => fireAt(index));
@@ -135,7 +162,7 @@
       const placed = ship.cells.length > 0;
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'battleship-ship-choice';
+      button.className = `battleship-ship-choice ship-type-${shipIndex}`;
       button.disabled = placed;
       button.setAttribute('aria-pressed', String(selectedShipIndex === shipIndex));
       button.setAttribute('aria-label', `${ship.name}, ${ship.size} boxes${placed ? ', placed' : ', not placed'}`);
@@ -169,14 +196,31 @@
     });
   }
 
+  function previewShipPlacement(start) {
+    if (phase !== 'placement' || selectedShipIndex === null) return;
+    const player = players[placingPlayer];
+    const ship = player.ships[selectedShipIndex];
+    if (!ship) return;
+    const previewCells = getShipCells(start, ship.size, orientation);
+    placementBoard.querySelectorAll('.battleship-cell.preview-valid, .battleship-cell.preview-invalid').forEach((cell) => {
+      cell.classList.remove('preview-valid', 'preview-invalid');
+    });
+    if (!previewCells) return;
+
+    const valid = previewCells.every((index) => player.board[index] === null);
+    const cellClass = valid ? 'preview-valid' : 'preview-invalid';
+    const boardCells = placementBoard.querySelectorAll('.battleship-cell');
+    previewCells.forEach((index) => boardCells[index]?.classList.add(cellClass));
+  }
+
   function updatePlacementView() {
     const player = players[placingPlayer];
     const selectedShip = selectedShipIndex === null ? null : player.ships[selectedShipIndex];
     const placedCount = player.ships.filter((ship) => ship.cells.length > 0).length;
     const remainingCount = player.ships.length - placedCount;
     placementProgress.textContent = selectedShip
-      ? `${player.name}: ${selectedShip.name} selected (${selectedShip.size} boxes). Choose a starting square. ${placedCount} of ${player.ships.length} ships placed.`
-      : `${player.name}: choose a ship to place. ${placedCount} of ${player.ships.length} ships placed.`;
+      ? `${player.name}: ${selectedShip.name} selected (${selectedShip.size} sections). Preview the shape on the grid, then choose a starting square. ${placedCount} of ${player.ships.length} ships placed.`
+      : `${player.name}: select a ship from your fleet, then place it on the grid. ${placedCount} of ${player.ships.length} ships placed.`;
     placementBoard.classList.toggle('hidden', remainingCount === 0);
     placementControls.classList.remove('hidden');
     fleetStats.classList.add('hidden');
@@ -364,10 +408,11 @@
     if (defender.shots[index] !== null) return;
 
     defender.shots[index] = defender.board[index] === null ? 'miss' : 'hit';
+    let shipSunk = false;
     if (defender.shots[index] === 'hit') {
       const shipId = defender.board[index];
       const ship = defender.ships[shipId];
-      const shipSunk = ship.cells.every((cell) => defender.shots[cell] === 'hit');
+      shipSunk = ship.cells.every((cell) => defender.shots[cell] === 'hit');
       status.textContent = shipSunk
         ? `${attacker.name} hit ${cellLabel(index)} and sank ${defender.name}'s ${ship.name}! Take another shot.`
         : `${attacker.name} hit a ship at ${cellLabel(index)}! Take another shot.`;
@@ -377,7 +422,12 @@
     const hitAgain = defender.shots[index] === 'hit';
     const shotResult = status.textContent;
 
-    renderBoard(targetBoard, { player: defender, isTarget: true });
+    renderBoard(targetBoard, {
+      player: defender,
+      isTarget: true,
+      impactIndex: index,
+      impactType: shipSunk ? 'sunk' : 'hit'
+    });
     updateFleetStats(
       attacker,
       defender,
@@ -609,6 +659,7 @@
   rotateButton.addEventListener('click', () => {
     orientation = orientation === 'horizontal' ? 'vertical' : 'horizontal';
     rotateButton.textContent = `Orientation: ${orientation === 'horizontal' ? 'Horizontal' : 'Vertical'}`;
+    if (phase === 'placement') updatePlacementView();
   });
   autoPlaceButton.addEventListener('click', autoPlaceRemaining);
   handoffButton.addEventListener('click', showPlacement);

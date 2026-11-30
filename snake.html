@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play Snake in your browser. Guide the snake, eat food, and grow without hitting a wall or yourself." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/svg+xml" href="snake-logo.svg" />
+  <title>Snake | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen" id="snakeSection">
+      <div class="game-container snake-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <h1>Snake</h1>
+
+        <section class="setup-panel" id="snakeSetup">
+          <h2>Get Ready</h2>
+          <div class="difficulty-switcher" role="group" aria-label="Snake speed">
+            <button type="button" class="difficulty-btn active" data-snake-speed="easy" aria-pressed="true">Easy</button>
+            <button type="button" class="difficulty-btn" data-snake-speed="normal" aria-pressed="false">Normal</button>
+            <button type="button" class="difficulty-btn" data-snake-speed="hard" aria-pressed="false">Hard</button>
+          </div>
+          <form id="snakeSetupForm" class="setup-form snake-setup-form">
+            <label for="snakePlayerName">Player Name</label>
+            <input id="snakePlayerName" type="text" maxlength="18" placeholder="Enter your name" autocomplete="nickname" required />
+            <button type="submit" class="start-btn">Start Game</button>
+          </form>
+        </section>
+
+        <section class="game-area hidden" id="snakeGame">
+          <div class="snake-stats">
+            <div class="snake-stat">
+              <span>Player</span>
+              <strong id="snakePlayerDisplay"></strong>
+            </div>
+            <div class="snake-stat">
+              <span>Score</span>
+              <strong id="snakeScore">0</strong>
+            </div>
+            <div class="snake-stat">
+              <span>Time</span>
+              <strong id="snakeTime">00:00</strong>
+            </div>
+          </div>
+          <p class="status snake-status" id="snakeStatus" role="status" aria-live="polite"></p>
+          <div class="snake-board" id="snakeBoard" aria-hidden="true"></div>
+          <p class="snake-instructions">Use arrow keys or WASD, or tap the direction buttons. Avoid the walls and your own tail.</p>
+          <div class="snake-controls" role="group" aria-label="Snake direction controls">
+            <button type="button" class="snake-direction-btn snake-up" data-snake-direction="up" aria-label="Move up">↑</button>
+            <button type="button" class="snake-direction-btn snake-left" data-snake-direction="left" aria-label="Move left">←</button>
+            <button type="button" class="snake-direction-btn snake-down" data-snake-direction="down" aria-label="Move down">↓</button>
+            <button type="button" class="snake-direction-btn snake-right" data-snake-direction="right" aria-label="Move right">→</button>
+          </div>
+          <div class="game-actions snake-actions">
+            <button type="button" class="action-btn" id="snakePause">Pause</button>
+            <button type="button" class="action-btn secondary" id="snakeNewGame">New Game</button>
+            <button type="button" class="action-btn secondary" id="snakeChangeSetup">Change Setup</button>
+          </div>
+          <div class="snake-result hidden" id="snakeResult" role="status" aria-live="polite">
+            <strong id="snakeResultTitle"></strong>
+            <span id="snakeResultSummary"></span>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="snake.js"></script>
+</body>
+</html>

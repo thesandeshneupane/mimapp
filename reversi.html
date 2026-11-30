@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play Reversi in your browser against a friend or a bot." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/svg+xml" href="reversi-logo.svg" />
+  <title>Reversi | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen" id="reversiSection">
+      <div class="game-container reversi-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <h1>Reversi</h1>
+
+        <section class="setup-panel" id="reversiSetupPanel">
+          <h2>Match Setup</h2>
+          <div class="mode-switcher">
+            <button type="button" class="mode-btn active" data-reversi-mode="multiplayer">Multiplayer</button>
+            <button type="button" class="mode-btn" data-reversi-mode="single">Single Player</button>
+          </div>
+          <form id="reversiSetupForm" class="setup-form">
+            <label for="reversiPlayerOneName">Black Player Name</label>
+            <input id="reversiPlayerOneName" type="text" maxlength="18" placeholder="Black Player" />
+
+            <div class="player-two-group" id="reversiPlayerTwoGroup">
+              <label for="reversiPlayerTwoName">White Player Name</label>
+              <input id="reversiPlayerTwoName" type="text" maxlength="18" placeholder="White Player" />
+            </div>
+
+            <div class="difficulty-group hidden" id="reversiDifficultyGroup">
+              <label>Bot Difficulty</label>
+              <div class="difficulty-switcher">
+                <button type="button" class="difficulty-btn active" data-reversi-difficulty="easy">Easy</button>
+                <button type="button" class="difficulty-btn" data-reversi-difficulty="medium">Medium</button>
+                <button type="button" class="difficulty-btn" data-reversi-difficulty="hard">Hard</button>
+              </div>
+            </div>
+
+            <button type="submit" class="start-btn">Start Match</button>
+          </form>
+        </section>
+
+        <section class="game-area hidden" id="reversiGameArea">
+          <div class="reversi-scoreboard">
+            <div><span id="reversiBlackName">Black</span><strong id="reversiBlackScore">2</strong></div>
+            <div><span id="reversiWhiteName">White</span><strong id="reversiWhiteScore">2</strong></div>
+          </div>
+          <div class="status" id="reversiStatus">Black's turn</div>
+          <div class="reversi-result hidden" id="reversiResult" role="status" aria-live="polite">
+            <span class="reversi-result-label">Winner</span>
+            <strong id="reversiWinnerName"></strong>
+            <span id="reversiFinalScore"></span>
+          </div>
+          <div class="board reversi-board" id="reversiBoard"></div>
+          <div class="game-actions hidden" id="reversiGameActions">
+            <button type="button" class="action-btn" id="reversiPlayAgainBtn">New Game</button>
+            <button type="button" class="action-btn secondary" id="reversiMainMenuBtn">Main Menu</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="reversi.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play Ludo with two to four players, customize player names and colors, and choose how many opponents are bots." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/svg+xml" href="ludo-logo.svg" />
+  <title>Ludo | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen" id="ludoSection">
+      <div class="game-container ludo-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <h1>Ludo</h1>
+
+        <section class="setup-panel ludo-setup" id="ludoSetup">
+          <h2>Game Setup</h2>
+          <p>Choose the total players and how many should be bots, then set each player's name and color. At least one human player is required.</p>
+          <form id="ludoSetupForm" class="setup-form">
+            <label for="ludoPlayerCount">Total players</label>
+            <select id="ludoPlayerCount">
+              <option value="2">2 players</option>
+              <option value="3">3 players</option>
+              <option value="4">4 players</option>
+            </select>
+
+            <label for="ludoBotCount">Bots</label>
+            <select id="ludoBotCount">
+              <option value="0">0 bots</option>
+              <option value="1" selected>1 bot</option>
+            </select>
+
+            <fieldset class="ludo-participant-fields">
+              <legend>Player names and colors</legend>
+              <div id="ludoParticipantSetup" class="ludo-participant-setup"></div>
+            </fieldset>
+
+            <p class="ludo-setup-error hidden" id="ludoSetupError" role="alert"></p>
+            <button type="submit" class="start-btn">Start Game</button>
+          </form>
+        </section>
+
+        <section class="game-area ludo-game-area hidden" id="ludoGameArea">
+          <div class="ludo-game-header">
+            <div class="ludo-turn-card">
+              <span>Current turn</span>
+              <strong id="ludoCurrentPlayer"></strong>
+              <p class="status ludo-status" id="ludoStatus" role="status" aria-live="polite"></p>
+            </div>
+            <div class="ludo-dice-card">
+              <span>Dice</span>
+              <strong class="ludo-die-value" id="ludoDieValue" aria-live="polite">—</strong>
+              <small class="ludo-dice-hint">Move over the board die to tilt it, or drag/click it to roll.</small>
+              <button type="button" class="action-btn" id="ludoRollButton">Roll Dice</button>
+            </div>
+          </div>
+
+          <div class="ludo-layout">
+            <div class="ludo-board-wrap" id="ludoBoardWrap">
+              <div class="ludo-board" id="ludoBoard" role="group" aria-label="Ludo board" aria-hidden="true"></div>
+              <button class="ludo-board-die" id="ludoBoardDie" type="button" aria-label="Drag or click to roll the die">
+                <span class="ludo-die-cube" id="ludoDieCube" aria-hidden="true">
+                  <span class="ludo-die-face ludo-die-face-1">
+                    <i class="ludo-die-pip pip-center"></i>
+                  </span>
+                  <span class="ludo-die-face ludo-die-face-2">
+                    <i class="ludo-die-pip pip-top-left"></i>
+                    <i class="ludo-die-pip pip-bottom-right"></i>
+                  </span>
+                  <span class="ludo-die-face ludo-die-face-3">
+                    <i class="ludo-die-pip pip-top-left"></i>
+                    <i class="ludo-die-pip pip-center"></i>
+                    <i class="ludo-die-pip pip-bottom-right"></i>
+                  </span>
+                  <span class="ludo-die-face ludo-die-face-4">
+                    <i class="ludo-die-pip pip-top-left"></i>
+                    <i class="ludo-die-pip pip-top-right"></i>
+                    <i class="ludo-die-pip pip-bottom-left"></i>
+                    <i class="ludo-die-pip pip-bottom-right"></i>
+                  </span>
+                  <span class="ludo-die-face ludo-die-face-5">
+                    <i class="ludo-die-pip pip-top-left"></i>
+                    <i class="ludo-die-pip pip-top-right"></i>
+                    <i class="ludo-die-pip pip-center"></i>
+                    <i class="ludo-die-pip pip-bottom-left"></i>
+                    <i class="ludo-die-pip pip-bottom-right"></i>
+                  </span>
+                  <span class="ludo-die-face ludo-die-face-6">
+                    <i class="ludo-die-pip pip-top-left"></i>
+                    <i class="ludo-die-pip pip-top-right"></i>
+                    <i class="ludo-die-pip pip-middle-left"></i>
+                    <i class="ludo-die-pip pip-middle-right"></i>
+                    <i class="ludo-die-pip pip-bottom-left"></i>
+                    <i class="ludo-die-pip pip-bottom-right"></i>
+                  </span>
+                </span>
+              </button>
+            </div>
+            <div class="ludo-side-panel">
+              <div class="ludo-player-list" id="ludoPlayerList" aria-label="Players"></div>
+              <p class="ludo-rules">Roll a 6 to leave your yard. Reach home with an exact roll. Safe squares protect pieces from capture; a 6 earns another turn.</p>
+              <div class="game-actions ludo-actions">
+                <button type="button" class="action-btn" id="ludoNewGame">New Game</button>
+                <button type="button" class="action-btn secondary" id="ludoChangeSetup">Change Setup</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="ludo.js"></script>
+</body>
+</html>

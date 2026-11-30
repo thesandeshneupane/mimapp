@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Play pass-and-play Word Guess. One player sets a secret word, the other guesses letters, and roles switch each round." />
+  <meta name="description" content="Play Word Guess solo against the computer or pass-and-play with a friend." />
   <meta name="theme-color" content="#0f172a" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Multiplayer in Multiverse" />
-  <meta property="og:title" content="Two-Player Word Guess Game" />
-  <meta property="og:description" content="Set a secret word, guess letters, and take turns in this hangman-style game." />
+  <meta property="og:title" content="Word Guess" />
+  <meta property="og:description" content="Choose solo or multiplayer and guess the hidden word." />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Ctext x='32' y='49' font-size='44' text-anchor='middle' fill='white' font-family='sans-serif'%3EW%3C/text%3E%3C/svg%3E" />
   <title>Word Guess | Multiplayer in Multiverse</title>
@@ -20,18 +20,32 @@
       <div class="game-container wordguess-panel">
         <a class="back-btn" href="menu.html">← Back to Menu</a>
         <header class="wordguess-heading">
-          <p class="wordguess-kicker">Pass · Guess · Switch</p>
+          <p class="wordguess-kicker">Think · Guess · Win</p>
           <h1>Word Guess</h1>
         </header>
 
         <section class="wordguess-stage" id="wordSetupStage">
-          <h2>Players</h2>
+          <h2>Game Setup</h2>
+          <div class="mode-switcher">
+            <button type="button" class="mode-btn active" data-word-mode="multiplayer">Multiplayer</button>
+            <button type="button" class="mode-btn" data-word-mode="solo">Solo</button>
+          </div>
           <form class="setup-form" id="wordSetupForm">
-            <label for="wordPlayerOneName">Player 1 name</label>
-            <input id="wordPlayerOneName" type="text" maxlength="18" placeholder="Player 1" autocomplete="nickname" />
-            <label for="wordPlayerTwoName">Player 2 name</label>
-            <input id="wordPlayerTwoName" type="text" maxlength="18" placeholder="Player 2" autocomplete="nickname" />
-            <button class="start-btn" type="submit">Start Round</button>
+            <label for="wordPlayerOneName" id="wordPlayerOneLabel">Player 1 name</label>
+            <input id="wordPlayerOneName" type="text" maxlength="18" placeholder="Your name" autocomplete="nickname" />
+            <div class="wordguess-player-two" id="wordPlayerTwoGroup">
+              <label for="wordPlayerTwoName">Player 2 name</label>
+              <input id="wordPlayerTwoName" type="text" maxlength="18" placeholder="Player 2" autocomplete="nickname" />
+            </div>
+            <div class="wordguess-solo-options hidden" id="wordSoloOptions">
+              <label for="wordDifficulty">Difficulty</label>
+              <select class="wordguess-difficulty-select" id="wordDifficulty">
+                <option value="easy">Easy · 3–5 letters · 1 hint</option>
+                <option value="medium">Medium · 6–8 letters · 2 hints</option>
+                <option value="hard">Hard · 9–12 letters · 3 hints</option>
+              </select>
+            </div>
+            <button class="start-btn" type="submit" id="wordStartButton">Start Game</button>
           </form>
         </section>
 
@@ -59,7 +73,7 @@
         <section class="wordguess-stage hidden" id="wordGameStage">
           <div class="wordguess-turn">
             <div>
-              <p class="wordguess-step">GUESSER</p>
+              <p class="wordguess-step" id="wordGuesserRole">GUESSER</p>
               <h2 id="wordGuesserName">Player 2</h2>
             </div>
             <p class="wordguess-attempts"><strong id="wrongGuessCount">0</strong><span> / 6 misses</span></p>
@@ -79,8 +93,9 @@
               <span class="hangman-part hangman-leg-right" data-miss="6"></span>
             </div>
             <div class="wordguess-word-area">
-              <p class="wordguess-step">MYSTERY WORD</p>
+              <p class="wordguess-step" id="wordTypeLabel">MYSTERY WORD</p>
               <div class="wordguess-word" id="maskedWord" aria-label="Hidden word"></div>
+              <p class="solo-word-hint hidden" id="soloWordHint"></p>
               <p class="wordguess-feedback" id="wordFeedback" role="status" aria-live="polite">Pick a letter.</p>
             </div>
           </div>
@@ -93,6 +108,10 @@
           <h2 id="roundResultTitle">Round over</h2>
           <p id="roundResultMessage"></p>
           <button class="start-btn" id="nextRoundButton" type="button">Next Round</button>
+          <div class="solo-word-result-actions hidden" id="soloWordResultActions">
+            <button class="start-btn" id="soloPlayAgainButton" type="button">Play Again</button>
+            <button class="action-btn secondary" id="soloChangeDifficultyButton" type="button">Change Settings</button>
+          </div>
         </section>
         <p class="wordguess-status" id="wordGameStatus" role="status">Player 1 sets the first word.</p>
       </div>
