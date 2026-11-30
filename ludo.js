@@ -12,14 +12,6 @@
     [13, 6], [12, 6], [11, 6], [10, 6], [9, 6], [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0], [7, 0], [6, 0]
   ];
   const COLORS = ['red', 'green', 'yellow', 'blue'];
-  const DIE_FACE_ROTATIONS = {
-    1: { x: -12, y: -15, z: 0 },
-    2: { x: -12, y: -105, z: 0 },
-    3: { x: -102, y: -15, z: 0 },
-    4: { x: 78, y: -15, z: 0 },
-    5: { x: -12, y: 75, z: 0 },
-    6: { x: -12, y: 165, z: 0 }
-  };
   const COLOR_LABELS = {
     red: 'Red',
     green: 'Green',
@@ -57,15 +49,10 @@
   const playerListElement = document.getElementById('ludoPlayerList');
   const currentPlayerElement = document.getElementById('ludoCurrentPlayer');
   const dieValueElement = document.getElementById('ludoDieValue');
-  const boardWrapperElement = document.getElementById('ludoBoardWrap');
   const boardDieElement = document.getElementById('ludoBoardDie');
   const dieCubeElement = document.getElementById('ludoDieCube');
   const statusElement = document.getElementById('ludoStatus');
   const rollButton = document.getElementById('ludoRollButton');
-
-  let dieOrientation = { ...DIE_FACE_ROTATIONS[1] };
-  let diePosition = { left: 16.67, top: 16.67 };
-  let activeDiePointer = null;
 
   const state = {
     players: [],
@@ -78,6 +65,12 @@
     actionTimer: null,
     cells: []
   };
+  const boardDieController = window.createBoardDie({
+    container: document.getElementById('ludoBoardWrap'),
+    button: boardDieElement,
+    cube: dieCubeElement,
+    onRoll: rollDice
+  });
 
   function getCellIndex(row, column) {
     return row * BOARD_SIZE + column;
@@ -226,122 +219,17 @@
     }
   }
 
-  function applyDieTransform(x, y, z) {
-    dieCubeElement.style.transform = `rotateX(${x}deg) rotateY(${y}deg) rotateZ(${z}deg)`;
-  }
-
   function updateDieDisplay(value) {
     dieValueElement.textContent = value === null ? '—' : String(value);
     const currentPlayer = state.players[state.currentPlayerIndex];
-    boardDieElement.dataset.playerColor = currentPlayer.color;
+    boardDieController.setColor(currentPlayer.color);
     const canRoll = state.running && state.phase === 'roll' && currentPlayer && !currentPlayer.isBot;
     const instruction = canRoll
       ? 'Click or release a drag to roll.'
       : 'Drag to move and tilt it; roll on your turn.';
-    boardDieElement.setAttribute(
-      'aria-label',
+    boardDieController.setLabel(
       `${currentPlayer.name}'s ${COLOR_LABELS[currentPlayer.color]} die. ${value === null ? 'Ready to roll. ' : `Showing ${value}. `}${instruction}`
     );
-  }
-
-  function animateDieRoll(value) {
-    const result = DIE_FACE_ROTATIONS[value];
-    const currentTransform = getComputedStyle(dieCubeElement).transform;
-    const finalTransform = `rotateX(${result.x + 720}deg) rotateY(${result.y + 1080}deg) rotateZ(${result.z + 360}deg)`;
-    dieOrientation = { ...result };
-    dieCubeElement.style.setProperty('--die-roll-start', currentTransform === 'none'
-      ? 'rotateX(0deg) rotateY(0deg) rotateZ(0deg)'
-      : currentTransform);
-    dieCubeElement.style.setProperty('--die-roll-end', finalTransform);
-    boardDieElement.classList.remove('is-rolling');
-    void dieCubeElement.offsetWidth;
-    boardDieElement.classList.add('is-rolling');
-  }
-
-  function resetBoardDie() {
-    diePosition = { left: 16.67, top: 16.67 };
-    dieOrientation = { ...DIE_FACE_ROTATIONS[1] };
-    activeDiePointer = null;
-    boardDieElement.style.left = `${diePosition.left}%`;
-    boardDieElement.style.top = `${diePosition.top}%`;
-    boardDieElement.classList.remove('is-rolling', 'is-dragging');
-    applyDieTransform(dieOrientation.x, dieOrientation.y, dieOrientation.z);
-  }
-
-  function handleDiePointerDown(event) {
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
-    event.preventDefault();
-    activeDiePointer = {
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      lastX: event.clientX,
-      lastY: event.clientY,
-      startLeft: diePosition.left,
-      startTop: diePosition.top,
-      moved: false
-    };
-    boardDieElement.setPointerCapture(event.pointerId);
-    boardDieElement.classList.add('is-dragging');
-  }
-
-  function handleDiePointerMove(event) {
-    if (activeDiePointer && activeDiePointer.pointerId === event.pointerId) {
-      const pointer = activeDiePointer;
-      const totalX = event.clientX - pointer.startX;
-      const totalY = event.clientY - pointer.startY;
-      if (!pointer.moved && Math.hypot(totalX, totalY) > 4) pointer.moved = true;
-      if (!pointer.moved) return;
-
-      const boardBounds = boardWrapperElement.getBoundingClientRect();
-      const dieBounds = boardDieElement.getBoundingClientRect();
-      const halfWidth = (dieBounds.width / 2 / boardBounds.width) * 100;
-      const halfHeight = (dieBounds.height / 2 / boardBounds.height) * 100;
-      diePosition.left = Math.max(halfWidth, Math.min(100 - halfWidth, pointer.startLeft + (totalX / boardBounds.width) * 100));
-      diePosition.top = Math.max(halfHeight, Math.min(100 - halfHeight, pointer.startTop + (totalY / boardBounds.height) * 100));
-      boardDieElement.style.left = `${diePosition.left}%`;
-      boardDieElement.style.top = `${diePosition.top}%`;
-
-      const deltaX = event.clientX - pointer.lastX;
-      const deltaY = event.clientY - pointer.lastY;
-      dieOrientation.x = (dieOrientation.x - deltaY * 1.4) % 360;
-      dieOrientation.y = (dieOrientation.y + deltaX * 1.4) % 360;
-      dieOrientation.z = (dieOrientation.z + (deltaX + deltaY) * 0.3) % 360;
-      applyDieTransform(dieOrientation.x, dieOrientation.y, dieOrientation.z);
-      pointer.lastX = event.clientX;
-      pointer.lastY = event.clientY;
-      return;
-    }
-
-    if (event.pointerType !== 'mouse' || boardDieElement.classList.contains('is-rolling')) return;
-    const dieBounds = boardDieElement.getBoundingClientRect();
-    const offsetX = (event.clientX - dieBounds.left) / dieBounds.width - 0.5;
-    const offsetY = (event.clientY - dieBounds.top) / dieBounds.height - 0.5;
-    applyDieTransform(
-      dieOrientation.x - offsetY * 24,
-      dieOrientation.y + offsetX * 24,
-      dieOrientation.z
-    );
-  }
-
-  function handleDiePointerUp(event) {
-    if (!activeDiePointer || activeDiePointer.pointerId !== event.pointerId) return;
-    activeDiePointer = null;
-    boardDieElement.classList.remove('is-dragging');
-    rollDice();
-  }
-
-  function handleDiePointerCancel(event) {
-    if (!activeDiePointer || activeDiePointer.pointerId !== event.pointerId) return;
-    activeDiePointer = null;
-    boardDieElement.classList.remove('is-dragging');
-    applyDieTransform(dieOrientation.x, dieOrientation.y, dieOrientation.z);
-  }
-
-  function handleDiePointerLeave(event) {
-    if (event.pointerType === 'mouse' && !activeDiePointer && !boardDieElement.classList.contains('is-rolling')) {
-      applyDieTransform(dieOrientation.x, dieOrientation.y, dieOrientation.z);
-    }
   }
 
   function getLegalTokenIndexes(player, dieValue) {
@@ -432,7 +320,7 @@
     if (!state.running || state.phase !== 'roll') return;
     const player = state.players[state.currentPlayerIndex];
     state.dieValue = Math.floor(Math.random() * 6) + 1;
-    animateDieRoll(state.dieValue);
+    boardDieController.roll(state.dieValue);
     state.legalTokenIndexes = getLegalTokenIndexes(player, state.dieValue);
 
     if (!state.legalTokenIndexes.length) {
@@ -701,7 +589,7 @@
     const participantSettings = getParticipantSettings(playerCount, botCount);
     if (!participantSettings) return;
 
-    resetBoardDie();
+    boardDieController.reset();
     setupErrorElement.textContent = '';
     setupErrorElement.classList.add('hidden');
     state.players = makePlayers(playerCount, botCount, participantSettings);
@@ -758,17 +646,6 @@
   setupForm.addEventListener('submit', handleSetupSubmit);
   boardElement.addEventListener('click', handleTokenClick);
   rollButton.addEventListener('click', rollDice);
-  boardDieElement.addEventListener('click', rollDice);
-  boardDieElement.addEventListener('pointerdown', handleDiePointerDown);
-  boardDieElement.addEventListener('pointermove', handleDiePointerMove);
-  boardDieElement.addEventListener('pointerup', handleDiePointerUp);
-  boardDieElement.addEventListener('pointercancel', handleDiePointerCancel);
-  boardDieElement.addEventListener('pointerleave', handleDiePointerLeave);
-  dieCubeElement.addEventListener('animationend', (event) => {
-    if (event.animationName !== 'ludo-die-roll') return;
-    boardDieElement.classList.remove('is-rolling');
-    applyDieTransform(dieOrientation.x, dieOrientation.y, dieOrientation.z);
-  });
   document.getElementById('ludoNewGame').addEventListener('click', startGame);
   document.getElementById('ludoChangeSetup').addEventListener('click', handleChangeSetup);
 })();

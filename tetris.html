@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play Tetris in your browser. Rotate and stack falling tetrominoes, clear lines, and beat your high score." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Multiplayer in Multiverse" />
+  <meta property="og:title" content="Tetris | Multiplayer in Multiverse" />
+  <meta property="og:description" content="Stack falling blocks, clear lines, and see how high you can score." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="tetris-logo.svg" />
+  <title>Tetris | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen">
+      <div class="game-container tetris-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <header class="tetris-heading">
+          <div>
+            <p class="tetris-kicker">Arcade classic</p>
+            <h1>Tetris</h1>
+          </div>
+          <p class="tetris-best">BEST <strong id="tetrisBest">0</strong></p>
+        </header>
+
+        <div class="score-records tetris-records" id="tetrisRecords" aria-live="polite"></div>
+        <div class="tetris-hud" aria-live="polite">
+          <div><span>SCORE</span><strong id="tetrisScore">0</strong></div>
+          <div><span>LINES</span><strong id="tetrisLines">0</strong></div>
+          <div><span>LEVEL</span><strong id="tetrisLevel">1</strong></div>
+        </div>
+
+        <div class="tetris-layout">
+          <div class="tetris-stage">
+            <canvas id="tetrisCanvas" width="300" height="600" tabindex="0" aria-label="Tetris board. Use arrow keys to move, up to rotate, and space to drop."></canvas>
+            <div class="tetris-overlay" id="tetrisOverlay">
+              <h2 id="tetrisOverlayTitle">Ready to play?</h2>
+              <p id="tetrisOverlayMessage">Complete horizontal lines to clear them. The blocks fall faster as you level up.</p>
+              <label class="tetris-name-group" id="tetrisNameGroup" for="tetrisPlayerName">Player name
+                <input id="tetrisPlayerName" type="text" maxlength="18" placeholder="Enter your name" autocomplete="nickname" required />
+              </label>
+              <button type="button" class="start-btn" id="tetrisStart">Start Game</button>
+            </div>
+          </div>
+
+          <aside class="tetris-side-panel" aria-label="Game information">
+            <div class="tetris-preview-card">
+              <h2>Next</h2>
+              <canvas id="tetrisNext" width="120" height="100" aria-label="Next piece"></canvas>
+            </div>
+            <div class="tetris-preview-card">
+              <h2>Hold</h2>
+              <canvas id="tetrisHold" width="120" height="100" aria-label="Held piece"></canvas>
+            </div>
+          </aside>
+        </div>
+
+        <div class="tetris-touch-controls" role="group" aria-label="Tetris controls">
+          <button type="button" data-tetris-control="hold">Hold</button>
+          <button type="button" data-tetris-control="rotate">Rotate</button>
+          <button type="button" data-tetris-control="left" aria-label="Move left">←</button>
+          <button type="button" data-tetris-control="down" aria-label="Move down">↓</button>
+          <button type="button" data-tetris-control="right" aria-label="Move right">→</button>
+          <button type="button" data-tetris-control="drop">Hard Drop</button>
+          <button type="button" data-tetris-control="pause" id="tetrisPause">Pause</button>
+        </div>
+        <p class="tetris-status" id="tetrisStatus" role="status" aria-live="polite">Enter your name and start the game.</p>
+        <p class="tetris-help">← → move · ↓ soft drop · ↑ / X rotate · Z reverse · Space hard drop · C hold · P pause</p>
+      </div>
+    </section>
+  </main>
+  <script src="scores.js"></script>
+  <script src="tetris.js"></script>
+</body>
+</html>

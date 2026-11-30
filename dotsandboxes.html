@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play Dots and Boxes with a friend or challenge the bot. Draw lines, claim boxes, and finish with the highest score." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Multiplayer in Multiverse" />
+  <meta property="og:title" content="Dots and Boxes | Multiplayer in Multiverse" />
+  <meta property="og:description" content="Take turns drawing lines, claim boxes, and outscore your opponent or the bot." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="dotsandboxes-logo.svg" />
+  <title>Dots and Boxes | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen">
+      <div class="game-container dots-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <header class="dots-heading">
+          <p class="dots-kicker">Play with a friend or bot</p>
+          <h1>Dots and Boxes</h1>
+        </header>
+
+        <section class="setup-panel dots-setup" id="dotsSetup">
+          <h2>Game Setup</h2>
+          <p>Take turns drawing one line. Complete a box to score a point and take another turn.</p>
+          <div class="mode-switcher dots-opponent-switcher" role="group" aria-label="Choose opponent">
+            <button type="button" class="mode-btn active" id="dotsMultiplayerMode" aria-pressed="true">Multiplayer</button>
+            <button type="button" class="mode-btn" id="dotsBotMode" aria-pressed="false">Bot</button>
+          </div>
+          <form id="dotsSetupForm" class="setup-form dots-setup-form">
+            <label for="dotsPlayerOne">Your name</label>
+            <input id="dotsPlayerOne" type="text" maxlength="18" placeholder="Player 1" autocomplete="nickname" required />
+            <div class="dots-opponent-name" id="dotsOpponentNameField">
+              <label for="dotsPlayerTwo">Opponent's name</label>
+              <input id="dotsPlayerTwo" type="text" maxlength="18" placeholder="Player 2" required />
+            </div>
+            <button type="submit" class="start-btn">Start Game</button>
+          </form>
+        </section>
+
+        <section class="dots-game hidden" id="dotsGame">
+          <div class="dots-scoreboard" aria-live="polite">
+            <div class="dots-player-card" id="dotsPlayerOneCard">
+              <span class="dots-player-name" id="dotsPlayerOneName">Player 1</span>
+              <strong id="dotsPlayerOneScore">0</strong>
+            </div>
+            <div class="dots-player-card" id="dotsPlayerTwoCard">
+              <span class="dots-player-name" id="dotsPlayerTwoName">Player 2</span>
+              <strong id="dotsPlayerTwoScore">0</strong>
+            </div>
+          </div>
+          <p class="dots-status" id="dotsStatus" role="status" aria-live="polite">Player 1's turn.</p>
+          <svg class="dots-board" id="dotsBoard" viewBox="0 0 600 600" role="group" aria-label="Dots and Boxes game board"></svg>
+          <p class="dots-help">Select an unused line between two dots. Completing a box gives you another turn.</p>
+          <div class="dots-result hidden" id="dotsResult" role="status" aria-live="polite"></div>
+          <div class="game-actions dots-actions">
+            <button type="button" class="action-btn" id="dotsNewGame">New Game</button>
+            <button type="button" class="action-btn secondary" id="dotsChangePlayers">Change Players</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="dotsandboxes.js"></script>
+</body>
+</html>
