@@ -782,9 +782,14 @@ button {
 
 .app-shell {
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding:
+    max(24px, env(safe-area-inset-top))
+    max(24px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom))
+    max(24px, env(safe-area-inset-left));
 }
 
 .main-menu,
@@ -800,9 +805,171 @@ button {
   text-align: center;
 }
 
+.menu-hero {
+  margin-bottom: 24px;
+}
+
+.menu-presenter {
+  color: #cbd5e1;
+}
+
+.menu-presenter a {
+  color: #7dd3fc;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.menu-device-note {
+  margin-top: 16px;
+  color: #94a3b8;
+}
+
 .main-menu h1 {
   font-size: clamp(2.4rem, 4vw, 3.8rem);
-  margin-bottom: 28px;
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+.game-browser {
+  display: grid;
+  width: min(100%, 620px);
+  gap: 12px;
+  margin: 0 auto 28px;
+  text-align: left;
+}
+
+.game-search {
+  position: relative;
+}
+
+.game-search input {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 48px;
+  border: 1px solid #475569;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.9);
+  color: #f8fafc;
+  font: inherit;
+}
+
+.game-search input::placeholder {
+  color: #94a3b8;
+}
+
+.game-search input:focus-visible,
+.game-filter:focus-visible,
+.game-search-clear:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.game-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  color: #7dd3fc;
+  font-size: 1.7rem;
+  line-height: 1;
+  pointer-events: none;
+  transform: translateY(-55%);
+}
+
+.game-search-clear {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+.game-search-clear:hover {
+  background: rgba(148, 163, 184, 0.14);
+}
+
+.game-search-clear[hidden] {
+  display: none;
+}
+
+.game-filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 2px 2px 6px;
+  scrollbar-width: none;
+}
+
+.game-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.game-filter {
+  display: inline-flex;
+  min-height: 44px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid #475569;
+  border-radius: 999px;
+  background: rgba(30, 41, 59, 0.88);
+  color: #cbd5e1;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.game-filter[aria-pressed="true"] {
+  border-color: #38bdf8;
+  background: rgba(14, 165, 233, 0.16);
+  color: #e0f2fe;
+}
+
+.game-filter-count {
+  color: #94a3b8;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-results {
+  min-height: 1.25em;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.game-empty {
+  padding: 18px;
+  border: 1px dashed #475569;
+  border-radius: 14px;
+  color: #cbd5e1;
+  text-align: center;
+}
+
+.game-empty[hidden],
+.menu-group[hidden],
+.game-card[hidden] {
+  display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
 }
 
 .menu-group {
@@ -841,9 +1008,20 @@ button {
   transition: transform 0.15s ease, border-color 0.2s ease;
 }
 
-.game-card:hover {
-  transform: translateY(-3px);
-  border-color: #38bdf8;
+.game-card:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+.game-card:active {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .game-card:hover {
+    transform: translateY(-3px);
+    border-color: #38bdf8;
+  }
 }
 
 .game-card.recent {
@@ -6625,13 +6803,116 @@ button {
 @media (max-width: 520px) {
   .app-shell {
     grid-template-columns: minmax(0, 1fr);
-    padding: 12px;
+    place-items: start center;
+    padding:
+      max(12px, env(safe-area-inset-top))
+      max(12px, env(safe-area-inset-right))
+      max(12px, env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left));
   }
 
   .app-shell > .game-screen,
   .app-shell > .main-menu {
     width: 100%;
     min-width: 0;
+  }
+
+  .menu-hero {
+    margin-bottom: 20px;
+    padding: 8px 4px 0;
+  }
+
+  .menu-hero .eyebrow {
+    margin-bottom: 10px;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+  }
+
+  .menu-presenter {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .menu-device-note {
+    max-width: 32ch;
+    margin: 12px auto 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .main-menu h1 {
+    margin-top: 14px;
+    font-size: clamp(2rem, 8vw, 2.8rem);
+  }
+
+  .game-browser {
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .game-search input {
+    min-height: 52px;
+    font-size: 16px;
+  }
+
+  .game-filter {
+    min-height: 46px;
+    padding-inline: 13px;
+    font-size: 0.86rem;
+  }
+
+  .menu-group {
+    margin-top: 26px;
+  }
+
+  .menu-group h2 {
+    margin-bottom: 12px;
+    font-size: 1.15rem;
+    text-align: left;
+  }
+
+  .game-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .game-card {
+    min-width: 0;
+    padding: 16px 12px;
+    border-radius: 15px;
+  }
+
+  .game-icon,
+  .game-icon-image {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+  }
+
+  .game-icon {
+    font-size: 1.6rem;
+  }
+
+  .game-card h2 {
+    margin-bottom: 7px;
+    font-size: clamp(0.86rem, 3.8vw, 1.05rem);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .game-card p {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .menu-footer {
+    margin-top: 32px;
+    padding-top: 22px;
   }
 
   .flappy-hud {
@@ -6652,6 +6933,12 @@ button {
   .flappy-hud .high-score-by {
     overflow-wrap: anywhere;
     font-size: 0.66rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .game-cards {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

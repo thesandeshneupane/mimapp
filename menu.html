@@ -16,15 +16,35 @@
 </head>
 <body>
   <main class="app-shell">
-    <section class="main-menu" id="mainMenu">
-      <div>
+    <section class="main-menu" id="mainMenu" aria-labelledby="menuHeading">
+      <div class="menu-hero">
         <p class="eyebrow">Multiplayer in Multiverse</p>
-        <p>Proudly presented by <a href="https://thesandeshneupane.com" target="_blank" rel="noopener noreferrer">THE SANDESH NEUPANE</a></p>
-        <br />
-        <p>Boards adapt to your screen. Some games are easier to play in landscape.</p>
-        <h1>Choose a Game</h1>
+        <p class="menu-presenter">Proudly presented by <a href="https://thesandeshneupane.com" target="_blank" rel="noopener noreferrer">THE SANDESH NEUPANE</a></p>
+        <p class="menu-device-note">Tap a game to play. Turn your phone sideways for larger boards.</p>
+        <h1 id="menuHeading">Choose a Game</h1>
       </div>
-      <div class="menu-group">
+      <div class="game-browser">
+        <label class="sr-only" for="gameSearch">Search games</label>
+        <div class="game-search">
+          <span class="game-search-icon" aria-hidden="true">⌕</span>
+          <input id="gameSearch" type="search" placeholder="Search games" autocomplete="off" enterkeyhint="search" />
+          <button class="game-search-clear" id="clearGameSearch" type="button" aria-label="Clear search" hidden>×</button>
+        </div>
+        <div class="game-filters" role="group" aria-label="Filter games by type">
+          <button class="game-filter" type="button" data-game-filter="all" aria-pressed="true">
+            All <span class="game-filter-count" data-filter-count="all"></span>
+          </button>
+          <button class="game-filter" type="button" data-game-filter="multiplayer" aria-pressed="false">
+            Multiplayer <span class="game-filter-count" data-filter-count="multiplayer"></span>
+          </button>
+          <button class="game-filter" type="button" data-game-filter="single-player" aria-pressed="false">
+            Single player <span class="game-filter-count" data-filter-count="single-player"></span>
+          </button>
+        </div>
+        <p class="game-results" id="gameResults" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p class="game-empty" id="gameEmpty" hidden>No games found. Try a different search or filter.</p>
+      </div>
+      <div class="menu-group" data-game-category="multiplayer">
         <h2>Multiplayer Games</h2>
         <div class="game-cards">
           <a class="game-card" href="tictactoe.html">
@@ -115,7 +135,7 @@
         </div>
       </div>
 
-      <div class="menu-group">
+      <div class="menu-group" data-game-category="single-player">
         <h2>Single Player Games</h2>
         <div class="game-cards">
           <a class="game-card" href="retro.html">
@@ -194,5 +214,6 @@
       </footer>
     </section>
   </main>
+  <script src="menu.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,20 @@
+{
+  "name": "multiplayer-in-multiverse-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android app wrapper for Multiplayer in Multiverse games",
+  "scripts": {
+    "build": "node scripts/copy-web-assets.mjs",
+    "android:sync": "npm run build && cap sync android",
+    "android:open": "cap open android",
+    "android:run": "cap run android",
+    "android:build": "npm run android:sync && cap build android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0"
+  }
+}
