@@ -351,6 +351,7 @@
     state.legalTokenIndexes = [];
     state.status = `${winner.name} wins! All four pieces are home.`;
     updateInterface();
+    window.showGameWinner(boardElement, `${winner.name} won!`);
   }
 
   function animateTokenTo(token, destinationProgress, onComplete) {
@@ -577,6 +578,7 @@
   }
 
   function startGame() {
+    window.clearGameWinner();
     stopActionTimer();
     const playerCount = Number(playerCountSelect.value);
     const botCount = Number(botCountSelect.value);

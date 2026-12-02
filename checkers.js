@@ -421,12 +421,14 @@ function handleEndGame(winner) {
   checkersGameActions.classList.remove('hidden');
   if (winner) {
     updateStatus(`${playerNames[winner]} wins!`);
+    window.showGameWinner(checkersBoardElement, `${playerNames[winner]} won!`);
   } else {
     updateStatus("It's a draw!");
   }
 }
 
 function resetGame() {
+  window.clearGameWinner();
   gameActive = true;
   currentPlayer = RED;
   selectedIndex = null;

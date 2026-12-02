@@ -105,6 +105,7 @@
   }
 
   function resetBoard() {
+    window.clearGameWinner();
     board = Array(SIZE * SIZE).fill(EMPTY);
     board[getIndex(3, 3)] = WHITE;
     board[getIndex(3, 4)] = BLACK;
@@ -205,6 +206,7 @@
       const winner = blackCount > whiteCount ? BLACK : WHITE;
       winnerNameElement.textContent = playerNames[winner];
       statusElement.textContent = `Game over — ${playerNames[winner]} wins!`;
+      window.showGameWinner(boardElement, `${playerNames[winner]} won!`);
     }
     finalScoreElement.textContent = `${blackCount}–${whiteCount}`;
   }

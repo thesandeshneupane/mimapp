@@ -283,6 +283,7 @@
       const loser = 1 - winner;
       statusElement.textContent = `${playerNames[winner]} wins!`;
       resultElement.textContent = `${playerNames[winner]} wins ${scores[winner]}–${scores[loser]}!`;
+      window.showGameWinner(boardElement, `${playerNames[winner]} won!`);
     }
     resultElement.classList.remove('hidden');
     updateScoreboard();
@@ -318,6 +319,7 @@
   }
 
   function startGame() {
+    window.clearGameWinner();
     clearTimeout(botMoveTimer);
     botMoveTimer = null;
     gameId += 1;

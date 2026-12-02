@@ -190,6 +190,7 @@
       }
 
       state.finished = true;
+      if (winner !== 'Tie') window.showGameWinner(gameArea, `${winner} won!`);
       feedbackEl.textContent = `${winnerText} Final totals: ${state.playerOneName} = ${playerOneTotal}, ${state.playerTwoName} = ${playerTwoTotal}.`;
       setStatus(winnerText);
       guessForm.classList.add('hidden');
@@ -230,6 +231,7 @@
     if (value === state.secretNumber) {
       state.finished = true;
       guessInput.disabled = true;
+      window.showGameWinner(gameArea, 'You won!');
       const message = getPerformanceMessage(state.range, state.currentRoundAttempts);
       feedbackEl.textContent = `${state.playerOneName}, you found the number in ${state.currentRoundAttempts} ${state.currentRoundAttempts === 1 ? 'guess' : 'guesses'}! ${message}`;
       setStatus(`${state.playerOneName} wins!`);
@@ -319,6 +321,7 @@
 
     playerOneInput.setCustomValidity('');
     playerTwoInput.setCustomValidity('');
+    window.clearGameWinner();
     state.playerOneName = firstName;
     state.playerTwoName = state.mode === 'single' ? 'Bot' : secondName;
     setupPanel.classList.add('hidden');

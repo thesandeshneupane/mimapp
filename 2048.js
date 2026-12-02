@@ -124,7 +124,7 @@
 
     if (!hasWon && board.includes(TARGET)) {
       hasWon = true;
-      showOverlay('2048 reached!', 'You made the 2048 tile. Continue playing or start a new game.', true);
+      showOverlay('You won!', 'You reached the 2048 tile. Continue playing or start a new game.', true);
       return;
     }
     if (!canMove()) {

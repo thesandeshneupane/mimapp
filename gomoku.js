@@ -66,6 +66,7 @@
   }
 
   function resetGame() {
+    window.clearGameWinner();
     board = Array(SIZE * SIZE).fill(EMPTY);
     currentPlayer = BLACK;
     gameActive = true;
@@ -122,6 +123,7 @@
     if (winner) {
       winnerNameElement.textContent = playerNames[winner];
       statusElement.textContent = `Game over — ${playerNames[winner]} wins!`;
+      window.showGameWinner(boardElement, `${playerNames[winner]} won!`);
     } else {
       winnerNameElement.textContent = 'Draw';
       statusElement.textContent = "Game over — it's a draw!";

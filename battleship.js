@@ -444,6 +444,7 @@
     if (allSunk) {
       phase = 'finished';
       status.textContent = `${attacker.name} wins! All of ${defender.name}'s ships have been sunk.`;
+      window.showGameWinner(targetBoard, `${attacker.name} won!`);
       targetBoard.querySelectorAll('button').forEach((cell) => { cell.disabled = true; });
       gameActions.classList.remove('hidden');
       return;
@@ -573,6 +574,7 @@
       if (allSunk) {
         phase = 'finished';
         status.textContent = `Bot wins! All of ${human.name}'s ships have been sunk.`;
+        window.showGameWinner(targetBoard, 'Bot won!');
         gameActions.classList.remove('hidden');
         return;
       }
@@ -612,6 +614,7 @@
     }
     playerOneInput.setCustomValidity('');
     playerTwoInput.setCustomValidity('');
+    window.clearGameWinner();
 
     players = [
       createPlayer(playerOneName),

@@ -249,6 +249,7 @@
     } else {
       statusElement.textContent = `${names[winner]} wins!`;
       resultElement.textContent = `${names[winner]} wins the game!`;
+      window.showGameWinner(boardElement, `${names[winner]} won!`);
     }
     resultElement.classList.remove('hidden');
   }
@@ -490,6 +491,7 @@
   }
 
   function startGame() {
+    window.clearGameWinner();
     cancelBotTurn();
     board = Array(24).fill(null);
     piecesInHand = [PIECES_PER_PLAYER, PIECES_PER_PLAYER];

@@ -528,7 +528,7 @@
     return `${prefix}${squareName(move.from)}${capture ? 'x' : '-'}${squareName(move.to)}${move.promotion ? `=${move.promotion}` : ''}`;
   }
 
-  function finishGame(title, summary) {
+  function finishGame(title, summary, winnerName = '') {
     gameOver = true;
     botThinking = false;
     botToken += 1;
@@ -538,6 +538,7 @@
     statusElement.textContent = summary;
     promotionElement.classList.add('hidden');
     renderBoard();
+    if (winnerName) window.showGameWinner(boardElement, `${winnerName} won!`);
   }
 
   function commitMove(move) {
@@ -571,7 +572,7 @@
 
     if (checkmate) {
       const winner = nameFor(mover);
-      finishGame(`${winner} wins!`, `Checkmate. ${winner} wins the game.`);
+      finishGame(`${winner} wins!`, `Checkmate. ${winner} wins the game.`, winner);
       return;
     }
     if (legalMoves.length === 0) {
@@ -640,6 +641,7 @@
   }
 
   function resetMatch() {
+    window.clearGameWinner();
     botToken += 1;
     state = createInitialState();
     gameActive = true;

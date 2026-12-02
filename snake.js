@@ -162,6 +162,7 @@
     if (won) {
       resultTitleElement.textContent = `${state.playerName} filled the board!`;
       setStatus('Incredible! You filled the whole board.');
+      window.showGameWinner(boardElement, 'You won!');
     } else {
       resultTitleElement.textContent = `${state.playerName}, game over!`;
       setStatus('Game over. Start a new game and beat your score.');
@@ -222,6 +223,7 @@
   }
 
   function startGame() {
+    window.clearGameWinner();
     stopLoops();
     clearBonusFood();
     state.snake = [9 * BOARD_SIZE + 9, 9 * BOARD_SIZE + 8, 9 * BOARD_SIZE + 7];

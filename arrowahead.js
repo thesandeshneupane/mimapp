@@ -86,6 +86,7 @@
   }
 
   function createLevel() {
+    window.clearGameWinner();
     size = Math.min(7, level + 2);
     turns = 0;
     finished = false;
@@ -233,6 +234,7 @@
     if (trace.result === 'win' && !finished) {
       finished = true;
       status.textContent = `Trail complete in ${turns} ${turns === 1 ? 'rotation' : 'rotations'}.`;
+      window.showGameWinner(boardElement, 'You won!');
       nextButton.hidden = false;
     } else if (!finished && trace.result === 'edge') {
       status.textContent = 'The trail ran off the board. Turn an arrow to bring it back.';
@@ -282,6 +284,7 @@
   playerNameInput.addEventListener('input', () => playerNameInput.setCustomValidity(''));
 
   resetButton.addEventListener('click', () => {
+    window.clearGameWinner();
     arrows.forEach((arrow, index) => { arrow.direction = initialDirections[index]; });
     turns = 0;
     finished = false;

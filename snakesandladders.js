@@ -333,6 +333,7 @@
     state.status = `${player.name} reached square 100!`;
     stopActionTimer();
     renderInterface();
+    window.showGameWinner(boardElement, `${player.name} won!`);
   }
 
   function finishTurn(message) {
@@ -425,6 +426,7 @@
 
   function startGame(event) {
     if (event) event.preventDefault();
+    window.clearGameWinner();
     stopActionTimer();
     const playerName = playerNameInput.value.trim();
     const isBot = opponentType === 'bot';

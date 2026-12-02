@@ -280,6 +280,7 @@
       statusElement.textContent = `${state.playerName} solved the Sudoku puzzle!`;
       resultSummaryElement.textContent = `Completed in ${formatTime(state.elapsedSeconds)} with ${state.mistakes} ${state.mistakes === 1 ? 'mistake' : 'mistakes'}.`;
       newGameButton.textContent = 'New Game';
+      window.showGameWinner(boardElement, 'You won!');
     } else {
       const mistakeLimit = LEVELS[state.level].mistakeLimit;
       const levelName = state.level[0].toUpperCase() + state.level.slice(1);
@@ -339,6 +340,7 @@
   }
 
   function startGame() {
+    window.clearGameWinner();
     stopTimer();
     const { puzzle, solution } = createPuzzle(state.level);
     state.puzzle = puzzle;

@@ -375,6 +375,7 @@
       const loser = 1 - winner;
       statusElement.textContent = `${names[winner]} wins!`;
       resultElement.textContent = `${names[winner]} wins ${board[getStoreIndex(winner)]}–${board[getStoreIndex(loser)]}!`;
+      window.showGameWinner(boardElement, `${names[winner]} won!`);
     }
     resultElement.classList.remove('hidden');
   }
@@ -437,6 +438,7 @@
   }
 
   function startGame() {
+    window.clearGameWinner();
     cancelPendingActions();
     board = Array(14).fill(0);
     for (let pit = 0; pit < 6; pit += 1) {

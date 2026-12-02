@@ -171,6 +171,7 @@
       winnerElement.textContent = `Great job, ${state.playerNames[0]}!`;
       summaryElement.textContent = `You found every pair in ${state.turns} turns and ${formatTime(state.elapsedSeconds)}.`;
       updateStatus('All pairs found!');
+      window.showGameWinner(boardElement, 'You won!');
       return;
     }
 
@@ -179,6 +180,7 @@
     } else {
       const winnerIndex = state.scores[0] > state.scores[1] ? 0 : 1;
       winnerElement.textContent = `${state.playerNames[winnerIndex]} wins!`;
+      window.showGameWinner(boardElement, `${state.playerNames[winnerIndex]} won!`);
     }
     summaryElement.textContent = `${state.playerNames[0]}: ${state.scores[0]} pairs · ${state.playerNames[1]}: ${state.scores[1]} pairs`;
     updateStatus(winnerElement.textContent);
@@ -248,6 +250,7 @@
   }
 
   function startRound() {
+    window.clearGameWinner();
     clearTimers();
     state.playerNames = [
       sanitizeName(playerOneInput.value, 'Player 1'),

@@ -176,6 +176,7 @@
     }
     playerOneInput.setCustomValidity('');
     playerTwoInput.setCustomValidity('');
+    window.clearGameWinner();
 
     if (mode === 'solo') {
       playerName = firstName;
@@ -209,6 +210,7 @@
   }
 
   function startSoloGame() {
+    window.clearGameWinner();
     if (finishTimer) window.clearTimeout(finishTimer);
     const wordList = WORDS[difficulty];
     secretWord = wordList[Math.floor(Math.random() * wordList.length)];
@@ -288,6 +290,7 @@
         resultTitle.textContent = 'You got it!';
         resultMessage.textContent = `${playerName}, you guessed “${secretWord}”.`;
         status.textContent = 'Word guessed. Nice work.';
+        window.showGameWinner(resultStage, 'You won!');
       } else {
         resultTitle.textContent = 'Out of guesses';
         resultMessage.textContent = `The word was “${secretWord}”. Better luck on the next one.`;
@@ -308,6 +311,8 @@
       status.textContent = `${playerNames[wordSetterIndex]} wins the round.`;
     }
     nextRoundButton.textContent = `Next Round · ${playerNames[guesserIndex]} sets the word`;
+    const winnerName = guessed ? playerNames[guesserIndex] : playerNames[wordSetterIndex];
+    window.showGameWinner(resultStage, `${winnerName} won!`);
   }
 
   function guessLetter(letter) {
@@ -366,11 +371,13 @@
     if (phase === 'handoff-to-guesser') startMultiplayerGuessing();
   });
   nextRoundButton.addEventListener('click', () => {
+    window.clearGameWinner();
     wordSetterIndex = guesserIndex;
     beginMultiplayerRound();
   });
   soloPlayAgainButton.addEventListener('click', startSoloGame);
   changeSettingsButton.addEventListener('click', () => {
+    window.clearGameWinner();
     phase = 'setup';
     showStage(setupStage);
     status.textContent = 'Choose a mode and start a new word challenge.';

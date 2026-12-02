@@ -510,6 +510,7 @@
     statusElement.textContent = `${names[winner]} wins!`;
     resultElement.textContent = `${names[winner]} bears off all 15 checkers and wins!`;
     resultElement.classList.remove('hidden');
+    window.showGameWinner(boardElement, `${names[winner]} won!`);
   }
 
   function scheduleTurnCallback(callback, delay) {
@@ -682,6 +683,7 @@
   }
 
   function startGame() {
+    window.clearGameWinner();
     gameGeneration += 1;
     stopDiceAnimation();
     if (pendingTimer !== null) {

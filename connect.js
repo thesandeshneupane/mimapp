@@ -169,6 +169,7 @@ function handleEndGame(winner, winningLine) {
 
   if (winner) {
     updateStatus(`${getLabel(winner)} wins!`);
+    window.showGameWinner(connectBoard, `${getLabel(winner)} won!`);
     if (winningLine) {
       winningLine.forEach((index) => {
         const disc = boardCells[index].querySelector('.connect-disc');
@@ -225,6 +226,7 @@ function handleBoardClick(event) {
 }
 
 function resetGame() {
+  window.clearGameWinner();
   currentPlayer = nextStartingPlayer;
   nextStartingPlayer = nextStartingPlayer === PLAYER_RED ? PLAYER_YELLOW : PLAYER_RED;
   gameActive = true;

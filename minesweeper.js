@@ -214,6 +214,7 @@
       resultTitleElement.textContent = `${state.playerName} cleared the minefield!`;
       resultSummaryElement.textContent = `You found every safe square in ${formatTime(state.elapsedSeconds)}.`;
       statusElement.textContent = `${state.playerName} wins! The minefield is clear.`;
+      window.showGameWinner(boardElement, 'You won!');
     } else {
       resultTitleElement.textContent = `${state.playerName} hit a mine.`;
       resultSummaryElement.textContent = `You revealed ${state.revealedSafe} safe ${state.revealedSafe === 1 ? 'square' : 'squares'} in ${formatTime(state.elapsedSeconds)}.`;
@@ -265,6 +266,7 @@
   }
 
   function startGame() {
+    window.clearGameWinner();
     stopTimer();
     state.config = LEVELS[state.level];
     state.started = false;
