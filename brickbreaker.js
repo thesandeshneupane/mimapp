@@ -9,6 +9,7 @@
   const overlayTitle = document.getElementById('brickOverlayTitle');
   const overlayMessage = document.getElementById('brickOverlayMessage');
   const startButton = document.getElementById('brickStartBtn');
+  const setupPanel = document.getElementById('brickSetupPanel');
   const playerNameInput = document.getElementById('brickPlayerName');
   const records = document.getElementById('brickRecords');
 
@@ -126,6 +127,7 @@
       return;
     }
 
+    setupPanel.classList.add('hidden');
     level = 1;
     score = 0;
     lives = 3;

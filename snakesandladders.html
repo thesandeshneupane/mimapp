@@ -7,7 +7,9 @@
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" type="image/svg+xml" href="snakesandladders-logo.svg" />
   <title>Snakes and Ladders | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -18,7 +20,7 @@
 
         <section class="setup-panel snl-setup" id="snlSetup">
           <h2>Game Setup</h2>
-          <p>Race to square 100. Play with a friend or challenge the bot.</p>
+          <p class="game-guide"><strong>How to play:</strong> Roll the die and move toward square 100. Ladders move you up and snakes send you down; reach 100 with an exact roll to win.</p>
           <div class="mode-switcher snl-opponent-switcher" role="group" aria-label="Choose opponent">
             <button type="button" class="mode-btn active" id="snlMultiplayerMode" aria-pressed="true">Multiplayer</button>
             <button type="button" class="mode-btn" id="snlBotMode" aria-pressed="false">Bot</button>
@@ -89,7 +91,6 @@
             </div>
             <aside class="ludo-side-panel snl-side-panel">
               <div class="ludo-player-list snl-player-list" id="snlPlayerList" aria-label="Players"></div>
-              <p class="ludo-rules">Roll to move. Land on a ladder to climb, or a snake to slide down. Reach square 100 with an exact roll to win.</p>
               <div class="snl-legend" aria-label="Board legend">
                 <span><b class="is-ladder">↗</b> Ladder</span>
                 <span><b class="is-snake">⌁</b> Snake</span>

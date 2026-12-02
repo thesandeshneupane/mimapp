@@ -6,7 +6,9 @@
   <meta name="description" content="Play chess against a friend or a bot. Choose a difficulty and make your moves on a responsive board." />
   <meta name="theme-color" content="#0f172a" />
   <title>Chess | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -20,6 +22,7 @@
 
         <section class="setup-panel chess-setup" id="chessSetup">
           <h2>Player Setup</h2>
+          <p class="game-guide"><strong>How to play:</strong> Choose an opponent, then tap a piece and a legal square to move. Each piece moves differently; protect your king and checkmate your opponent's king to win.</p>
           <div class="mode-switcher chess-mode-switcher" role="group" aria-label="Choose opponent">
             <button type="button" class="mode-btn active" data-chess-mode="multiplayer" aria-pressed="true">Two Players</button>
             <button type="button" class="mode-btn" data-chess-mode="bot" aria-pressed="false">Play vs Bot</button>

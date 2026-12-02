@@ -7,7 +7,9 @@
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" type="image/svg+xml" href="ludo-logo.svg" />
   <title>Ludo | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -18,6 +20,7 @@
 
         <section class="setup-panel ludo-setup" id="ludoSetup">
           <h2>Game Setup</h2>
+          <p class="game-guide"><strong>How to play:</strong> Roll a six to move a piece out of your yard, then race all four pieces to home. Land on an opponent to send their piece back; safe squares protect your pieces, and you need an exact roll to finish.</p>
           <p>Choose the total players and how many should be bots, then set each player's name and color. At least one human player is required.</p>
           <form id="ludoSetupForm" class="setup-form">
             <label for="ludoPlayerCount">Total players</label>
@@ -101,7 +104,6 @@
             </div>
             <div class="ludo-side-panel">
               <div class="ludo-player-list" id="ludoPlayerList" aria-label="Players"></div>
-              <p class="ludo-rules">Roll a 6 to leave your yard. Reach home with an exact roll. Safe squares protect pieces from capture; a 6 earns another turn.</p>
               <div class="game-actions ludo-actions">
                 <button type="button" class="action-btn" id="ludoNewGame">New Game</button>
                 <button type="button" class="action-btn secondary" id="ludoChangeSetup">Change Setup</button>

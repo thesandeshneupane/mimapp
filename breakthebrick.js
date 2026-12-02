@@ -11,6 +11,7 @@
   const overlayTitle = document.getElementById('breakBrickOverlayTitle');
   const overlayMessage = document.getElementById('breakBrickOverlayMessage');
   const startButton = document.getElementById('breakBrickStartBtn');
+  const setupPanel = document.getElementById('breakBrickSetupPanel');
   const playerNameInput = document.getElementById('breakBrickPlayerName');
   const records = document.getElementById('breakBrickRecords');
 
@@ -156,6 +157,7 @@
       return;
     }
 
+    setupPanel.classList.add('hidden');
     level = 1;
     score = 0;
     aimAngle = 0;

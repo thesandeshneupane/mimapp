@@ -7,7 +7,9 @@
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" type="image/svg+xml" href="reversi-logo.svg" />
   <title>Reversi | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -18,6 +20,7 @@
 
         <section class="setup-panel" id="reversiSetupPanel">
           <h2>Match Setup</h2>
+          <p class="game-guide"><strong>How to play:</strong> Tap an empty square to trap opponent discs between your new disc and another of your color; trapped discs flip. The player with the most discs when no moves remain wins.</p>
           <div class="mode-switcher">
             <button type="button" class="mode-btn active" data-reversi-mode="multiplayer">Multiplayer</button>
             <button type="button" class="mode-btn" data-reversi-mode="single">Single Player</button>

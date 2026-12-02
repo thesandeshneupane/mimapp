@@ -12,7 +12,9 @@
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ef4444'/%3E%3Ctext x='32' y='50' font-size='46' text-anchor='middle'%3E💥%3C/text%3E%3C/svg%3E" />
   <title>Break the Brick | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -20,11 +22,12 @@
       <div class="game-container brickbreaker-panel breakthebrick-panel">
         <a class="back-btn" href="menu.html">← Back to Menu</a>
         <h1>Break the Brick</h1>
-        <p class="brickbreaker-instructions">Aim with your mouse or touch, or press ↑ to rotate right and ↓ to rotate left. Move the paddle with ← → or A / D. Click, tap, or press Space to fire all waiting balls in the same direction. Catch returning balls to stop them and line up your next shot.</p>
-
-        <label class="arcade-player-name" for="breakBrickPlayerName">Player name
-          <input id="breakBrickPlayerName" type="text" maxlength="18" placeholder="Your name" autocomplete="nickname" required aria-required="true" />
-        </label>
+        <section class="setup-panel arcade-setup-panel" id="breakBrickSetupPanel">
+          <p class="game-guide brickbreaker-instructions">Aim with your mouse or touch, or press ↑ to rotate right and ↓ to rotate left. Move the paddle with ← → or A / D. Click, tap, or press Space to fire all waiting balls in the same direction. Catch returning balls to stop them and line up your next shot.</p>
+          <label class="arcade-player-name" for="breakBrickPlayerName">Player name
+            <input id="breakBrickPlayerName" type="text" maxlength="18" placeholder="Your name" autocomplete="nickname" required aria-required="true" />
+          </label>
+        </section>
         <div class="score-records brickbreaker-records" id="breakBrickRecords" aria-live="polite"></div>
         <div class="brickbreaker-hud breakthebrick-hud" aria-live="polite">
           <div class="hud-item"><span class="hud-label">LEVEL</span><span class="hud-value" id="breakBrickLevel">1</span></div>

@@ -12,7 +12,9 @@
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="ninemensmorris-logo.svg" />
   <title>Nine Men's Morris | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -26,7 +28,7 @@
 
         <section class="setup-panel morris-setup" id="morrisSetup">
           <h2>Player Setup</h2>
-          <p>Place nine pieces each. Make a mill by lining up three pieces to capture an opponent's piece.</p>
+          <p class="game-guide">Place nine pieces each. Make a mill by lining up three pieces to capture an opponent's piece. With exactly three pieces left, you may fly to any empty point. Repeating the same position three times is a draw.</p>
           <div class="mode-switcher morris-mode-switcher" role="group" aria-label="Choose opponent">
             <button type="button" class="mode-btn active" id="morrisMultiplayerMode" aria-pressed="true">Multiplayer</button>
             <button type="button" class="mode-btn" id="morrisBotMode" aria-pressed="false">Bot</button>
@@ -77,7 +79,6 @@
             </svg>
             <div class="morris-nodes" id="morrisNodes"></div>
           </div>
-          <p class="morris-help" id="morrisHelp">Make a line of three pieces to form a mill. With exactly three pieces left, you may fly to any empty point. Repeating the same position three times is a draw.</p>
           <div class="morris-result hidden" id="morrisResult" role="status" aria-live="polite"></div>
           <div class="game-actions morris-actions">
             <button type="button" class="action-btn" id="morrisNewGame">New Game</button>

@@ -7,7 +7,9 @@
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" type="image/svg+xml" href="snake-logo.svg" />
   <title>Snake | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -18,6 +20,7 @@
 
         <section class="setup-panel" id="snakeSetup">
           <h2>Get Ready</h2>
+          <p class="game-guide"><strong>How to play:</strong> Steer with the on-screen arrows or keyboard controls, eat food to grow, and avoid the walls and your own tail. Grow as long as you can to beat your score.</p>
           <div class="difficulty-switcher" role="group" aria-label="Snake speed">
             <button type="button" class="difficulty-btn active" data-snake-speed="easy" aria-pressed="true">Easy</button>
             <button type="button" class="difficulty-btn" data-snake-speed="normal" aria-pressed="false">Normal</button>
@@ -47,7 +50,6 @@
           </div>
           <p class="status snake-status" id="snakeStatus" role="status" aria-live="polite"></p>
           <div class="snake-board" id="snakeBoard" aria-hidden="true"></div>
-          <p class="snake-instructions">Use arrow keys or WASD, or tap the direction buttons. Avoid the walls and your own tail.</p>
           <div class="snake-controls" role="group" aria-label="Snake direction controls">
             <button type="button" class="snake-direction-btn snake-up" data-snake-direction="up" aria-label="Move up">↑</button>
             <button type="button" class="snake-direction-btn snake-left" data-snake-direction="left" aria-label="Move left">←</button>

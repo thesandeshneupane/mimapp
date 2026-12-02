@@ -12,7 +12,9 @@
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="dotsandboxes-logo.svg" />
   <title>Dots and Boxes | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -55,7 +57,6 @@
           </div>
           <p class="dots-status" id="dotsStatus" role="status" aria-live="polite">Player 1's turn.</p>
           <svg class="dots-board" id="dotsBoard" viewBox="0 0 600 600" role="group" aria-label="Dots and Boxes game board"></svg>
-          <p class="dots-help">Select an unused line between two dots. Completing a box gives you another turn.</p>
           <div class="dots-result hidden" id="dotsResult" role="status" aria-live="polite"></div>
           <div class="game-actions dots-actions">
             <button type="button" class="action-btn" id="dotsNewGame">New Game</button>

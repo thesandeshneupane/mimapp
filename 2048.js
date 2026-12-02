@@ -9,6 +9,7 @@
   const continueButton = document.getElementById('tile2048Continue');
   const restartButton = document.getElementById('tile2048Restart');
   const newGameButton = document.getElementById('tile2048NewGame');
+  const controlsHint = document.querySelector('.tile2048-controls');
   const SIZE = 4;
   const TARGET = 2048;
   const GAME_KEY = '2048';
@@ -112,6 +113,7 @@
     }
 
     if (nextBoard.every((value, index) => value === board[index])) return;
+    controlsHint.hidden = true;
     board = nextBoard;
     score += scoreIncrease;
     const spawnedIndex = spawnTile();

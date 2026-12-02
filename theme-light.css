@@ -1,0 +1,387 @@
+html[data-theme="light"] {
+  color-scheme: light;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+html[data-theme="light"] body {
+  background: linear-gradient(180deg, #f8fafc, #e2e8f0);
+  color: #1e293b;
+}
+
+html[data-theme="light"] .app-shell,
+html[data-theme="light"] .game-screen {
+  color: #1e293b;
+}
+
+html[data-theme="light"] .game-container {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #1e293b;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .game-container h1,
+html[data-theme="light"] .game-container h2,
+html[data-theme="light"] .game-container h3 {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .game-container .back-btn {
+  color: #0369a1;
+}
+
+html[data-theme="light"] .game-container .setup-panel,
+html[data-theme="light"] .game-container .wordguess-stage,
+html[data-theme="light"] .game-container .pong-setup {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+}
+
+html[data-theme="light"] .game-container .setup-panel h2,
+html[data-theme="light"] .game-container .setup-panel p,
+html[data-theme="light"] .game-container .setup-panel label,
+html[data-theme="light"] .game-container .setup-panel legend,
+html[data-theme="light"] .game-container .wordguess-stage h2,
+html[data-theme="light"] .game-container .wordguess-stage p,
+html[data-theme="light"] .game-container .game-guide,
+html[data-theme="light"] .game-container .game-guide strong {
+  color: #334155;
+}
+
+html[data-theme="light"] .game-container .game-guide,
+html[data-theme="light"] .game-container .score-records {
+  border-color: #bae6fd;
+  background: #f0f9ff;
+}
+
+html[data-theme="light"] .game-container .game-guide strong {
+  color: #0369a1;
+}
+
+html[data-theme="light"] .game-container input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-theme="light"] .game-container select,
+html[data-theme="light"] .game-container textarea {
+  border-color: #cbd5e1;
+  background: #fff;
+  color: #1e293b;
+}
+
+html[data-theme="light"] .game-container input::placeholder,
+html[data-theme="light"] .game-container textarea::placeholder {
+  color: #64748b;
+}
+
+html[data-theme="light"] .game-container .mode-btn:not(.active),
+html[data-theme="light"] .game-container .difficulty-btn:not(.active),
+html[data-theme="light"] .game-container .range-btn:not(.active),
+html[data-theme="light"] .game-container .pong-mode-btn:not(.active),
+html[data-theme="light"] .game-container .pong-difficulty-btn:not(.active),
+html[data-theme="light"] .game-container .action-btn.secondary {
+  border: 1px solid #cbd5e1;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+html[data-theme="light"] .game-container .mode-btn.active,
+html[data-theme="light"] .game-container .difficulty-btn.active,
+html[data-theme="light"] .game-container .pong-mode-btn.active,
+html[data-theme="light"] .game-container .pong-difficulty-btn.active {
+  color: #082f49;
+}
+
+html[data-theme="light"] .game-container .status,
+html[data-theme="light"] .game-container .brickbreaker-instructions,
+html[data-theme="light"] .game-container .brickbreaker-status,
+html[data-theme="light"] .game-container .flappy-instructions,
+html[data-theme="light"] .game-container .snake-instructions,
+html[data-theme="light"] .game-container .dots-help,
+html[data-theme="light"] .game-container .mancala-help,
+html[data-theme="light"] .game-container .ludo-rules,
+html[data-theme="light"] .game-container .ludo-dice-hint {
+  color: #475569;
+}
+
+html[data-theme="light"] .game-container .guess-turn-card,
+html[data-theme="light"] .game-container .guess-card,
+html[data-theme="light"] .game-container .guess-feedback,
+html[data-theme="light"] .game-container .memory-stat,
+html[data-theme="light"] .game-container .snake-stat,
+html[data-theme="light"] .game-container .sudoku-stats > div,
+html[data-theme="light"] .game-container .dots-player-card,
+html[data-theme="light"] .game-container .reversi-scoreboard > div,
+html[data-theme="light"] .game-container .chess-player-card,
+html[data-theme="light"] .game-container .ludo-turn-card,
+html[data-theme="light"] .game-container .ludo-dice-card,
+html[data-theme="light"] .game-container .tetris-side-panel,
+html[data-theme="light"] .game-container .pong-status,
+html[data-theme="light"] .game-container .wordguess-result,
+html[data-theme="light"] .game-container .wordguess-handoff {
+  border-color: #cbd5e1;
+  background: #f1f5f9;
+  color: #334155;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .game-container .guess-turn-card h2,
+html[data-theme="light"] .game-container .guess-card strong,
+html[data-theme="light"] .game-container .memory-stat strong,
+html[data-theme="light"] .game-container .snake-stat strong,
+html[data-theme="light"] .game-container .chess-player-card strong,
+html[data-theme="light"] .game-container .ludo-turn-card strong,
+html[data-theme="light"] .game-container .ludo-dice-card strong {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .game-container .guess-turn-label,
+html[data-theme="light"] .game-container .guess-card-label,
+html[data-theme="light"] .game-container .memory-stat span,
+html[data-theme="light"] .game-container .snake-stat span {
+  color: #475569;
+}
+
+html[data-theme="light"] .game-container .wordguess-key:not(:disabled),
+html[data-theme="light"] .game-container .sudoku-number-pad button,
+html[data-theme="light"] .game-container .tetris-touch-controls button,
+html[data-theme="light"] .game-container .snake-direction-btn {
+  border-color: #cbd5e1;
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+html[data-theme="light"] .game-container .score-record-line:first-child {
+  color: #a16207;
+}
+
+html[data-theme="light"] .game-container .gameover-panel,
+html[data-theme="light"] .game-container .gameover-content {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+}
+
+html[data-theme="light"] .game-container .gameover-content h2,
+html[data-theme="light"] .game-container .gameover-content p {
+  color: #1e293b;
+}
+
+html[data-theme="light"] #retroSection {
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+html[data-theme="light"] #retroSection .retro-start-overlay {
+  background: rgba(248, 250, 252, 0.94);
+}
+
+html[data-theme="light"] #retroSection .retro-start-panel {
+  border-color: #16a34a;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="light"] #retroSection .retro-start-panel h1 {
+  color: #166534;
+}
+
+html[data-theme="light"] #retroSection .retro-start-panel p {
+  color: #475569;
+}
+
+html[data-theme="light"] #retroSection .retro-start-panel label {
+  color: #334155;
+}
+
+html[data-theme="light"] #retroSection .retro-start-panel input {
+  border-color: #86efac;
+  background: #fff;
+  color: #1e293b;
+}
+
+html[data-theme="light"] #retroSection .retro-menu-link {
+  color: #475569;
+}
+
+html[data-theme="dark"] .checkers-board {
+  background: #0f172a;
+}
+
+html[data-theme="dark"] .checkers-square.light,
+html[data-theme="dark"] .checkers-square.dark,
+html[data-theme="dark"] .chess-square.light,
+html[data-theme="dark"] .chess-square.dark,
+html[data-theme="dark"] .snl-cell,
+html[data-theme="dark"] .snl-cell.is-light {
+  background: #1e293b;
+}
+
+html[data-theme="dark"] .checkers-piece.black {
+  border-color: #94a3b8;
+  box-shadow: 0 0 0 1px rgba(248, 250, 252, 0.45);
+}
+
+html[data-theme="dark"] .chess-board {
+  border-color: #334155;
+  background: #334155;
+}
+
+html[data-theme="dark"] .chess-board .chess-square {
+  border: 1px solid #475569;
+}
+
+html[data-theme="dark"] .chess-square.piece-black {
+  -webkit-text-stroke: 1px #cbd5e1;
+}
+
+html[data-theme="dark"] .chess-square[data-coordinate]:not([data-coordinate=""])::after {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .chess-square.is-last-move {
+  background: #334155;
+}
+
+html[data-theme="dark"] .chess-square.is-check {
+  background: #7f1d1d;
+}
+
+html[data-theme="dark"] .snl-board {
+  background: #0f172a;
+}
+
+html[data-theme="dark"] .snl-cell.is-finish {
+  background: linear-gradient(145deg, #735f16, #51450f);
+}
+
+html[data-theme="dark"] .cell,
+html[data-theme="dark"] .sudoku-cell,
+html[data-theme="dark"] .connect-cell {
+  background: #1e293b;
+}
+
+html[data-theme="dark"] .cell:hover {
+  background: #334155;
+}
+
+html[data-theme="dark"] .minesweeper-cell:not(.is-revealed):not(.is-flagged):not(.is-mine):not(.is-hit):not(.is-wrong-flag) {
+  background: #1e293b;
+}
+
+html[data-theme="dark"] .minesweeper-cell.is-revealed {
+  background: #334155;
+}
+
+html[data-theme="light"] .checkers-board,
+html[data-theme="light"] .snl-board {
+  background: #e2e8f0;
+}
+
+html[data-theme="light"] .checkers-square.light,
+html[data-theme="light"] .checkers-square.dark,
+html[data-theme="light"] .chess-square.light,
+html[data-theme="light"] .chess-square.dark,
+html[data-theme="light"] .snl-cell,
+html[data-theme="light"] .snl-cell.is-light {
+  background: #fff;
+}
+
+html[data-theme="light"] .checkers-square.light,
+html[data-theme="light"] .checkers-square.dark {
+  border: 1px solid #cbd5e1;
+}
+
+html[data-theme="light"] .chess-board {
+  border-color: #cbd5e1;
+  background: #cbd5e1;
+}
+
+html[data-theme="light"] .chess-board .chess-square {
+  border: 1px solid #cbd5e1;
+}
+
+html[data-theme="light"] .chess-square[data-coordinate]:not([data-coordinate=""])::after {
+  color: #475569;
+}
+
+html[data-theme="light"] .chess-square.is-last-move {
+  background: #dbeafe;
+}
+
+html[data-theme="light"] .chess-square.is-check {
+  background: #fecaca;
+}
+
+html[data-theme="light"] .snl-cell.is-finish {
+  border-color: #d97706;
+  background: linear-gradient(145deg, #fde68a, #fbbf24);
+  box-shadow: inset 0 0 10px rgba(217, 119, 6, 0.2);
+}
+
+html[data-theme="light"] .snl-square-number {
+  color: #475569;
+}
+
+html[data-theme="light"] .cell {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #1e293b;
+}
+
+html[data-theme="light"] .cell:hover {
+  background: #f1f5f9;
+}
+
+html[data-theme="light"] .connect-cell {
+  border-color: #cbd5e1;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .sudoku-cell {
+  border-right-color: #cbd5e1;
+  border-bottom-color: #cbd5e1;
+  background: #fff;
+}
+
+html[data-theme="light"] .sudoku-cell:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+html[data-theme="light"] .sudoku-cell.box-right,
+html[data-theme="light"] .sudoku-cell.box-bottom {
+  border-color: #64748b;
+}
+
+html[data-theme="light"] .sudoku-cell.is-given {
+  color: #1e293b;
+}
+
+html[data-theme="light"] .sudoku-cell.is-matching {
+  background: #e0f2fe;
+}
+
+html[data-theme="light"] .sudoku-cell.is-conflict,
+html[data-theme="light"] .sudoku-cell.is-error {
+  background: #fecaca;
+  color: #991b1b;
+}
+
+html[data-theme="light"] .sudoku-cell.is-selected {
+  background: #075985;
+  color: #f8fafc;
+}
+
+html[data-theme="light"] .minesweeper-cell:not(.is-revealed):not(.is-flagged):not(.is-mine):not(.is-hit):not(.is-wrong-flag) {
+  border-color: #cbd5e1;
+  background: #fff;
+}
+
+html[data-theme="light"] .minesweeper-cell:not(.is-revealed):not(.is-flagged):not(.is-mine):not(.is-hit):not(.is-wrong-flag):not(:disabled):hover {
+  background: #f1f5f9;
+}
+
+html[data-theme="light"] .minesweeper-cell.is-revealed {
+  border-color: #cbd5e1;
+  background: #e2e8f0;
+}

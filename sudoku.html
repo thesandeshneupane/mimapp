@@ -12,7 +12,9 @@
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="sudoku-logo.svg" />
   <title>Sudoku | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -38,6 +40,7 @@
             <button type="button" class="difficulty-btn" data-sudoku-level="hard" aria-pressed="false">Hard</button>
           </div>
           <p>Fill every row, column, and 3 × 3 box with the numbers 1 through 9.</p>
+          <p class="game-guide sudoku-help">Use number keys 1–9 to fill a cell, Backspace to erase, and arrow keys to move.</p>
           <form class="setup-form sudoku-setup-form" id="sudokuSetupForm">
             <label for="sudokuPlayerName">Your name</label>
             <input id="sudokuPlayerName" type="text" maxlength="20" placeholder="Enter your name" autocomplete="nickname" required />
@@ -63,7 +66,6 @@
             <button type="button" class="action-btn secondary" id="sudokuNotes" aria-pressed="false">Notes: Off</button>
             <button type="button" class="action-btn secondary" id="sudokuErase">Erase</button>
           </div>
-          <p class="sudoku-help">Use number keys 1–9 to fill a cell, Backspace to erase, and arrow keys to move.</p>
           <div class="sudoku-result hidden" id="sudokuResult" role="status" aria-live="polite">
             <strong id="sudokuResultTitle"></strong>
             <span id="sudokuResultSummary"></span>

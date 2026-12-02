@@ -12,7 +12,9 @@
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="hangman-logo.svg" />
   <title>Hangman | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -26,6 +28,7 @@
 
         <section class="wordguess-stage" id="wordSetupStage">
           <h2>Game Setup</h2>
+          <p class="game-guide"><strong>How to play:</strong> Guess the hidden word one letter at a time before you run out of misses. In multiplayer, one player sets the word; in solo mode, choose a difficulty and use hints.</p>
           <div class="mode-switcher">
             <button type="button" class="mode-btn active" data-word-mode="multiplayer">Multiplayer</button>
             <button type="button" class="mode-btn" data-word-mode="solo">Solo</button>

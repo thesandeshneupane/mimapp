@@ -12,7 +12,9 @@
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23eab308'/%3E%3Ctext x='32' y='50' font-size='46' text-anchor='middle'%3E🎯%3C/text%3E%3C/svg%3E" />
   <title>Guess the Number | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -23,6 +25,7 @@
 
         <section class="setup-panel" id="guessSetupPanel">
           <h2>Game Setup</h2>
+          <p class="game-guide"><strong>How to play:</strong> Choose a range and mode, then guess the hidden whole number. Use the higher-or-lower clues to narrow it down. In two-player mode, one player sets the secret number for the other to guess.</p>
           <div class="mode-switcher">
             <button type="button" class="mode-btn active" data-guess-mode="multiplayer">Multiplayer</button>
             <button type="button" class="mode-btn" data-guess-mode="single">Solo</button>

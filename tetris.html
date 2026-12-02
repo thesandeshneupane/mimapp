@@ -12,7 +12,9 @@
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="tetris-logo.svg" />
   <title>Tetris | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -42,6 +44,7 @@
               <p id="tetrisOverlayMessage">Complete horizontal lines to clear them. The blocks fall faster as you level up.</p>
               <label class="tetris-name-group" id="tetrisNameGroup" for="tetrisPlayerName">Player name
                 <input id="tetrisPlayerName" type="text" maxlength="18" placeholder="Enter your name" autocomplete="nickname" required />
+                <span class="game-guide tetris-help">← → move · ↓ soft drop · ↑ / X rotate · Z reverse · Space hard drop · C hold · P pause</span>
               </label>
               <button type="button" class="start-btn" id="tetrisStart">Start Game</button>
             </div>
@@ -69,7 +72,6 @@
           <button type="button" data-tetris-control="pause" id="tetrisPause">Pause</button>
         </div>
         <p class="tetris-status" id="tetrisStatus" role="status" aria-live="polite">Enter your name and start the game.</p>
-        <p class="tetris-help">← → move · ↓ soft drop · ↑ / X rotate · Z reverse · Space hard drop · C hold · P pause</p>
       </div>
     </section>
   </main>

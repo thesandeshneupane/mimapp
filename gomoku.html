@@ -7,7 +7,9 @@
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" type="image/svg+xml" href="gomoku-logo.svg" />
   <title>Gomoku | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -18,6 +20,7 @@
 
         <section class="setup-panel" id="gomokuSetupPanel">
           <h2>Match Setup</h2>
+          <p class="game-guide"><strong>How to play:</strong> Choose an opponent and tap an empty intersection to place a stone. Be the first to line up five stones horizontally, vertically, or diagonally.</p>
           <div class="mode-switcher">
             <button type="button" class="mode-btn active" data-gomoku-mode="multiplayer">Multiplayer</button>
             <button type="button" class="mode-btn" data-gomoku-mode="single">Single Player</button>

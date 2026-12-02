@@ -12,7 +12,9 @@
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="backgammon-logo.svg" />
   <title>Backgammon | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell backgammon-screen">
@@ -27,6 +29,7 @@
         <section class="setup-panel backgammon-setup" id="backgammonSetup">
           <h2>Player Setup</h2>
           <p>Race your checkers around the board, hit single opposing checkers, and bear off all 15 to win.</p>
+          <p class="game-guide backgammon-help">Select a checker, then a highlighted point or your bear-off tray. A checker on the bar must re-enter before other checkers can move.</p>
           <div class="mode-switcher backgammon-mode-switcher" role="group" aria-label="Choose opponent">
             <button type="button" class="mode-btn active" id="backgammonMultiplayerMode" aria-pressed="true">Multiplayer</button>
             <button type="button" class="mode-btn" id="backgammonBotMode" aria-pressed="false">Bot</button>
@@ -92,7 +95,6 @@
               <span id="backgammonOffTwoName">Player 2</span><strong>Bear off: <b>0</b></strong>
             </button>
           </div>
-          <p class="backgammon-help">Select a checker, then a highlighted point or your bear-off tray. A checker on the bar must re-enter before other checkers can move.</p>
           <div class="backgammon-result hidden" id="backgammonResult" role="status" aria-live="polite"></div>
           <div class="game-actions backgammon-actions">
             <button type="button" class="action-btn" id="backgammonNewGame">New Game</button>

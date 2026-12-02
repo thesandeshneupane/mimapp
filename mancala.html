@@ -12,7 +12,9 @@
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="mancala-logo.svg" />
   <title>Mancala | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -27,6 +29,7 @@
         <section class="setup-panel mancala-setup" id="mancalaSetup">
           <h2>Player Setup</h2>
           <p>Take turns sowing seeds counterclockwise. Land in your store for another turn, or capture seeds from an opposite pit.</p>
+          <p class="game-guide mancala-help">Choose a non-empty pit on your side. The number in each pit shows its exact seed count.</p>
           <div class="mode-switcher mancala-opponent-switcher" role="group" aria-label="Choose opponent">
             <button type="button" class="mode-btn active" id="mancalaMultiplayerMode" aria-pressed="true">Multiplayer</button>
             <button type="button" class="mode-btn" id="mancalaBotMode" aria-pressed="false">Bot</button>
@@ -70,7 +73,6 @@
               </div>
             </div>
           </div>
-          <p class="mancala-help">Choose a non-empty pit on your side. The number in each pit shows its exact seed count.</p>
           <div class="mancala-result hidden" id="mancalaResult" role="status" aria-live="polite"></div>
           <div class="game-actions mancala-actions">
             <button type="button" class="action-btn" id="mancalaNewGame">New Game</button>

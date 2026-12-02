@@ -10,6 +10,7 @@
   const overlayTitle = document.getElementById('multiballOverlayTitle');
   const overlayMessage = document.getElementById('multiballOverlayMessage');
   const startButton = document.getElementById('multiballStartBtn');
+  const setupPanel = document.getElementById('multiballSetupPanel');
   const playerNameInput = document.getElementById('multiballPlayerName');
   const records = document.getElementById('multiballRecords');
 
@@ -124,6 +125,7 @@
       return;
     }
 
+    setupPanel.classList.add('hidden');
     level = 1;
     score = 0;
     lives = 3;

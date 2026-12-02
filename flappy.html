@@ -12,7 +12,9 @@
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230ea5e9'/%3E%3Ctext x='32' y='50' font-size='46' text-anchor='middle'%3E🐦%3C/text%3E%3C/svg%3E" />
   <title>Flappy Bird | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -37,12 +39,14 @@
           </div>
         </div>
 
-        <p class="flappy-instructions">Click or press Space to flap. Avoid the pipes and do not hit the top or bottom.</p>
-        <label class="arcade-player-name" id="flappyPlayerNameGroup" for="flappyPlayerName">Player name
-          <input id="flappyPlayerName" type="text" maxlength="18" placeholder="Your name" autocomplete="nickname" required />
-        </label>
+        <section class="setup-panel flappy-setup" id="flappySetup">
+          <p class="game-guide flappy-instructions">Tap, click, or press Space to flap. Avoid the pipes and do not hit the top or bottom.</p>
+          <label class="arcade-player-name" id="flappyPlayerNameGroup" for="flappyPlayerName">Player name
+            <input id="flappyPlayerName" type="text" maxlength="18" placeholder="Your name" autocomplete="nickname" required />
+          </label>
+          <button type="button" id="flappyStartBtn" class="start-btn">Start Game</button>
+        </section>
         <p class="flappy-player-display hidden" id="flappyCurrentPlayer"></p>
-        <button type="button" id="flappyStartBtn" class="start-btn">Start Game</button>
 
         <div class="flappy-canvas-wrapper">
           <canvas id="flappyCanvas" tabindex="0" aria-label="Flappy Bird game area"></canvas>

@@ -7,6 +7,7 @@ const flappyFinalScoreEl = document.getElementById('flappy-final-score');
 const flappyHighScoreMsgEl = document.getElementById('flappy-high-score-msg');
 const flappyStartBtn = document.getElementById('flappyStartBtn');
 const flappyRestartBtn = document.getElementById('flappyRestartBtn');
+const flappySetup = document.getElementById('flappySetup');
 const flappyPlayerNameInput = document.getElementById('flappyPlayerName');
 const flappyPlayerNameGroup = document.getElementById('flappyPlayerNameGroup');
 const flappyCurrentPlayer = document.getElementById('flappyCurrentPlayer');
@@ -145,6 +146,7 @@ class FlappyGame {
       flappyCurrentPlayer.textContent = `Playing as ${this.playerName}`;
       flappyCurrentPlayer.classList.remove('hidden');
     }
+    flappySetup.classList.add('hidden');
     this.isRunning = true;
     this.hitCooldown = 0;
     flappyStartBtn.classList.add('hidden');

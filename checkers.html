@@ -12,7 +12,9 @@
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="checkers-logo.svg" />
   <title>Checkers | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -23,6 +25,7 @@
 
         <section class="setup-panel" id="checkersSetupPanel">
           <h2>Match Setup</h2>
+          <p class="game-guide"><strong>How to play:</strong> Tap a piece, then a highlighted square to move diagonally. Jump opponent pieces to capture them; reach the far edge to crown a king. Capture or block every opponent piece to win.</p>
           <div class="mode-switcher">
             <button type="button" class="mode-btn active" data-checkers-mode="multiplayer">Multiplayer</button>
             <button type="button" class="mode-btn" data-checkers-mode="single">Single Player</button>

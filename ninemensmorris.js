@@ -50,7 +50,6 @@
   const boardElement = document.getElementById('morrisBoard');
   const nodesElement = document.getElementById('morrisNodes');
   const statusElement = document.getElementById('morrisStatus');
-  const helpElement = document.getElementById('morrisHelp');
   const resultElement = document.getElementById('morrisResult');
   const playerCards = [
     document.getElementById('morrisPlayerOneCard'),
@@ -233,9 +232,6 @@
     });
 
     boardElement.setAttribute('aria-label', `${names[currentPlayer]}'s turn, ${gamePhase} phase`);
-    helpElement.textContent = gamePhase === 'placement'
-      ? 'Place pieces on empty points. Form a line of three to capture an opposing piece.'
-      : 'Move along a line to an adjacent empty point. With exactly three pieces, you may fly to any empty point. Repeating the same position three times is a draw.';
   }
 
   function finishGame(winner, isDraw = false, drawMessage = 'Draw! Neither player could secure a win.') {

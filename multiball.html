@@ -12,7 +12,9 @@
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230891b2'/%3E%3Ctext x='32' y='50' font-size='43' text-anchor='middle'%3E🔢%3C/text%3E%3C/svg%3E" />
   <title>Numbered Multiball | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -20,11 +22,12 @@
       <div class="game-container brickbreaker-panel multiball-panel">
         <a class="back-btn" href="menu.html">← Back to Menu</a>
         <h1>Numbered Multiball</h1>
-        <p class="brickbreaker-instructions">Move with ← → or A / D, or guide the paddle with your mouse or finger. Hit each numbered brick until it breaks. Strike a glowing + ball to add another ball. Press Space or click to launch.</p>
-
-        <label class="arcade-player-name" for="multiballPlayerName">Player name
-          <input id="multiballPlayerName" type="text" maxlength="18" placeholder="Your name" autocomplete="nickname" required aria-required="true" />
-        </label>
+        <section class="setup-panel arcade-setup-panel" id="multiballSetupPanel">
+          <p class="game-guide brickbreaker-instructions">Move with ← → or A / D, or guide the paddle with your mouse or finger. Hit each numbered brick until it breaks. Strike a glowing + ball to add another ball. Press Space or click to launch.</p>
+          <label class="arcade-player-name" for="multiballPlayerName">Player name
+            <input id="multiballPlayerName" type="text" maxlength="18" placeholder="Your name" autocomplete="nickname" required aria-required="true" />
+          </label>
+        </section>
         <div class="score-records brickbreaker-records" id="multiballRecords" aria-live="polite"></div>
         <div class="brickbreaker-hud multiball-hud" aria-live="polite">
           <div class="hud-item"><span class="hud-label">LEVEL</span><span class="hud-value" id="multiballLevel">1</span></div>

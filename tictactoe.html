@@ -12,7 +12,9 @@
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="tictactoe-logo.svg" />
   <title>Tic Tac Toe | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -23,6 +25,7 @@
 
         <section class="setup-panel" id="setupPanel">
           <h2>Match Setup</h2>
+          <p class="game-guide"><strong>How to play:</strong> Take turns tapping an empty square to place X or O. Line up three horizontally, vertically, or diagonally to win. A full board with no line is a draw.</p>
           <div class="mode-switcher">
             <button type="button" class="mode-btn active" data-mode="multiplayer">Multiplayer</button>
             <button type="button" class="mode-btn" data-mode="single">Single Player</button>

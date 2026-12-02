@@ -7,7 +7,9 @@
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" type="image/svg+xml" href="minesweeper-logo.svg" />
   <title>Minesweeper | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -18,6 +20,7 @@
 
         <section class="setup-panel" id="minesweeperSetup">
           <h2>Choose a Difficulty</h2>
+          <p class="game-guide"><strong>How to play:</strong> Reveal safe squares; each number shows how many mines touch that square. Mark suspected mines with Flag Mode and uncover every safe square without hitting a mine.</p>
           <div class="difficulty-switcher" role="group" aria-label="Minesweeper difficulty">
             <button type="button" class="difficulty-btn active" data-mine-level="easy" aria-pressed="true">Easy (9 x 9)</button>
             <button type="button" class="difficulty-btn" data-mine-level="medium" aria-pressed="false">Medium (16 x 16)</button>

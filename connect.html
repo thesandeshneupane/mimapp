@@ -12,7 +12,9 @@
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="connect-logo.svg" />
   <title>Connect Four | Multiplayer in Multiverse</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme-light.css" />
 </head>
 <body>
   <main class="app-shell">
@@ -23,6 +25,7 @@
 
         <section class="setup-panel" id="connectSetupPanel">
           <h2>Match Setup</h2>
+          <p class="game-guide"><strong>How to play:</strong> Choose an opponent, then tap a column to drop your disc. Connect four in a row horizontally, vertically, or diagonally before your opponent to win.</p>
           <div class="mode-switcher">
             <button type="button" class="mode-btn active" data-connect-mode="multiplayer">Multiplayer</button>
             <button type="button" class="mode-btn" data-connect-mode="single">Single Player</button>
