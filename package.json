@@ -1,6 +1,6 @@
 {
   "name": "multiplayer-in-multiverse-android",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Android app wrapper for Multiplayer in Multiverse games",
   "scripts": {
