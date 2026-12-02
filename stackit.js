@@ -108,6 +108,7 @@
       return;
     }
     playerNameInput.setCustomValidity('');
+    void window.enterLandscapeFullscreen(document.querySelector('[data-landscape-screen]'));
     started = true;
     resetGame();
     previousTime = performance.now();

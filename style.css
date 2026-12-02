@@ -1873,6 +1873,72 @@ html[data-theme="light"] .footer-copy a:hover {
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
 }
 
+.game-container[data-landscape-screen]:fullscreen {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  max-width: none;
+  margin: 0;
+  padding:
+    max(8px, env(safe-area-inset-top))
+    max(8px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom))
+    max(8px, env(safe-area-inset-left));
+  align-items: stretch;
+  justify-content: center;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.game-display-exit {
+  display: none;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #7dd3fc;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.game-container[data-landscape-screen]:fullscreen > .game-display-exit {
+  position: absolute;
+  z-index: 10001;
+  top: max(8px, env(safe-area-inset-top));
+  right: max(8px, env(safe-area-inset-right));
+  display: inline-flex;
+  align-items: center;
+}
+
+.game-display-notice {
+  display: none;
+}
+
+.game-display-notice:not([hidden]) {
+  position: fixed;
+  z-index: 10002;
+  top: max(8px, env(safe-area-inset-top));
+  left: 50%;
+  display: block;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 10px 14px;
+  transform: translateX(-50%);
+  border: 1px solid #7dd3fc;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
 .game-guide {
   max-width: 760px;
   margin: 14px auto 22px;
@@ -2757,6 +2823,116 @@ html[data-theme="light"] .footer-copy a:hover {
   width: 100%;
   max-width: 900px;
   margin: 0 auto 10px;
+}
+
+.pong-panel[data-landscape-screen]:fullscreen {
+  gap: 6px;
+}
+
+.pong-panel[data-landscape-screen]:fullscreen > .back-btn,
+.pong-panel[data-landscape-screen]:fullscreen .pong-header h1,
+.pong-panel[data-landscape-screen]:fullscreen .pong-setup {
+  display: none;
+}
+
+.pong-panel[data-landscape-screen]:fullscreen .pong-header {
+  justify-content: center;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.pong-panel[data-landscape-screen]:fullscreen .pong-arena {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+  margin: 0;
+}
+
+.pong-panel[data-landscape-screen]:fullscreen #pongCanvas {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 76px);
+}
+
+.brickbreaker-panel[data-landscape-screen]:fullscreen {
+  gap: 8px;
+}
+
+.brickbreaker-panel[data-landscape-screen]:fullscreen > .back-btn,
+.brickbreaker-panel[data-landscape-screen]:fullscreen > h1,
+.brickbreaker-panel[data-landscape-screen]:fullscreen > .setup-panel,
+.brickbreaker-panel[data-landscape-screen]:fullscreen > .score-records,
+.brickbreaker-panel[data-landscape-screen]:fullscreen > .brickbreaker-status {
+  display: none;
+}
+
+.brickbreaker-panel[data-landscape-screen]:fullscreen .brickbreaker-hud {
+  flex: 0 0 auto;
+  max-width: none;
+}
+
+.brickbreaker-panel[data-landscape-screen]:fullscreen .brickbreaker-hud .hud-item {
+  gap: 2px;
+  padding: 6px 8px;
+}
+
+.brickbreaker-panel[data-landscape-screen]:fullscreen .brickbreaker-hud .hud-value {
+  font-size: 1rem;
+}
+
+.brickbreaker-panel[data-landscape-screen]:fullscreen .brickbreaker-stage {
+  display: grid;
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+}
+
+.brickbreaker-panel[data-landscape-screen]:fullscreen #brickBreakerCanvas,
+.brickbreaker-panel[data-landscape-screen]:fullscreen #multiballCanvas,
+.brickbreaker-panel[data-landscape-screen]:fullscreen #breakTheBrickCanvas {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.stackit-panel[data-landscape-screen]:fullscreen {
+  gap: 8px;
+}
+
+.stackit-panel[data-landscape-screen]:fullscreen > .back-btn,
+.stackit-panel[data-landscape-screen]:fullscreen > .stackit-heading,
+.stackit-panel[data-landscape-screen]:fullscreen > .arcade-player-name,
+.stackit-panel[data-landscape-screen]:fullscreen > .stackit-records,
+.stackit-panel[data-landscape-screen]:fullscreen > .stackit-status,
+.stackit-panel[data-landscape-screen]:fullscreen > .stackit-controls {
+  display: none;
+}
+
+.stackit-panel[data-landscape-screen]:fullscreen .stackit-hud {
+  flex: 0 0 auto;
+}
+
+.stackit-panel[data-landscape-screen]:fullscreen .stackit-stage {
+  display: grid;
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+}
+
+.stackit-panel[data-landscape-screen]:fullscreen #stackCanvas {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
 }
 
 .setup-panel {

@@ -157,6 +157,7 @@
       return;
     }
 
+    void window.enterLandscapeFullscreen(document.querySelector('[data-landscape-screen]'));
     setupPanel.classList.add('hidden');
     level = 1;
     score = 0;

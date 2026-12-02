@@ -4,7 +4,7 @@ Android wrapper for the Multiplayer in Multiverse game collection.
 
 ## Download
 
-Download [Multiplayer in Multiverse for Android — v1.0.4](https://github.com/thesandeshneupane/mimapp/releases/download/v1.0.4/Multiplayer-in-Multiverse-v1.0.4.apk).
+Download [Multiplayer in Multiverse for Android — v1.0.5](https://github.com/thesandeshneupane/mimapp/releases/download/v1.0.5/Multiplayer-in-Multiverse-v1.0.5.apk).
 
 The version is included in the APK filename and the release title.
 

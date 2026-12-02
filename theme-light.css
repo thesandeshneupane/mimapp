@@ -21,6 +21,13 @@ html[data-theme="light"] .game-container {
   box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
 }
 
+html[data-theme="light"] .game-display-exit,
+html[data-theme="light"] .game-display-notice:not([hidden]) {
+  border-color: #0369a1;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
 html[data-theme="light"] .game-container h1,
 html[data-theme="light"] .game-container h2,
 html[data-theme="light"] .game-container h3 {
