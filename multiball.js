@@ -34,7 +34,7 @@
   let transitionTimer = 0;
   let previousTime = 0;
   let animationId = 0;
-  let pointerActive = false;
+  const activePointerOffsets = new Map();
 
   function sanitizePlayerName(value) {
     return String(value ?? '')
@@ -360,12 +360,11 @@
     if (started) animationId = requestAnimationFrame(loop);
   }
 
-  function setPaddleFromPointer(event) {
+  function setPaddleFromPointer(event, offset = paddle.width / 2) {
     const rect = canvas.getBoundingClientRect();
     const scaleX = WIDTH / rect.width;
     const pointX = (event.clientX - rect.left) * scaleX;
-    paddle.x = Math.max(0, Math.min(WIDTH - paddle.width, pointX - paddle.width / 2));
-    pointerActive = true;
+    paddle.x = Math.max(0, Math.min(WIDTH - paddle.width, pointX - offset));
   }
 
   startButton.addEventListener('click', startGame);
@@ -376,15 +375,38 @@
     }
   });
   canvas.addEventListener('pointermove', (event) => {
-    if (event.pointerType === 'mouse' || pointerActive) setPaddleFromPointer(event);
+    if (event.pointerType === 'mouse') {
+      setPaddleFromPointer(event);
+    } else if (activePointerOffsets.has(event.pointerId)) {
+      setPaddleFromPointer(event, activePointerOffsets.get(event.pointerId));
+    }
   });
   canvas.addEventListener('pointerdown', (event) => {
-    setPaddleFromPointer(event);
-    if (event.pointerType !== 'mouse') pointerActive = true;
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = WIDTH / rect.width;
+    const scaleY = HEIGHT / rect.height;
+    const pointX = (event.clientX - rect.left) * scaleX;
+    const pointY = (event.clientY - rect.top) * scaleY;
+    const touchesPaddle = event.pointerType !== 'mouse'
+      && pointY >= paddle.y - 40
+      && pointY <= paddle.y + paddle.height + 40
+      && pointX >= paddle.x - 20
+      && pointX <= paddle.x + paddle.width + 20;
+
+    if (touchesPaddle) {
+      event.preventDefault();
+      activePointerOffsets.set(event.pointerId, Math.max(0, Math.min(paddle.width, pointX - paddle.x)));
+      canvas.setPointerCapture(event.pointerId);
+      setPaddleFromPointer(event, activePointerOffsets.get(event.pointerId));
+      return;
+    }
+
+    if (event.pointerType === 'mouse') setPaddleFromPointer(event);
     launchBalls();
   });
-  canvas.addEventListener('pointerup', () => { pointerActive = false; });
-  canvas.addEventListener('pointercancel', () => { pointerActive = false; });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((eventName) => {
+    canvas.addEventListener(eventName, (event) => activePointerOffsets.delete(event.pointerId));
+  });
 
   document.addEventListener('keydown', (event) => {
     if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]')) return;

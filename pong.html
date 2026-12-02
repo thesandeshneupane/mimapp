@@ -31,7 +31,7 @@
         </div>
 
         <section class="pong-setup" id="pongSetup">
-          <p class="game-guide"><strong>How to play:</strong> Move your paddle with the on-screen arrows to return the ball and stop it passing your side. The first player to score 3 points wins.</p>
+          <p class="game-guide"><strong>How to play:</strong> Touch and drag your paddle to return the ball. In multiplayer, each player controls the paddle on their side of the board. On a keyboard, use W/S for the left paddle and ↑/↓ for the right. First to 3 points wins.</p>
           <div class="pong-mode-switcher">
             <button type="button" class="pong-mode-btn active" data-pong-mode="single">Single Player</button>
             <button type="button" class="pong-mode-btn" data-pong-mode="multiplayer">Multiplayer</button>
@@ -60,15 +60,7 @@
           <button type="button" class="action-btn" id="pongRestartBtn">Play Again</button>
         </div>
         <div class="pong-arena">
-          <div class="pong-controls pong-controls-left" id="pong-left-controls">
-            <button type="button" id="pong-btn-left-up" class="pong-control-btn" aria-label="Move left paddle up">▲</button>
-            <button type="button" id="pong-btn-left-down" class="pong-control-btn" aria-label="Move left paddle down">▼</button>
-          </div>
           <canvas id="pongCanvas" width="900" height="500" tabindex="0" aria-label="Pong game area"></canvas>
-          <div class="pong-controls pong-controls-right" id="pong-right-controls">
-            <button type="button" id="pong-btn-right-up" class="pong-control-btn" aria-label="Move right paddle up">▲</button>
-            <button type="button" id="pong-btn-right-down" class="pong-control-btn" aria-label="Move right paddle down">▼</button>
-          </div>
         </div>
       </div>
     </section>

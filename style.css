@@ -2722,10 +2722,12 @@ html[data-theme="light"] .footer-copy a:hover {
   width: 100%;
   max-width: 900px;
   height: auto;
+  aspect-ratio: 9 / 5;
   display: block;
   background: #020617;
   border-radius: 12px;
   border: 2px solid #1e293b;
+  touch-action: none;
 }
 
 .move-tracker {
@@ -2751,99 +2753,10 @@ html[data-theme="light"] .footer-copy a:hover {
 
 .pong-arena {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
+  display: block;
   width: 100%;
-  max-width: 980px;
+  max-width: 900px;
   margin: 0 auto 10px;
-}
-
-.pong-controls {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  justify-content: center;
-  pointer-events: auto;
-}
-
-.pong-controls-left {
-  left: -76px;
-}
-
-.pong-controls-right {
-  right: -76px;
-}
-
-.pong-controls.hidden {
-  display: none;
-}
-
-.pong-control-btn {
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
-  border: 2px solid #38bdf8;
-  background: #0f172a;
-  color: #e2e8f0;
-  font-size: 1.2rem;
-  cursor: pointer;
-  transition: transform 0.12s ease, background 0.12s ease;
-  touch-action: manipulation;
-}
-
-.pong-control-btn:hover,
-.pong-control-btn:focus {
-  background: rgba(56, 189, 248, 0.15);
-  transform: scale(1.03);
-}
-
-.pong-control-btn:active {
-  transform: scale(0.96);
-}
-
-@media (max-width: 760px) {
-  .pong-arena {
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
-  }
-
-  .pong-controls {
-    position: relative;
-    top: auto;
-    right: auto;
-    left: auto;
-    transform: none;
-    flex-direction: row;
-    gap: 12px;
-    justify-content: center;
-    width: 100%;
-    margin: 0;
-  }
-
-  .pong-controls-left {
-    order: 2;
-  }
-
-  .pong-controls-right {
-    order: 0;
-  }
-
-  .pong-controls-left,
-  .pong-controls-right {
-    width: auto;
-  }
-
-  .pong-control-btn {
-    width: 64px;
-    height: 64px;
-    font-size: 1.3rem;
-  }
 }
 
 .setup-panel {
